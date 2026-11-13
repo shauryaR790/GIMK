@@ -28,6 +28,10 @@ type Member = {
   accessInterest?: string;
   memberType?: string;
   memberTypeLabel?: string;
+  address?: string;
+  street?: string;
+  city?: string;
+  dob?: string;
   govtIdLabel?: string;
   coachName?: string;
   isMember?: boolean;
@@ -440,7 +444,7 @@ export function MembersPage() {
           items={members.map((member) => ({
             id: member.id,
             title: member.name,
-            subtitle: `${member.mobile} ${member.memberCode} ${member.memberTypeLabel || member.accessInterest || ''} ${member.govtIdLabel ?? ''} ${member.hereSport || member.hereNow || ''} ${member.consentStatus ?? ''}`,
+            subtitle: `${member.mobile} ${member.memberCode} ${member.memberTypeLabel || member.accessInterest || ''} ${member.address || member.city || ''} ${member.govtIdLabel ?? ''} ${member.hereSport || member.hereNow || ''} ${member.consentStatus ?? ''}`,
             meta: member.hereNow
               ? `${member.hereSport || member.accessInterest || 'In'} · ${member.hereNow}`
               : member.memberTypeLabel || member.planName || member.membershipStatus,
@@ -469,6 +473,8 @@ export function MembersPage() {
                       <th>Type</th>
                       <th>Phone</th>
                       <th>Email</th>
+                      <th>Address</th>
+                      <th>DOB</th>
                       <th>Member ID</th>
                       <th>Plan</th>
                       <th>Expires</th>
@@ -514,6 +520,8 @@ export function MembersPage() {
                         <td>{member.memberTypeLabel || member.accessInterest || '—'}</td>
                         <td>{member.mobile}</td>
                         <td>{member.email || '—'}</td>
+                        <td className="gk-wrap">{member.address || member.street || member.city || '—'}</td>
+                        <td>{member.dob || '—'}</td>
                         <td>{member.memberCode || '—'}</td>
                         <td>{member.planName || member.membershipStatus || '—'}</td>
                         <td>{member.expiresAt ? member.expiresAt.slice(0, 10) : '—'}</td>
@@ -529,7 +537,7 @@ export function MembersPage() {
                 ))}
                 {!members.length ? (
                   <tr>
-                    <td colSpan={tab === 'in' ? 6 : 11} className="o-be-table__empty">
+                    <td colSpan={tab === 'in' ? 6 : 13} className="o-be-table__empty">
                       {tab === 'in' ? 'No one is in yet — they appear here after they scan the door QR' : 'No members yet — add one from this page'}
                     </td>
                   </tr>

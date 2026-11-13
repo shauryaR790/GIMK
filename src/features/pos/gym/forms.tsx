@@ -53,6 +53,15 @@ type Member = {
   planName: string;
   expiresAt: string | null;
   accessInterest?: string;
+  memberType?: string;
+  memberTypeLabel?: string;
+  address?: string;
+  street?: string;
+  street2?: string;
+  city?: string;
+  state?: string;
+  country?: string;
+  dob?: string;
   govtIdLabel?: string;
   govtIdUrl?: string;
   photoUrl?: string;
@@ -160,6 +169,12 @@ export function VisitorRecordPage() {
   const [name, setName] = useState('');
   const [mobile, setMobile] = useState('');
   const [email, setEmail] = useState('');
+  const [street, setStreet] = useState('');
+  const [street2, setStreet2] = useState('');
+  const [city, setCity] = useState('');
+  const [state, setState] = useState('');
+  const [dob, setDob] = useState('');
+  const [altMobile, setAltMobile] = useState('');
   const [access, setAccess] = useState('');
   const [govt, setGovt] = useState('');
   const [photo, setPhoto] = useState('');
@@ -192,6 +207,12 @@ export function VisitorRecordPage() {
     setName(data.member.name);
     setMobile(data.member.mobile);
     setEmail(data.member.email);
+    setStreet(data.member.street ?? '');
+    setStreet2(data.member.street2 ?? '');
+    setCity(data.member.city ?? '');
+    setState(data.member.state ?? '');
+    setDob(data.member.dob ?? '');
+    setAltMobile(data.member.emergencyContact ?? '');
     setAccess(data.member.accessInterest ?? '');
     setGovt(data.member.govtIdLabel ?? '');
     setPhoto(data.member.photoUrl || '');
@@ -212,6 +233,12 @@ export function VisitorRecordPage() {
       setName('');
       setMobile('');
       setEmail('');
+      setStreet('');
+      setStreet2('');
+      setCity('');
+      setState('');
+      setDob('');
+      setAltMobile('');
       setAccess('');
       setGovt('');
       setPhoto('');
@@ -238,6 +265,13 @@ export function VisitorRecordPage() {
         name,
         mobile,
         email,
+        street,
+        street2,
+        city,
+        state,
+        country: 'India',
+        dob,
+        emergencyContact: altMobile,
         accessInterest: access,
         govtIdLabel: govt || (idShot ? 'Government ID photo' : ''),
         govtIdUrl: idShot,
@@ -267,7 +301,14 @@ export function VisitorRecordPage() {
       left={(
         <>
           <Field label="Phone" required><input type="tel" value={mobile} aria-label="Phone" placeholder="98111 11111" onChange={(event) => setMobile(event.target.value)} /></Field>
+          <Field label="Alt phone"><input type="tel" value={altMobile} aria-label="Alt phone" onChange={(event) => setAltMobile(event.target.value)} /></Field>
           <Field label="Email"><input type="email" value={email} aria-label="Email" onChange={(event) => setEmail(event.target.value)} /></Field>
+          <Field label="Date of birth"><input type="date" value={dob} aria-label="Date of birth" onChange={(event) => setDob(event.target.value)} /></Field>
+          <Field label="Address"><input value={street} aria-label="Address" placeholder="Plot / street" onChange={(event) => setStreet(event.target.value)} /></Field>
+          <Field label="Address line 2"><input value={street2} aria-label="Address line 2" onChange={(event) => setStreet2(event.target.value)} /></Field>
+          <Field label="City"><input value={city} aria-label="City" onChange={(event) => setCity(event.target.value)} /></Field>
+          <Field label="State"><input value={state} aria-label="State" onChange={(event) => setState(event.target.value)} /></Field>
+          <Field label="Member type"><strong>{member?.memberTypeLabel || access || '—'}</strong></Field>
           <Field label="Wants to use"><input value={access} aria-label="Wants to use" placeholder="Badminton courts" onChange={(event) => setAccess(event.target.value)} /></Field>
           <Field label="Trainer"><Dropdown variant="field" label="Trainer" value={coachId} options={trainerOptions(trainers)} onChange={setCoachId} /></Field>
         </>

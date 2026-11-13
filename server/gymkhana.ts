@@ -275,10 +275,17 @@ export function listMembers(filter = 'all', query = '', extra: { sport?: string;
     notes: string;
     notify_prefs: string;
     tags: string;
+    street: string;
+    street2: string;
+    city: string;
+    state: string;
+    country: string;
+    dob: string;
   }>(
     `SELECT c.id, c.name, c.mobile, c.email, c.member_code, c.membership_status, c.membership_expires_at, c.created_at,
             p.name AS plan_name, c.photo_url, c.emergency_contact, c.access_interest, c.govt_id_label, c.govt_id_url,
-            t.name AS coach_name, c.coach_id, c.plan_id, c.notes, c.notify_prefs, c.tags
+            t.name AS coach_name, c.coach_id, c.plan_id, c.notes, c.notify_prefs, c.tags,
+            c.street, c.street2, c.city, c.state, c.country, c.dob
      FROM customers c
      LEFT JOIN membership_plans p ON p.id = c.plan_id
      LEFT JOIN trainers t ON t.id = c.coach_id
@@ -323,6 +330,7 @@ export function listMembers(filter = 'all', query = '', extra: { sport?: string;
               : /institutional/i.test(row.access_interest || '') ? 'institutional'
                 : /general|club/i.test(row.access_interest || '') ? 'general' : ''
       );
+      const address = [row.street, row.street2, row.city, row.state, row.country].map((part) => String(part || '').trim()).filter(Boolean).join(', ');
       return {
         id: row.id,
         name: row.name,
@@ -339,6 +347,13 @@ export function listMembers(filter = 'all', query = '', extra: { sport?: string;
         accessInterest: row.access_interest ?? '',
         memberType,
         memberTypeLabel: memberType ? memberTypeLabel(memberType) : (row.access_interest || ''),
+        address,
+        street: row.street ?? '',
+        street2: row.street2 ?? '',
+        city: row.city ?? '',
+        state: row.state ?? '',
+        country: row.country ?? '',
+        dob: row.dob ?? '',
         govtIdLabel: row.govt_id_label ?? '',
         govtIdUrl: row.govt_id_url ?? '',
         coachName: row.coach_name ?? '',
@@ -360,7 +375,7 @@ export function listMembers(filter = 'all', query = '', extra: { sport?: string;
     })
     .filter((member) => {
       if (needle) {
-        const hay = `${member.name} ${member.mobile} ${member.memberCode} ${member.email} ${member.accessInterest} ${member.memberTypeLabel} ${member.coachName} ${member.govtIdLabel} ${member.hereNow}`.toLowerCase();
+        const hay = `${member.name} ${member.mobile} ${member.memberCode} ${member.email} ${member.address} ${member.accessInterest} ${member.memberTypeLabel} ${member.coachName} ${member.govtIdLabel} ${member.hereNow}`.toLowerCase();
         if (!hay.includes(needle)) return false;
       }
       if (extra.memberType) {
@@ -502,6 +517,12 @@ export function saveMember(input: {
   coachId?: string;
   notes?: string;
   notifyPrefs?: string;
+  street?: string;
+  street2?: string;
+  city?: string;
+  state?: string;
+  country?: string;
+  dob?: string;
 }, actor: string) {
   const mobile = digits(input.mobile);
   if (!mobile) throw new AppError(400, 'MOBILE', 'Enter a valid 10-digit mobile number.');
@@ -512,12 +533,26 @@ export function saveMember(input: {
     : get<{ id: string; coach_id: string | null }>('SELECT id, coach_id FROM customers WHERE cafe_id = ? AND mobile = ?', [CAFE_ID, mobile]);
   const id = existing?.id ?? randomUUID();
   const count = get<{ n: number }>('SELECT COUNT(*) AS n FROM customers WHERE cafe_id = ?', [CAFE_ID])?.n ?? 0;
+  const street = input.street?.trim() ?? '';
+  const street2 = input.street2?.trim() ?? '';
+  const city = input.city?.trim() ?? '';
+  const state = input.state?.trim() ?? '';
+  const country = input.country?.trim() ?? '';
+  const dob = input.dob?.trim() ?? '';
+  const hasAddress = input.street !== undefined || input.street2 !== undefined || input.city !== undefined || input.state !== undefined || input.country !== undefined || input.dob !== undefined;
   if (!existing) {
     run(
-      `INSERT INTO customers (id, cafe_id, name, mobile, order_count, last_order_at, created_at, email, member_code, membership_status, emergency_contact, photo_url, access_interest, govt_id_label, govt_id_url, coach_id)
-       VALUES (?, ?, ?, ?, 0, NULL, ?, ?, ?, 'PENDING', ?, ?, ?, ?, ?, ?)`,
-      [id, CAFE_ID, name, mobile, nowIso(), input.email?.trim() ?? '', memberCode(count + 1), input.emergencyContact?.trim() ?? '', input.photoUrl?.trim() ?? '', input.accessInterest?.trim() ?? '', input.govtIdLabel?.trim() ?? '', input.govtIdUrl?.trim() ?? '', input.coachId || null],
+      `INSERT INTO customers (id, cafe_id, name, mobile, order_count, last_order_at, created_at, email, member_code, membership_status, emergency_contact, photo_url, access_interest, govt_id_label, govt_id_url, coach_id, street, street2, city, state, country, dob)
+       VALUES (?, ?, ?, ?, 0, NULL, ?, ?, ?, 'PENDING', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [id, CAFE_ID, name, mobile, nowIso(), input.email?.trim() ?? '', memberCode(count + 1), input.emergencyContact?.trim() ?? '', input.photoUrl?.trim() ?? '', input.accessInterest?.trim() ?? '', input.govtIdLabel?.trim() ?? '', input.govtIdUrl?.trim() ?? '', input.coachId || null, street, street2, city, state, country || 'India', dob],
     );
+  } else if (hasAddress) {
+    run(
+      'UPDATE customers SET name = ?, mobile = ?, email = ?, emergency_contact = ?, photo_url = ?, access_interest = ?, govt_id_label = ?, govt_id_url = ?, coach_id = ?, street = ?, street2 = ?, city = ?, state = ?, country = ?, dob = ? WHERE id = ?',
+      [name, mobile, input.email?.trim() ?? '', input.emergencyContact?.trim() ?? '', input.photoUrl?.trim() ?? '', input.accessInterest?.trim() ?? '', input.govtIdLabel?.trim() ?? '', input.govtIdUrl?.trim() ?? '', input.coachId || null, street, street2, city, state, country, dob, id],
+    );
+    const code = get<{ member_code: string }>('SELECT member_code FROM customers WHERE id = ?', [id]);
+    if (!code?.member_code) run('UPDATE customers SET member_code = ? WHERE id = ?', [memberCode(count + 1), id]);
   } else {
     run(
       'UPDATE customers SET name = ?, mobile = ?, email = ?, emergency_contact = ?, photo_url = ?, access_interest = ?, govt_id_label = ?, govt_id_url = ?, coach_id = ? WHERE id = ?',
@@ -526,7 +561,7 @@ export function saveMember(input: {
     const code = get<{ member_code: string }>('SELECT member_code FROM customers WHERE id = ?', [id]);
     if (!code?.member_code) run('UPDATE customers SET member_code = ? WHERE id = ?', [memberCode(count + 1), id]);
   }
-  if (input.notes !== undefined) run('UPDATE customers SET notes = ? WHERE id = ?', [input.notes.slice(0, 2000), id]);
+  if (input.notes !== undefined) run('UPDATE customers SET notes = ? WHERE id = ?', [input.notes.slice(0, 4000), id]);
   if (input.notifyPrefs !== undefined) run('UPDATE customers SET notify_prefs = ? WHERE id = ?', [input.notifyPrefs.slice(0, 40), id]);
   audit(actor, existing ? 'EDIT_MEMBER' : 'ADD_MEMBER', 'member', id, name);
   if (input.coachId && input.coachId !== (existing?.coach_id || '')) {
@@ -708,11 +743,16 @@ type OfficialRosterMember = {
   gr: string;
   name: string;
   mobile: string;
+  mobileAlt?: string;
   email: string;
   dob: string;
   category: string;
   memberType?: string;
   address: string;
+  city?: string;
+  state?: string;
+  street2?: string;
+  statusNote?: string;
   notes: string;
   source: string;
   syntheticMobile: boolean;
@@ -771,21 +811,29 @@ function importOfficialRoster() {
       const interest = memberTypeLabel(memberType);
       const tags = `member_type:${memberType}`;
       const govt = row.gr ? `Roster Gr.${row.gr}` : `Roster ${memberType}`;
+      const street = String(row.address || '').trim().slice(0, 500);
+      const street2 = String(row.street2 || row.statusNote || '').trim().slice(0, 200);
+      const city = String(row.city || '').trim().slice(0, 120);
+      const state = String(row.state || '').trim().slice(0, 80);
+      const email = String(row.email || '').trim().slice(0, 120);
+      const altMobile = digits(row.mobileAlt || '').slice(0, 20);
+      const notes = String(row.notes || '').trim().slice(0, 4000);
+      const dob = String(row.dob || '').trim().slice(0, 32);
       const existing = get<{ id: string; member_code: string | null }>('SELECT id, member_code FROM customers WHERE cafe_id = ? AND mobile = ?', [CAFE_ID, mobile]);
       const id = existing?.id ?? randomUUID();
       const code = existing?.member_code || memberCode(nextCode);
       if (!existing) nextCode += 1;
       if (!existing) {
         run(
-          `INSERT INTO customers (id, cafe_id, name, mobile, order_count, last_order_at, created_at, email, member_code, membership_status, membership_expires_at, emergency_contact, photo_url, access_interest, govt_id_label, govt_id_url, coach_id, plan_id, frozen_until, notes, dob, city, tags)
-           VALUES (?, ?, ?, ?, 0, NULL, ?, ?, ?, 'ACTIVE', ?, '', '', ?, ?, '', NULL, ?, NULL, ?, ?, ?, ?)`,
-          [id, CAFE_ID, name, mobile, starts, row.email || '', code, expires, interest, govt, planId, (row.notes || '').slice(0, 2000), row.dob || '', (row.address || '').slice(0, 120), tags],
+          `INSERT INTO customers (id, cafe_id, name, mobile, order_count, last_order_at, created_at, email, member_code, membership_status, membership_expires_at, emergency_contact, photo_url, access_interest, govt_id_label, govt_id_url, coach_id, plan_id, frozen_until, notes, dob, street, street2, city, state, country, tags)
+           VALUES (?, ?, ?, ?, 0, NULL, ?, ?, ?, 'ACTIVE', ?, ?, '', ?, ?, '', NULL, ?, NULL, ?, ?, ?, ?, ?, ?, 'India', ?)`,
+          [id, CAFE_ID, name, mobile, starts, email, code, expires, altMobile, interest, govt, planId, notes, dob, street, street2, city, state, tags],
         );
         created += 1;
       } else {
         run(
-          `UPDATE customers SET name = ?, email = ?, membership_status = 'ACTIVE', membership_expires_at = ?, access_interest = ?, govt_id_label = ?, plan_id = ?, frozen_until = NULL, notes = ?, dob = CASE WHEN ? != '' THEN ? ELSE dob END, city = CASE WHEN ? != '' THEN ? ELSE city END, tags = ?, member_code = COALESCE(NULLIF(member_code, ''), ?) WHERE id = ?`,
-          [name, row.email || '', expires, interest, govt, planId, (row.notes || '').slice(0, 2000), row.dob || '', row.dob || '', (row.address || '').slice(0, 120), (row.address || '').slice(0, 120), tags, code, id],
+          `UPDATE customers SET name = ?, email = ?, membership_status = 'ACTIVE', membership_expires_at = ?, access_interest = ?, govt_id_label = ?, plan_id = ?, frozen_until = NULL, notes = ?, dob = CASE WHEN ? != '' THEN ? ELSE dob END, emergency_contact = CASE WHEN ? != '' THEN ? ELSE emergency_contact END, street = CASE WHEN ? != '' THEN ? ELSE street END, street2 = CASE WHEN ? != '' THEN ? ELSE street2 END, city = CASE WHEN ? != '' THEN ? ELSE city END, state = CASE WHEN ? != '' THEN ? ELSE state END, country = CASE WHEN IFNULL(country,'') = '' THEN 'India' ELSE country END, tags = ?, member_code = COALESCE(NULLIF(member_code, ''), ?) WHERE id = ?`,
+          [name, email, expires, interest, govt, planId, notes, dob, dob, altMobile, altMobile, street, street, street2, street2, city, city, state, state, tags, code, id],
         );
         updated += 1;
       }
@@ -2895,8 +2943,8 @@ export function seedGymkhana() {
       clearOperationalData();
     });
   }
-  // v3 = Sheet2 + typed Sheet6 (general / life / dependent / corporate / institutional), filterable in one list.
-  if (!get<{ id: string }>('SELECT id FROM seed_marks WHERE id = ?', ['roster_import_2013_v3'])) {
+  // v4 = full Excel columns (address/street, city, email, DOB, alt mobile, typed Sheet6).
+  if (!get<{ id: string }>('SELECT id FROM seed_marks WHERE id = ?', ['roster_import_2013_v4'])) {
     try {
       run(`DELETE FROM memberships WHERE id LIKE 'mem_roster_%' AND cafe_id = ?`, [CAFE_ID]);
     } catch {
@@ -2904,7 +2952,7 @@ export function seedGymkhana() {
     }
     run(`DELETE FROM customers WHERE cafe_id = ? AND govt_id_label LIKE 'Roster%'`, [CAFE_ID]);
     importOfficialRoster();
-    run('INSERT OR IGNORE INTO seed_marks (id, created_at) VALUES (?, ?)', ['roster_import_2013_v3', nowIso()]);
+    run('INSERT OR IGNORE INTO seed_marks (id, created_at) VALUES (?, ?)', ['roster_import_2013_v4', nowIso()]);
   }
   if (!wantDemoSeed()) return;
   const demo = get<{ id: string }>('SELECT id FROM customers WHERE cafe_id = ? AND mobile = ?', [CAFE_ID, '9811111111']);
