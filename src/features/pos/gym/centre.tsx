@@ -26,6 +26,8 @@ type Member = {
   planName: string;
   expiresAt: string | null;
   accessInterest?: string;
+  memberType?: string;
+  memberTypeLabel?: string;
   govtIdLabel?: string;
   coachName?: string;
   isMember?: boolean;
@@ -298,6 +300,15 @@ const MEMBER_WA_FILTERS = [
   { value: 'invalid_phone', label: 'Invalid phone' },
 ];
 
+const MEMBER_TYPE_FILTERS = [
+  { value: '', label: 'All types' },
+  { value: 'general', label: 'General' },
+  { value: 'life', label: 'Life' },
+  { value: 'dependent', label: 'Dependent' },
+  { value: 'corporate', label: 'Corporate' },
+  { value: 'institutional', label: 'Institutional' },
+];
+
 function waLabel(status?: string) {
   if (status === 'OPT_IN') return 'Opted in';
   if (status === 'OPT_OUT') return 'Opted out';
@@ -309,6 +320,7 @@ export function MembersPage() {
   const [params] = useSearchParams();
   const tab = params.get('tab') || 'all';
   const [extraFilter, setExtraFilter] = useState('');
+  const [memberType, setMemberType] = useState('');
   const [picked, setPicked] = useState<string[]>([]);
   const [sport, setSport] = useState('');
   const [from, setFrom] = useState('');
@@ -316,6 +328,7 @@ export function MembersPage() {
   const tabFilter = tab === 'in' ? 'in' : tab === 'members' ? 'ACTIVE' : tab === 'expiring' ? 'expiring' : 'all';
   const filter = extraFilter || tabFilter;
   const query = new URLSearchParams({ filter });
+  if (memberType) query.set('memberType', memberType);
   if (sport) query.set('sport', sport);
   if (from) query.set('from', from);
   if (to) query.set('to', to);
@@ -365,6 +378,7 @@ export function MembersPage() {
       ) : null}
       {tab !== 'plans' && tab !== 'in' ? (
         <div className="gk-comms-filters">
+          <Dropdown label="Type" value={memberType} options={MEMBER_TYPE_FILTERS} onChange={(value) => { setMemberType(value); setPicked([]); }} />
           <Dropdown label="Audience" value={extraFilter} options={MEMBER_WA_FILTERS} onChange={(value) => { setExtraFilter(value); setPicked([]); }} />
           <Dropdown label="Sport" value={sport} options={[{ value: '', label: 'Any sport' }, ...sports.map((row) => ({ value: row, label: row }))]} onChange={setSport} />
           <label>Registered from <input type="date" value={from} onChange={(event) => setFrom(event.target.value)} /></label>
@@ -426,10 +440,10 @@ export function MembersPage() {
           items={members.map((member) => ({
             id: member.id,
             title: member.name,
-            subtitle: `${member.mobile} ${member.memberCode} ${member.govtIdLabel ?? ''} ${member.accessInterest || ''} ${member.hereSport || member.hereNow || ''} ${member.consentStatus ?? ''}`,
+            subtitle: `${member.mobile} ${member.memberCode} ${member.memberTypeLabel || member.accessInterest || ''} ${member.govtIdLabel ?? ''} ${member.hereSport || member.hereNow || ''} ${member.consentStatus ?? ''}`,
             meta: member.hereNow
               ? `${member.hereSport || member.accessInterest || 'In'} · ${member.hereNow}`
-              : member.planName || member.membershipStatus,
+              : member.memberTypeLabel || member.planName || member.membershipStatus,
             href: `/pos/backend/people/${member.id}`,
             when: member.lastInAt || undefined,
           }))}
@@ -452,6 +466,7 @@ export function MembersPage() {
                     <>
                       <th />
                       <th>Name</th>
+                      <th>Type</th>
                       <th>Phone</th>
                       <th>Email</th>
                       <th>Member ID</th>
@@ -496,6 +511,7 @@ export function MembersPage() {
                           <strong>{member.name}</strong>
                           <div className="gk-muted">{member.hereNow ? `${member.hereSport || member.accessInterest || 'In'} · ${member.hereNow}` : member.memberCode}{member.isMember ? ' · Member' : ''}</div>
                         </td>
+                        <td>{member.memberTypeLabel || member.accessInterest || '—'}</td>
                         <td>{member.mobile}</td>
                         <td>{member.email || '—'}</td>
                         <td>{member.memberCode || '—'}</td>
@@ -513,7 +529,7 @@ export function MembersPage() {
                 ))}
                 {!members.length ? (
                   <tr>
-                    <td colSpan={tab === 'in' ? 6 : 10} className="o-be-table__empty">
+                    <td colSpan={tab === 'in' ? 6 : 11} className="o-be-table__empty">
                       {tab === 'in' ? 'No one is in yet — they appear here after they scan the door QR' : 'No members yet — add one from this page'}
                     </td>
                   </tr>

@@ -253,7 +253,7 @@ export function listPlans(includeInactive = true) {
   return rows.map(mapPlan);
 }
 
-export function listMembers(filter = 'all', query = '', extra: { sport?: string; from?: string; to?: string } = {}) {
+export function listMembers(filter = 'all', query = '', extra: { sport?: string; from?: string; to?: string; memberType?: string } = {}) {
   const rows = all<{
     id: string;
     name: string;
@@ -274,10 +274,11 @@ export function listMembers(filter = 'all', query = '', extra: { sport?: string;
     plan_id: string | null;
     notes: string;
     notify_prefs: string;
+    tags: string;
   }>(
     `SELECT c.id, c.name, c.mobile, c.email, c.member_code, c.membership_status, c.membership_expires_at, c.created_at,
             p.name AS plan_name, c.photo_url, c.emergency_contact, c.access_interest, c.govt_id_label, c.govt_id_url,
-            t.name AS coach_name, c.coach_id, c.plan_id, c.notes, c.notify_prefs
+            t.name AS coach_name, c.coach_id, c.plan_id, c.notes, c.notify_prefs, c.tags
      FROM customers c
      LEFT JOIN membership_plans p ON p.id = c.plan_id
      LEFT JOIN trainers t ON t.id = c.coach_id
@@ -315,6 +316,13 @@ export function listMembers(filter = 'all', query = '', extra: { sport?: string;
       const open = openBy.get(row.id);
       const tap = tapBy.get(row.id);
       const hereNow = open?.facility_name ?? '';
+      const memberType = memberTypeFromTags(row.tags) || (
+        /life/i.test(row.access_interest || '') ? 'life'
+          : /dependent/i.test(row.access_interest || '') ? 'dependent'
+            : /corporate/i.test(row.access_interest || '') ? 'corporate'
+              : /institutional/i.test(row.access_interest || '') ? 'institutional'
+                : /general|club/i.test(row.access_interest || '') ? 'general' : ''
+      );
       return {
         id: row.id,
         name: row.name,
@@ -329,6 +337,8 @@ export function listMembers(filter = 'all', query = '', extra: { sport?: string;
         emergencyContact: row.emergency_contact,
         discountBps: membership?.discountBps ?? 0,
         accessInterest: row.access_interest ?? '',
+        memberType,
+        memberTypeLabel: memberType ? memberTypeLabel(memberType) : (row.access_interest || ''),
         govtIdLabel: row.govt_id_label ?? '',
         govtIdUrl: row.govt_id_url ?? '',
         coachName: row.coach_name ?? '',
@@ -350,8 +360,11 @@ export function listMembers(filter = 'all', query = '', extra: { sport?: string;
     })
     .filter((member) => {
       if (needle) {
-        const hay = `${member.name} ${member.mobile} ${member.memberCode} ${member.email} ${member.accessInterest} ${member.coachName} ${member.govtIdLabel} ${member.hereNow}`.toLowerCase();
+        const hay = `${member.name} ${member.mobile} ${member.memberCode} ${member.email} ${member.accessInterest} ${member.memberTypeLabel} ${member.coachName} ${member.govtIdLabel} ${member.hereNow}`.toLowerCase();
         if (!hay.includes(needle)) return false;
+      }
+      if (extra.memberType) {
+        if (member.memberType !== extra.memberType.trim().toLowerCase()) return false;
       }
       if (extra.sport) {
         const hay = `${member.accessInterest} ${member.hereSport}`.toLowerCase();
@@ -698,12 +711,39 @@ type OfficialRosterMember = {
   email: string;
   dob: string;
   category: string;
+  memberType?: string;
   address: string;
   notes: string;
   source: string;
   syntheticMobile: boolean;
   planId: string;
 };
+
+const ROSTER_TYPE_LABELS: Record<string, string> = {
+  general: 'General member',
+  life: 'Life member',
+  dependent: 'Dependent member',
+  corporate: 'Corporate member',
+  institutional: 'Institutional member',
+};
+
+function rosterMemberType(row: OfficialRosterMember) {
+  const raw = String(row.memberType || '').trim().toLowerCase();
+  if (ROSTER_TYPE_LABELS[raw]) return raw;
+  if (row.category === 'P') return 'life';
+  if (row.category === 'D') return 'dependent';
+  return 'general';
+}
+
+function memberTypeFromTags(tags: string | null | undefined) {
+  const match = /(?:^|[,;\s])member_type:([a-z]+)/i.exec(String(tags || ''));
+  const key = (match?.[1] || '').toLowerCase();
+  return ROSTER_TYPE_LABELS[key] ? key : '';
+}
+
+function memberTypeLabel(type: string) {
+  return ROSTER_TYPE_LABELS[type] || 'Member';
+}
 
 function importOfficialRoster() {
   const roster = officialRoster as { count: number; members: OfficialRosterMember[] };
@@ -723,12 +763,14 @@ function importOfficialRoster() {
       if (!mobile || name.length < 2) {
         throw new Error(`Roster row Gr.${row.gr || '?'} is missing a name or mobile.`);
       }
-      const planId = planIds.has(row.planId) ? row.planId : 'plan_annual';
+      const memberType = rosterMemberType(row);
+      const planId = planIds.has(row.planId) ? row.planId : memberType === 'life' ? 'plan_life' : 'plan_annual';
       const plan = get<PlanRow>('SELECT * FROM membership_plans WHERE id = ? AND cafe_id = ?', [planId, CAFE_ID]);
       if (!plan) throw new Error(`Plan ${planId} missing for Gr.${row.gr || '?'}.`);
       const expires = new Date(Date.now() + plan.duration_days * 24 * 60 * 60 * 1000).toISOString();
-      const interest = row.category === 'P' ? 'Life member' : row.category === 'D' ? 'Dependent member' : 'Club member';
-      const govt = row.gr ? `Roster Gr.${row.gr}` : 'Roster member';
+      const interest = memberTypeLabel(memberType);
+      const tags = `member_type:${memberType}`;
+      const govt = row.gr ? `Roster Gr.${row.gr}` : `Roster ${memberType}`;
       const existing = get<{ id: string; member_code: string | null }>('SELECT id, member_code FROM customers WHERE cafe_id = ? AND mobile = ?', [CAFE_ID, mobile]);
       const id = existing?.id ?? randomUUID();
       const code = existing?.member_code || memberCode(nextCode);
@@ -736,14 +778,14 @@ function importOfficialRoster() {
       if (!existing) {
         run(
           `INSERT INTO customers (id, cafe_id, name, mobile, order_count, last_order_at, created_at, email, member_code, membership_status, membership_expires_at, emergency_contact, photo_url, access_interest, govt_id_label, govt_id_url, coach_id, plan_id, frozen_until, notes, dob, city, tags)
-           VALUES (?, ?, ?, ?, 0, NULL, ?, ?, ?, 'ACTIVE', ?, '', '', ?, ?, '', NULL, ?, NULL, ?, ?, ?, '')`,
-          [id, CAFE_ID, name, mobile, starts, row.email || '', code, expires, interest, govt, planId, (row.notes || '').slice(0, 2000), row.dob || '', (row.address || '').slice(0, 120)],
+           VALUES (?, ?, ?, ?, 0, NULL, ?, ?, ?, 'ACTIVE', ?, '', '', ?, ?, '', NULL, ?, NULL, ?, ?, ?, ?)`,
+          [id, CAFE_ID, name, mobile, starts, row.email || '', code, expires, interest, govt, planId, (row.notes || '').slice(0, 2000), row.dob || '', (row.address || '').slice(0, 120), tags],
         );
         created += 1;
       } else {
         run(
-          `UPDATE customers SET name = ?, email = ?, membership_status = 'ACTIVE', membership_expires_at = ?, access_interest = ?, govt_id_label = ?, plan_id = ?, frozen_until = NULL, notes = ?, dob = CASE WHEN ? != '' THEN ? ELSE dob END, city = CASE WHEN ? != '' THEN ? ELSE city END, member_code = COALESCE(NULLIF(member_code, ''), ?) WHERE id = ?`,
-          [name, row.email || '', expires, interest, govt, planId, (row.notes || '').slice(0, 2000), row.dob || '', row.dob || '', (row.address || '').slice(0, 120), (row.address || '').slice(0, 120), code, id],
+          `UPDATE customers SET name = ?, email = ?, membership_status = 'ACTIVE', membership_expires_at = ?, access_interest = ?, govt_id_label = ?, plan_id = ?, frozen_until = NULL, notes = ?, dob = CASE WHEN ? != '' THEN ? ELSE dob END, city = CASE WHEN ? != '' THEN ? ELSE city END, tags = ?, member_code = COALESCE(NULLIF(member_code, ''), ?) WHERE id = ?`,
+          [name, row.email || '', expires, interest, govt, planId, (row.notes || '').slice(0, 2000), row.dob || '', row.dob || '', (row.address || '').slice(0, 120), (row.address || '').slice(0, 120), tags, code, id],
         );
         updated += 1;
       }
@@ -2853,8 +2895,8 @@ export function seedGymkhana() {
       clearOperationalData();
     });
   }
-  // v2 = Sheet2 only (1,466). Drops the earlier Sheet6 life-list extras that inflated v1 to 1,627.
-  if (!get<{ id: string }>('SELECT id FROM seed_marks WHERE id = ?', ['roster_import_2013_v2'])) {
+  // v3 = Sheet2 + typed Sheet6 (general / life / dependent / corporate / institutional), filterable in one list.
+  if (!get<{ id: string }>('SELECT id FROM seed_marks WHERE id = ?', ['roster_import_2013_v3'])) {
     try {
       run(`DELETE FROM memberships WHERE id LIKE 'mem_roster_%' AND cafe_id = ?`, [CAFE_ID]);
     } catch {
@@ -2862,7 +2904,7 @@ export function seedGymkhana() {
     }
     run(`DELETE FROM customers WHERE cafe_id = ? AND govt_id_label LIKE 'Roster%'`, [CAFE_ID]);
     importOfficialRoster();
-    run('INSERT OR IGNORE INTO seed_marks (id, created_at) VALUES (?, ?)', ['roster_import_2013_v2', nowIso()]);
+    run('INSERT OR IGNORE INTO seed_marks (id, created_at) VALUES (?, ?)', ['roster_import_2013_v3', nowIso()]);
   }
   if (!wantDemoSeed()) return;
   const demo = get<{ id: string }>('SELECT id FROM customers WHERE cafe_id = ? AND mobile = ?', [CAFE_ID, '9811111111']);
@@ -3308,6 +3350,7 @@ export function registerGymRoutes(
         sport: String(req.query.sport ?? ''),
         from: String(req.query.from ?? ''),
         to: String(req.query.to ?? ''),
+        memberType: String(req.query.memberType ?? req.query.type ?? ''),
       }),
     });
   }));
