@@ -2853,9 +2853,16 @@ export function seedGymkhana() {
       clearOperationalData();
     });
   }
-  if (!get<{ id: string }>('SELECT id FROM seed_marks WHERE id = ?', ['roster_import_2013_v1'])) {
+  // v2 = Sheet2 only (1,466). Drops the earlier Sheet6 life-list extras that inflated v1 to 1,627.
+  if (!get<{ id: string }>('SELECT id FROM seed_marks WHERE id = ?', ['roster_import_2013_v2'])) {
+    try {
+      run(`DELETE FROM memberships WHERE id LIKE 'mem_roster_%' AND cafe_id = ?`, [CAFE_ID]);
+    } catch {
+      /* older DBs */
+    }
+    run(`DELETE FROM customers WHERE cafe_id = ? AND govt_id_label LIKE 'Roster%'`, [CAFE_ID]);
     importOfficialRoster();
-    run('INSERT OR IGNORE INTO seed_marks (id, created_at) VALUES (?, ?)', ['roster_import_2013_v1', nowIso()]);
+    run('INSERT OR IGNORE INTO seed_marks (id, created_at) VALUES (?, ?)', ['roster_import_2013_v2', nowIso()]);
   }
   if (!wantDemoSeed()) return;
   const demo = get<{ id: string }>('SELECT id FROM customers WHERE cafe_id = ? AND mobile = ?', [CAFE_ID, '9811111111']);
