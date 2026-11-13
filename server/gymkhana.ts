@@ -13,6 +13,7 @@ import { GOVT_ID_TYPES, normalizeGovtId } from '../shared/govtId';
 import { normalizeSlots, slotLabel, slotsBetween, summarizeSlots } from '../shared/slots';
 import { TASK_CATEGORIES, TASK_PRIORITIES } from '../shared/maintenance';
 import * as comms from './comms';
+import officialRoster from './roster/members-roster-2013.json';
 
 export const STAFF_ROLES = [
   'SUPER_ADMIN',
@@ -690,6 +691,77 @@ export function importMembersCsv(text: string, actor: string) {
   return { created: created.length, skipped: skipped.length, errors, skippedRows: skipped };
 }
 
+type OfficialRosterMember = {
+  gr: string;
+  name: string;
+  mobile: string;
+  email: string;
+  dob: string;
+  category: string;
+  address: string;
+  notes: string;
+  source: string;
+  syntheticMobile: boolean;
+  planId: string;
+};
+
+function importOfficialRoster() {
+  const roster = officialRoster as { count: number; members: OfficialRosterMember[] };
+  const rows = roster.members ?? [];
+  if (!rows.length) throw new Error('Official member roster is empty.');
+  const planIds = new Set(listPlans(false).map((plan) => plan.id));
+  if (!planIds.has('plan_annual')) throw new Error('Annual plan is missing; cannot import roster.');
+  if (!planIds.has('plan_life')) throw new Error('Life plan is missing; cannot import roster.');
+  let created = 0;
+  let updated = 0;
+  const starts = nowIso();
+  tx(() => {
+    let nextCode = (get<{ n: number }>('SELECT COUNT(*) AS n FROM customers WHERE cafe_id = ?', [CAFE_ID])?.n ?? 0) + 1;
+    for (const row of rows) {
+      const mobile = digits(row.mobile);
+      const name = String(row.name || '').trim();
+      if (!mobile || name.length < 2) {
+        throw new Error(`Roster row Gr.${row.gr || '?'} is missing a name or mobile.`);
+      }
+      const planId = planIds.has(row.planId) ? row.planId : 'plan_annual';
+      const plan = get<PlanRow>('SELECT * FROM membership_plans WHERE id = ? AND cafe_id = ?', [planId, CAFE_ID]);
+      if (!plan) throw new Error(`Plan ${planId} missing for Gr.${row.gr || '?'}.`);
+      const expires = new Date(Date.now() + plan.duration_days * 24 * 60 * 60 * 1000).toISOString();
+      const interest = row.category === 'P' ? 'Life member' : row.category === 'D' ? 'Dependent member' : 'Club member';
+      const govt = row.gr ? `Roster Gr.${row.gr}` : 'Roster member';
+      const existing = get<{ id: string; member_code: string | null }>('SELECT id, member_code FROM customers WHERE cafe_id = ? AND mobile = ?', [CAFE_ID, mobile]);
+      const id = existing?.id ?? randomUUID();
+      const code = existing?.member_code || memberCode(nextCode);
+      if (!existing) nextCode += 1;
+      if (!existing) {
+        run(
+          `INSERT INTO customers (id, cafe_id, name, mobile, order_count, last_order_at, created_at, email, member_code, membership_status, membership_expires_at, emergency_contact, photo_url, access_interest, govt_id_label, govt_id_url, coach_id, plan_id, frozen_until, notes, dob, city, tags)
+           VALUES (?, ?, ?, ?, 0, NULL, ?, ?, ?, 'ACTIVE', ?, '', '', ?, ?, '', NULL, ?, NULL, ?, ?, ?, '')`,
+          [id, CAFE_ID, name, mobile, starts, row.email || '', code, expires, interest, govt, planId, (row.notes || '').slice(0, 2000), row.dob || '', (row.address || '').slice(0, 120)],
+        );
+        created += 1;
+      } else {
+        run(
+          `UPDATE customers SET name = ?, email = ?, membership_status = 'ACTIVE', membership_expires_at = ?, access_interest = ?, govt_id_label = ?, plan_id = ?, frozen_until = NULL, notes = ?, dob = CASE WHEN ? != '' THEN ? ELSE dob END, city = CASE WHEN ? != '' THEN ? ELSE city END, member_code = COALESCE(NULLIF(member_code, ''), ?) WHERE id = ?`,
+          [name, row.email || '', expires, interest, govt, planId, (row.notes || '').slice(0, 2000), row.dob || '', row.dob || '', (row.address || '').slice(0, 120), (row.address || '').slice(0, 120), code, id],
+        );
+        updated += 1;
+      }
+      run(
+        `INSERT OR IGNORE INTO memberships (id, cafe_id, customer_id, plan_id, status, starts_at, expires_at, frozen_until, created_at)
+         VALUES (?, ?, ?, ?, 'ACTIVE', ?, ?, NULL, ?)`,
+        [`mem_roster_${id}`, CAFE_ID, id, planId, starts, expires, starts],
+      );
+      run(
+        `UPDATE memberships SET status = 'ACTIVE', plan_id = ?, expires_at = ?, frozen_until = NULL WHERE customer_id = ? AND id = ?`,
+        [planId, expires, id, `mem_roster_${id}`],
+      );
+    }
+  });
+  audit('Roster import', 'IMPORT_ROSTER', 'member', CAFE_ID, `${created} created · ${updated} refreshed · ${rows.length} total`);
+  return { created, updated, total: rows.length };
+}
+
 export function setMembershipStatus(customerId: string, status: 'ACTIVE' | 'SUSPENDED' | 'FROZEN' | 'PENDING', actor: string, freezeDays = 0) {
   const member = get<{ id: string; plan_id: string | null }>('SELECT id, plan_id FROM customers WHERE id = ? AND cafe_id = ?', [customerId, CAFE_ID]);
   if (!member) throw new AppError(404, 'MEMBER', 'Member not found.');
@@ -1201,6 +1273,10 @@ export function overview() {
   );
   const inside = get<{ n: number }>("SELECT COUNT(*) AS n FROM check_ins WHERE cafe_id = ? AND checked_out_at IS NULL", [CAFE_ID])?.n ?? 0;
   const capacity = get<{ n: number }>('SELECT COALESCE(SUM(capacity), 0) AS n FROM facilities WHERE cafe_id = ?', [CAFE_ID])?.n ?? 0;
+  const pendingSessionRequests = get<{ n: number }>(
+    `SELECT COUNT(*) AS n FROM join_requests WHERE cafe_id = ? AND kind = 'SESSION' AND status IN ('NEW','CONTACTED')`,
+    [CAFE_ID],
+  )?.n ?? 0;
   return {
     totalMembers: members,
     activeMemberships: active,
@@ -1210,6 +1286,7 @@ export function overview() {
     capacity,
     pendingPayments: openSales?.total ?? 0,
     pendingCount: openSales?.n ?? 0,
+    pendingSessionRequests,
     facilities: listFacilities().map((facility) => {
       const current = bookings.filter((row) => row.facilityId === facility.id && OPEN_BOOKING.includes(row.status)).length;
       return { ...facility, currentOccupancy: current, availability: facility.isAvailable && facility.maintenanceStatus === 'OK' ? 'OPEN' : 'BLOCKED' };
@@ -2686,6 +2763,7 @@ export function seedGymkhana() {
     ['plan_student', 'Student', 30, 1500, 'Student rate with a valid ID check at the desk.', 500, 0, 0],
     ['plan_family', 'Family', 365, 32000, 'Two adults and two children on one plan.', 1000, 4, 14],
     ['plan_premium', 'Premium', 365, 42000, 'Priority booking and coaching discount.', 1500, 8, 30],
+    ['plan_life', 'Life', 36500, 0, 'Life membership from the club member roll.', 1500, 8, 60],
   ] as const;
   for (const [id, name, days, price, description, discount, guests, freeze] of plans) {
     run(
@@ -2774,8 +2852,12 @@ export function seedGymkhana() {
     seedOnce('handover_clean_v1', () => {
       clearOperationalData();
     });
-    return;
   }
+  if (!get<{ id: string }>('SELECT id FROM seed_marks WHERE id = ?', ['roster_import_2013_v1'])) {
+    importOfficialRoster();
+    run('INSERT OR IGNORE INTO seed_marks (id, created_at) VALUES (?, ?)', ['roster_import_2013_v1', nowIso()]);
+  }
+  if (!wantDemoSeed()) return;
   const demo = get<{ id: string }>('SELECT id FROM customers WHERE cafe_id = ? AND mobile = ?', [CAFE_ID, '9811111111']);
   if (!demo) {
     const id = 'member_demo';

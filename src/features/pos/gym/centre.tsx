@@ -679,6 +679,11 @@ export function BookingsPage() {
   const facilities = useLoad<{ facilities: Facility[] }>('/api/gym/facilities');
   const path = `/api/gym/bookings?date=${view === 'day' ? date : ''}&facilityId=${facilityId}`;
   const { data, error } = useLoad<{ bookings: Booking[] }>(path);
+  const pending = useLoad<{ requests: JoinRequest[] }>('/api/gym/join-requests?route=STAFF');
+  const pendingSessions = useMemo(
+    () => (pending.data?.requests ?? []).filter((row) => row.kind === 'SESSION' && (row.status === 'NEW' || row.status === 'CONTACTED')),
+    [pending.data],
+  );
   const rows = useMemo(() => {
     const list = data?.bookings ?? [];
     const byFacility = (left: Booking, right: Booking) => left.facility.localeCompare(right.facility) || left.startAt.localeCompare(right.startAt);
@@ -695,13 +700,63 @@ export function BookingsPage() {
     if (stage === 'CANCELLED') return rows.filter((row) => row.status === 'CANCELLED' || row.status === 'NO_SHOW');
     return rows.filter((row) => row.status === stage);
   }, [rows, stage]);
+  const pageError = error || pending.error;
 
   return (
-    <Shell title="Bookings" error={error}>
+    <Shell title="Bookings" error={pageError}>
       <Head title="Bookings">
         <button type="button" className="gk-btn" onClick={() => setView(view === 'day' ? 'week' : 'day')}>{view === 'day' ? 'Week view' : 'Day view'}</button>
         <button type="button" className="gk-btn" onClick={() => navigate(`/pos/backend/bookings/new?date=${date}${facilityId ? `&facility=${facilityId}` : ''}`)}>Create booking</button>
       </Head>
+      {pendingSessions.length ? (
+        <section className="gk-book-pending" aria-label="Pending member booking requests">
+          <div className="gk-section-row">
+            <h3 className="gk-section">Pending from member site ({pendingSessions.length})</h3>
+            <button
+              type="button"
+              className="gk-btn gk-btn--sm"
+              onClick={() => navigate('/pos/backend/people?tab=requests&kind=SESSION')}
+            >
+              Open desk queue
+            </button>
+          </div>
+          <table className="o-be-table gk-table">
+            <thead>
+              <tr>{['Member', 'Sport', 'Requested slot', 'Notes', 'Status', ''].map((label) => <th key={label || 'actions'}>{label}</th>)}</tr>
+            </thead>
+            <tbody>
+              {pendingSessions.map((row) => (
+                <tr
+                  key={row.id}
+                  className="is-link"
+                  onClick={() => navigate(`/pos/backend/membership-requests/${row.id}`)}
+                >
+                  <td>
+                    <strong>{row.name}</strong>
+                    <div className="gk-muted">{row.mobile || row.email || row.ref}</div>
+                  </td>
+                  <td>{row.sport || '—'}</td>
+                  <td>{row.preferredSlotLabel || (row.preferredSlot ? when(row.preferredSlot) : '—')}</td>
+                  <td>{row.notes || '—'}</td>
+                  <td><span className={`gk-pill is-join-${row.status.toLowerCase()}`}>{JOIN_STATUS[row.status] ?? row.status}</span></td>
+                  <td className="gk-actions">
+                    <button
+                      type="button"
+                      className="gk-btn gk-btn--sm gk-btn--primary"
+                      onClick={(event) => {
+                        stop(event);
+                        navigate(`/pos/backend/membership-requests/${row.id}`);
+                      }}
+                    >
+                      Review
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      ) : null}
       <div className="gk-toolbar">
         <input className="gk-input gk-input--date" type="date" value={date} aria-label="Date" onChange={(event) => setDate(event.target.value)} />
         <Dropdown
@@ -733,7 +788,13 @@ export function BookingsPage() {
           href: `/pos/backend/bookings/${row.id}`,
           when: row.startAt,
         }))}
-        empty={rows.length ? 'No bookings in this stage' : 'No bookings yet — create one for this day'}
+        empty={
+          pendingSessions.length
+            ? 'No confirmed bookings yet — approve a pending member request above'
+            : rows.length
+              ? 'No bookings in this stage'
+              : 'No bookings yet — create one for this day, or wait for a member-site request'
+        }
       >
         {(page) => (
           <table className="o-be-table gk-table">
@@ -753,7 +814,17 @@ export function BookingsPage() {
                   <td><BookingStages status={row.status} /></td>
                 </tr>
               ))}
-              {!shown.length ? <tr><td colSpan={8} className="o-be-table__empty">{rows.length ? 'No bookings in this stage' : 'No bookings yet — create one for this day'}</td></tr> : null}
+              {!shown.length ? (
+                <tr>
+                  <td colSpan={8} className="o-be-table__empty">
+                    {pendingSessions.length
+                      ? 'No confirmed bookings yet — approve a pending member request above'
+                      : rows.length
+                        ? 'No bookings in this stage'
+                        : 'No bookings yet — create one for this day, or wait for a member-site request'}
+                  </td>
+                </tr>
+              ) : null}
             </tbody>
           </table>
         )}
@@ -1391,16 +1462,21 @@ function JoinRequestsList({
   lockedTrainerId?: string;
 }) {
   const navigate = useNavigate();
+  const [params] = useSearchParams();
   const title = route === 'TRAINER' ? 'Trainer requests' : 'Desk requests';
   const base = route === 'TRAINER' ? '/pos/backend/trainer-requests' : '/pos/backend/membership-requests';
   const { data, error, reload } = useLoad<{ requests: JoinRequest[] }>(`/api/gym/join-requests?route=${route}`);
   const [q, setQ] = useState('');
   const [status, setStatus] = useState('open');
-  const [kind, setKind] = useState('all');
+  const kindParam = params.get('kind');
+  const [kind, setKind] = useState(kindParam === 'SESSION' || kindParam === 'JOIN' || kindParam === 'REPORT' ? kindParam : 'all');
   const [trainer, setTrainer] = useState('all');
   useEffect(() => {
     if (lockedTrainerId) setTrainer(lockedTrainerId);
   }, [lockedTrainerId]);
+  useEffect(() => {
+    if (kindParam === 'SESSION' || kindParam === 'JOIN' || kindParam === 'REPORT' || kindParam === 'all') setKind(kindParam);
+  }, [kindParam]);
   const requests = data?.requests ?? [];
   const trainerOptions = useMemo(() => {
     const seen = new Map<string, string>();

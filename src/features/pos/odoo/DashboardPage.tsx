@@ -135,6 +135,7 @@ export function DashboardPage() {
     currentOccupancy: number;
     capacity: number;
     pendingPayments: number;
+    pendingSessionRequests?: number;
   } | null>(null);
   const initial = (user?.name ?? 'S').trim().charAt(0).toUpperCase() || 'S';
 
@@ -322,7 +323,14 @@ export function DashboardPage() {
         <section className="o-track__kpis o-track__kpis--four" style={{ margin: 16 }}>
           <article><span>Total members</span><strong>{gym.totalMembers}</strong></article>
           <article><span>Active memberships</span><strong>{gym.activeMemberships}</strong></article>
-          <article><span>Today&apos;s bookings</span><strong>{gym.todaysBookings}</strong></article>
+          <article className="is-link" onClick={() => navigate('/pos/backend/bookings')} style={{ cursor: 'pointer' }}>
+            <span>Today&apos;s bookings</span>
+            <strong>{gym.todaysBookings}</strong>
+          </article>
+          <article className="is-link" onClick={() => navigate('/pos/backend/bookings')} style={{ cursor: 'pointer' }}>
+            <span>Pending member requests</span>
+            <strong>{gym.pendingSessionRequests ?? 0}</strong>
+          </article>
           <article><span>Booking revenue</span><strong>{formatOdooINR(gym.todaysRevenue)}</strong></article>
           <article><span>Current occupancy</span><strong>{gym.currentOccupancy}/{gym.capacity}</strong></article>
           <article><span>Pending payments</span><strong>{formatOdooINR(gym.pendingPayments)}</strong></article>

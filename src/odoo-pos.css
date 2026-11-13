@@ -7332,6 +7332,18 @@ html:has(.odoo-pos--backend) body:has(.odoo-pos--backend) {
   margin: 18px 0 8px;
 }
 
+.gk-book-pending {
+  margin: 0 0 18px;
+  padding: 12px 14px 4px;
+  border: 1px solid #dee2e6;
+  border-radius: 10px;
+  background: #fff8e8;
+}
+
+.gk-book-pending .gk-section-row {
+  margin-top: 0;
+}
+
 .gk-section-row .gk-section {
   margin: 0;
 }
