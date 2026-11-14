@@ -219,8 +219,19 @@ export async function fetchWhatsAppTemplates() {
   const { ok, status, payload } = await graphJson<{
     data?: { id?: string; name: string; language: string; status: string; category: string; components?: { type: string; text?: string }[] }[];
   }>(`/${wabaId()}/message_templates?limit=200`);
-  if (!ok) throw new Error(payload.error?.message || `WhatsApp API ${status}`);
+  if (!ok) throw new Error(graphErrorMessage(payload, status));
   return payload.data ?? [];
+}
+
+function normalizeTemplateLanguage(raw: string) {
+  const value = (raw || 'en_US').trim().replace('-', '_');
+  if (!value || value.toLowerCase() === 'en') return 'en_US';
+  return value;
+}
+
+function graphErrorMessage(payload: { error?: { message?: string; error_user_msg?: string; error_user_title?: string; error_data?: { details?: string } } }, status: number) {
+  const err = payload.error;
+  return err?.error_user_msg || err?.error_data?.details || err?.error_user_title || err?.message || `WhatsApp API ${status}`;
 }
 
 export async function createWhatsAppTemplate(input: {
@@ -236,36 +247,48 @@ export async function createWhatsAppTemplate(input: {
   if (!name) throw new Error('Enter a template name.');
   const body = input.body.trim();
   if (!body) throw new Error('Enter a template body.');
-  const components: Record<string, unknown>[] = [
-    {
-      type: 'BODY',
-      text: body,
-      ...(input.examples?.length
-        ? { example: { body_text: [input.examples] } }
-        : {}),
-    },
-  ];
+  const language = normalizeTemplateLanguage(input.language);
+  const positional = [...body.matchAll(/\{\{(\d+)\}\}/g)].map((match) => Number(match[1]));
+  const named = [...body.matchAll(/\{\{([a-z][a-z0-9_]*)\}\}/gi)].map((match) => match[1]);
+  const examples = (input.examples || []).map((item) => String(item || '').trim()).filter(Boolean);
+  const bodyComponent: Record<string, unknown> = { type: 'BODY', text: body };
+  if (positional.length) {
+    const needed = Math.max(...positional);
+    if (examples.length < needed) {
+      throw new Error(`This body needs ${needed} example value(s) for {{1}}…{{${needed}}}.`);
+    }
+    bodyComponent.example = { body_text: [examples.slice(0, needed)] };
+  } else if (named.length) {
+    bodyComponent.example = {
+      body_text_named_params: named.map((paramName, index) => ({
+        param_name: paramName,
+        example: examples[index] || `sample_${paramName}`,
+      })),
+    };
+  }
+  const components = [bodyComponent];
   const { ok, status, payload } = await graphJson<{
     id?: string;
     status?: string;
     category?: string;
+    error?: { message?: string; error_user_msg?: string; error_user_title?: string; error_data?: { details?: string } };
   }>(`/${wabaId()}/message_templates`, {
     method: 'POST',
     body: JSON.stringify({
       name,
-      language: input.language || 'en',
+      language,
       category: input.category,
+      parameter_format: named.length && !positional.length ? 'NAMED' : 'POSITIONAL',
       components,
-      allow_category_change: true,
     }),
   });
-  if (!ok) throw new Error(payload.error?.message || `WhatsApp API ${status}`);
+  if (!ok) throw new Error(graphErrorMessage(payload, status));
   return {
     id: payload.id || '',
     name,
     status: String(payload.status || 'PENDING').toUpperCase(),
     category: String(payload.category || input.category).toUpperCase(),
-    language: input.language || 'en',
+    language,
     raw: payload,
   };
 }

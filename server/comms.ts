@@ -628,13 +628,18 @@ export async function createManagedTemplate(input: {
   key?: string;
 }) {
   ensureSettings();
-  const created = await createWhatsAppTemplate({
-    name: input.name,
-    language: input.language || 'en',
-    category: input.category || 'UTILITY',
-    body: input.body,
-    examples: input.examples,
-  });
+  let created: Awaited<ReturnType<typeof createWhatsAppTemplate>>;
+  try {
+    created = await createWhatsAppTemplate({
+      name: input.name,
+      language: input.language || 'en_US',
+      category: input.category || 'UTILITY',
+      body: input.body,
+      examples: input.examples,
+    });
+  } catch (err) {
+    throw new AppError(400, 'TEMPLATE', err instanceof Error ? err.message : 'Could not create template on Meta.');
+  }
   const key = (input.key || created.name).trim() || created.name;
   const existing = get<{ id: string }>('SELECT id FROM whatsapp_templates WHERE cafe_id = ? AND key = ? AND language = ?', [CAFE_ID, key, created.language]);
   if (existing) {

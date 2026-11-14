@@ -775,7 +775,8 @@ function TemplatesView() {
   const [rows, setRows] = useState<TemplateRow[]>([]);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  const [name, setName] = useState('pos_utility_demo');
+  const [name, setName] = useState(`pos_utility_demo_${Date.now().toString().slice(-4)}`);
+  const [language, setLanguage] = useState('en_US');
   const [category, setCategory] = useState<'UTILITY' | 'MARKETING' | 'AUTHENTICATION'>('UTILITY');
   const [body, setBody] = useState('Hello {{1}}, your Gymkhana update: {{2}}.');
   const [example1, setExample1] = useState('Asha');
@@ -814,7 +815,7 @@ function TemplatesView() {
           name,
           category,
           body,
-          language: 'en',
+          language,
           examples: [example1, example2].filter(Boolean),
         }),
       });
@@ -846,6 +847,7 @@ function TemplatesView() {
       <form className="gk-comms-form" onSubmit={(event) => void createTemplate(event)}>
         <h3>Create template</h3>
         <label>Name (snake_case)<input value={name} onChange={(event) => setName(event.target.value)} required /></label>
+        <label>Language<input value={language} onChange={(event) => setLanguage(event.target.value)} placeholder="en_US" /></label>
         <label>
           Category
           <select value={category} onChange={(event) => setCategory(event.target.value as typeof category)}>
