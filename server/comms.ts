@@ -5,9 +5,15 @@ import { env } from './env';
 import { CAFE_ID } from './ids';
 import { COMM_TEMPLATES, fillTemplate, templateByEvent, templateByKey, type CommCategory } from '../shared/comms';
 import {
+  createWhatsAppTemplate,
+  encryptAccessToken,
+  exchangeEmbeddedSignupCode,
+  fetchPhoneNumbersForWaba,
   fetchWhatsAppTemplates,
   parseWhatsAppWebhook,
   sendWhatsAppTemplate,
+  sendWhatsAppText,
+  subscribeWabaToApp,
   toWhatsAppNumber,
   verifyWhatsAppSignature,
   verifyWhatsAppWebhookToken,
@@ -487,6 +493,205 @@ export function sendTestMessage(templateKey: string, actor: string) {
   return { ok: true, to: mobile, template: def.key };
 }
 
+/** Live Cloud API send for Meta App Review — awaits Graph and returns the real result (not a fake success). */
+export async function sendDemoMessage(input: {
+  to?: string;
+  templateKey?: string;
+  templateName?: string;
+  language?: string;
+  parameters?: string[];
+  orderId?: string;
+  customerId?: string;
+  actor: string;
+}) {
+  ensureSettings();
+  const settings = get<{ test_number: string }>('SELECT test_number FROM whatsapp_settings WHERE cafe_id = ?', [CAFE_ID]);
+  const mobile = digits(input.to || settings?.test_number || '');
+  if (!mobile) throw new AppError(400, 'TEST', 'Enter an authorized test recipient number.');
+  const def = input.templateKey ? templateByKey(input.templateKey) : undefined;
+  const tpl = def
+    ? get<{ meta_name: string; status: string; category: string; language: string }>(
+      'SELECT meta_name, status, category, language FROM whatsapp_templates WHERE cafe_id = ? AND key = ?',
+      [CAFE_ID, def.key],
+    )
+    : null;
+  const templateName = (input.templateName || tpl?.meta_name || def?.metaName || '').trim();
+  if (!templateName) throw new AppError(400, 'TEMPLATE', 'Select a template.');
+  const language = (input.language || tpl?.language || 'en').trim() || 'en';
+  const category = tpl?.category || def?.category || 'UTILITY';
+  const parameters = Array.isArray(input.parameters)
+    ? input.parameters.map((item) => String(item ?? ''))
+    : def
+      ? varsFor(def.key, {
+        id: input.customerId || 'demo',
+        name: 'Test member',
+        mobile,
+        member_code: 'GK0000',
+        membership_status: 'ACTIVE',
+        membership_expires_at: new Date(Date.now() + 14 * 86400000).toISOString(),
+        created_at: nowIso(),
+        plan_id: null,
+        coach_id: null,
+        access_interest: 'Badminton',
+        email: '',
+      }, { headline: 'Demo', details: 'App Review send from Gymkhana POS.', amount: '₹1.00' })
+      : [];
+  if (whatsappReady() && tpl && tpl.status !== 'APPROVED' && def) {
+    throw new AppError(400, 'TEMPLATE', `Template Meta status is ${tpl.status}. Only APPROVED templates can be sent.`);
+  }
+  const messageId = randomUUID();
+  const campaignId = randomUUID();
+  const now = nowIso();
+  run(
+    `INSERT INTO whatsapp_campaigns (id, cafe_id, name, kind, template_key, category, language, audience, actor, status, recipient_count, excluded_count, created_at, cancelled_at)
+     VALUES (?, ?, ?, 'DEMO', ?, ?, ?, 'demo', ?, 'SENDING', 1, 0, ?, NULL)`,
+    [campaignId, CAFE_ID, `Demo · ${templateName}`, def?.key || templateName, category, language, input.actor, now],
+  );
+  run(
+    `INSERT INTO whatsapp_messages (id, cafe_id, campaign_id, queue_id, customer_id, to_mobile, template_key, category, language, wa_message_id, status, error_code, error_message, created_at, updated_at, message_type, order_id, api_response_json)
+     VALUES (?, ?, ?, NULL, ?, ?, ?, ?, ?, '', 'SENDING', '', '', ?, ?, 'TEMPLATE', ?, '')`,
+    [messageId, CAFE_ID, campaignId, input.customerId || '', mobile, def?.key || templateName, category, language, now, now, input.orderId || ''],
+  );
+  const result = await sendWhatsAppTemplate({ to: mobile, templateName, language, parameters });
+  const rawJson = JSON.stringify(result.raw ?? {}).slice(0, 8_000);
+  if (result.ok) {
+    run(
+      `UPDATE whatsapp_messages SET status = 'ACCEPTED', wa_message_id = ?, api_response_json = ?, sent_at = ?, updated_at = ? WHERE id = ?`,
+      [result.messageId, rawJson, nowIso(), nowIso(), messageId],
+    );
+    run(`UPDATE whatsapp_campaigns SET status = 'SENT' WHERE id = ?`, [campaignId]);
+    return {
+      ok: true as const,
+      to: mobile,
+      templateName,
+      parameters,
+      messageRecordId: messageId,
+      campaignId,
+      waMessageId: result.messageId,
+      status: 'ACCEPTED',
+      graph: result.raw,
+    };
+  }
+  run(
+    `UPDATE whatsapp_messages SET status = 'FAILED', error_code = ?, error_message = ?, api_response_json = ?, failed_at = ?, updated_at = ? WHERE id = ?`,
+    [String(result.status), result.error, rawJson, nowIso(), nowIso(), messageId],
+  );
+  run(`UPDATE whatsapp_campaigns SET status = 'FAILED' WHERE id = ?`, [campaignId]);
+  return {
+    ok: false as const,
+    to: mobile,
+    templateName,
+    parameters,
+    messageRecordId: messageId,
+    campaignId,
+    waMessageId: '',
+    status: 'FAILED',
+    error: result.error,
+    httpStatus: result.status,
+    graph: result.raw,
+  };
+}
+
+export async function sendSessionTextMessage(input: { to: string; body: string; customerId?: string; orderId?: string; actor: string }) {
+  ensureSettings();
+  const mobile = digits(input.to);
+  if (!mobile) throw new AppError(400, 'PHONE', 'Enter a valid recipient number.');
+  const messageId = randomUUID();
+  const now = nowIso();
+  run(
+    `INSERT INTO whatsapp_messages (id, cafe_id, campaign_id, queue_id, customer_id, to_mobile, template_key, category, language, wa_message_id, status, error_code, error_message, created_at, updated_at, message_type, order_id, api_response_json)
+     VALUES (?, ?, NULL, NULL, ?, ?, 'session_text', 'UTILITY', 'en', '', 'SENDING', '', '', ?, ?, 'TEXT', ?, '')`,
+    [messageId, CAFE_ID, input.customerId || '', mobile, now, now, input.orderId || ''],
+  );
+  const result = await sendWhatsAppText({ to: mobile, body: input.body });
+  const rawJson = JSON.stringify(result.raw ?? {}).slice(0, 8_000);
+  if (result.ok) {
+    run(
+      `UPDATE whatsapp_messages SET status = 'ACCEPTED', wa_message_id = ?, api_response_json = ?, sent_at = ?, updated_at = ? WHERE id = ?`,
+      [result.messageId, rawJson, nowIso(), nowIso(), messageId],
+    );
+    return { ok: true as const, messageRecordId: messageId, waMessageId: result.messageId, graph: result.raw };
+  }
+  run(
+    `UPDATE whatsapp_messages SET status = 'FAILED', error_code = ?, error_message = ?, api_response_json = ?, failed_at = ?, updated_at = ? WHERE id = ?`,
+    [String(result.status), result.error, rawJson, nowIso(), nowIso(), messageId],
+  );
+  return { ok: false as const, messageRecordId: messageId, error: result.error, httpStatus: result.status, graph: result.raw };
+}
+
+export async function createManagedTemplate(input: {
+  name: string;
+  language?: string;
+  category?: 'UTILITY' | 'MARKETING' | 'AUTHENTICATION';
+  body: string;
+  examples?: string[];
+  key?: string;
+}) {
+  ensureSettings();
+  const created = await createWhatsAppTemplate({
+    name: input.name,
+    language: input.language || 'en',
+    category: input.category || 'UTILITY',
+    body: input.body,
+    examples: input.examples,
+  });
+  const key = (input.key || created.name).trim() || created.name;
+  const existing = get<{ id: string }>('SELECT id FROM whatsapp_templates WHERE cafe_id = ? AND key = ? AND language = ?', [CAFE_ID, key, created.language]);
+  if (existing) {
+    run(
+      `UPDATE whatsapp_templates SET meta_name = ?, category = ?, status = ?, body = ?, meta_id = ?, synced_at = ? WHERE id = ?`,
+      [created.name, created.category, created.status, input.body, created.id, nowIso(), existing.id],
+    );
+  } else {
+    run(
+      `INSERT INTO whatsapp_templates (id, cafe_id, key, meta_name, language, category, status, body, variables_json, synced_at, meta_id)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, '[]', ?, ?)`,
+      [randomUUID(), CAFE_ID, key, created.name, created.language, created.category, created.status, input.body, nowIso(), created.id],
+    );
+  }
+  return { template: created, local: listLocalTemplates() };
+}
+
+export async function completeEmbeddedSignup(input: {
+  code: string;
+  wabaId: string;
+  phoneNumberId?: string;
+  coexistence?: boolean;
+}) {
+  ensureSettings();
+  const token = await exchangeEmbeddedSignupCode(input.code);
+  const waba = input.wabaId.trim();
+  if (!waba) throw new AppError(400, 'WABA', 'Missing WhatsApp Business Account ID from Embedded Signup.');
+  await subscribeWabaToApp(waba, token);
+  const phones = await fetchPhoneNumbersForWaba(waba, token);
+  const phone = input.phoneNumberId
+    ? phones.find((row) => row.id === input.phoneNumberId) || phones[0]
+    : phones[0];
+  if (!phone?.id) throw new AppError(400, 'PHONE', 'No phone number returned for this WhatsApp account.');
+  const enc = encryptAccessToken(token);
+  const coexistence = input.coexistence ? 'ENABLED' : 'CLOUD_ONLY';
+  run(
+    `UPDATE whatsapp_settings SET phone_number_id = ?, waba_id = ?, access_token_enc = ?, display_phone = ?, connection_method = ?, coexistence_status = ?, onboarding_status = 'CONNECTED', last_sync_at = ?, updated_at = ? WHERE cafe_id = ?`,
+    [
+      phone.id,
+      waba,
+      enc,
+      phone.display_phone_number || '',
+      input.coexistence ? 'embedded_signup_coexistence' : 'embedded_signup',
+      coexistence,
+      nowIso(),
+      nowIso(),
+      CAFE_ID,
+    ],
+  );
+  return {
+    ...getSettingsPublic(),
+    note: input.coexistence
+      ? 'Coexistence onboarding completed. Confirm webhook fields and live messaging before claiming production Coexistence.'
+      : 'Cloud API Embedded Signup completed. Coexistence was not selected for this session.',
+  };
+}
+
 export function cancelCampaign(id: string, actor: string) {
   const row = get<{ status: string }>('SELECT status FROM whatsapp_campaigns WHERE id = ? AND cafe_id = ?', [id, CAFE_ID]);
   if (!row) throw new AppError(404, 'CAMPAIGN', 'Campaign not found.');
@@ -555,9 +760,29 @@ export async function syncTemplates() {
     const language = match?.language || 'en';
     const body = match?.components?.find((item) => item.type === 'BODY')?.text || def.body;
     run(
-      `UPDATE whatsapp_templates SET meta_name = ?, language = ?, category = ?, status = ?, body = ?, synced_at = ? WHERE cafe_id = ? AND key = ?`,
-      [def.metaName, language, category, status, body, now, CAFE_ID, def.key],
+      `UPDATE whatsapp_templates SET meta_name = ?, language = ?, category = ?, status = ?, body = ?, synced_at = ?, meta_id = ? WHERE cafe_id = ? AND key = ?`,
+      [def.metaName, language, category, status, body, now, match?.id || '', CAFE_ID, def.key],
     );
+  }
+  for (const remoteTpl of remote) {
+    const known = COMM_TEMPLATES.some((def) => def.metaName === remoteTpl.name);
+    if (known) continue;
+    const key = remoteTpl.name;
+    const exists = get('SELECT id FROM whatsapp_templates WHERE cafe_id = ? AND key = ? AND language = ?', [CAFE_ID, key, remoteTpl.language || 'en']);
+    const status = String(remoteTpl.status || 'PENDING').toUpperCase();
+    const body = remoteTpl.components?.find((item) => item.type === 'BODY')?.text || '';
+    if (exists) {
+      run(
+        `UPDATE whatsapp_templates SET meta_name = ?, category = ?, status = ?, body = ?, synced_at = ?, meta_id = ? WHERE cafe_id = ? AND key = ? AND language = ?`,
+        [remoteTpl.name, String(remoteTpl.category || 'UTILITY').toUpperCase(), status, body, now, remoteTpl.id || '', CAFE_ID, key, remoteTpl.language || 'en'],
+      );
+    } else {
+      run(
+        `INSERT INTO whatsapp_templates (id, cafe_id, key, meta_name, language, category, status, body, variables_json, synced_at, meta_id)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, '[]', ?, ?)`,
+        [randomUUID(), CAFE_ID, key, remoteTpl.name, remoteTpl.language || 'en', String(remoteTpl.category || 'UTILITY').toUpperCase(), status, body, now, remoteTpl.id || ''],
+      );
+    }
   }
   return listLocalTemplates();
 }
@@ -573,11 +798,32 @@ export function getSettingsPublic() {
     unit_cost_paise: number;
     booking_reminder_hours: number;
     updated_at: string;
-  }>('SELECT phone_number_id, waba_id, graph_version, webhook_verify_token, test_number, unit_cost_paise, booking_reminder_hours, updated_at FROM whatsapp_settings WHERE cafe_id = ?', [CAFE_ID]);
+    access_token_enc: string;
+    display_phone: string;
+    connection_method: string;
+    coexistence_status: string;
+    last_sync_at: string | null;
+    onboarding_status: string;
+    automations_json: string;
+  }>(
+    `SELECT phone_number_id, waba_id, graph_version, webhook_verify_token, test_number, unit_cost_paise, booking_reminder_hours, updated_at,
+            IFNULL(access_token_enc,'') AS access_token_enc, IFNULL(display_phone,'') AS display_phone,
+            IFNULL(connection_method,'env') AS connection_method, IFNULL(coexistence_status,'') AS coexistence_status,
+            last_sync_at, IFNULL(onboarding_status,'') AS onboarding_status, IFNULL(automations_json,'{}') AS automations_json
+     FROM whatsapp_settings WHERE cafe_id = ?`,
+    [CAFE_ID],
+  );
   const missing = whatsappMissing();
+  let automations: Record<string, boolean> = {};
+  try {
+    automations = JSON.parse(row?.automations_json || '{}') as Record<string, boolean>;
+  } catch {
+    automations = {};
+  }
   return {
     phoneNumberId: row?.phone_number_id || env.whatsappPhoneNumberId,
     wabaId: row?.waba_id || env.whatsappWabaId,
+    displayPhone: row?.display_phone || '',
     graphVersion: row?.graph_version || env.whatsappGraphVersion,
     webhookPath: WHATSAPP_WEBHOOK_PATH,
     webhookVerifyToken: env.whatsappVerifyToken || row?.webhook_verify_token || DEFAULT_VERIFY_TOKEN,
@@ -585,8 +831,16 @@ export function getSettingsPublic() {
     testNumber: row?.test_number || '',
     unitCostPaise: row?.unit_cost_paise ?? 0,
     bookingReminderHours: row?.booking_reminder_hours ?? 24,
-    hasAccessToken: Boolean(env.whatsappAccessToken),
+    hasAccessToken: Boolean(env.whatsappAccessToken || row?.access_token_enc),
     hasAppSecret: Boolean(env.whatsappAppSecret),
+    hasAppId: Boolean(env.whatsappAppId),
+    configId: env.whatsappConfigId || '',
+    appId: env.whatsappAppId || '',
+    connectionMethod: row?.connection_method || 'env',
+    coexistenceStatus: row?.coexistence_status || '',
+    onboardingStatus: row?.onboarding_status || '',
+    lastSyncAt: row?.last_sync_at ?? null,
+    automations,
     configured: missing.length === 0,
     missing,
     updatedAt: row?.updated_at ?? null,
@@ -602,12 +856,17 @@ export function saveSettings(input: {
   testNumber?: string;
   unitCostPaise?: number;
   bookingReminderHours?: number;
+  displayPhone?: string;
+  automations?: Record<string, boolean>;
 }) {
   ensureSettings();
   const current = getSettingsPublic();
-  const stored = get<{ webhook_verify_token: string }>('SELECT webhook_verify_token FROM whatsapp_settings WHERE cafe_id = ?', [CAFE_ID]);
+  const stored = get<{ webhook_verify_token: string; automations_json: string }>('SELECT webhook_verify_token, IFNULL(automations_json,\'{}\') AS automations_json FROM whatsapp_settings WHERE cafe_id = ?', [CAFE_ID]);
+  const automations = input.automations
+    ? JSON.stringify(input.automations)
+    : (stored?.automations_json || '{}');
   run(
-    `UPDATE whatsapp_settings SET phone_number_id = ?, waba_id = ?, graph_version = ?, webhook_verify_token = ?, test_number = ?, unit_cost_paise = ?, booking_reminder_hours = ?, updated_at = ? WHERE cafe_id = ?`,
+    `UPDATE whatsapp_settings SET phone_number_id = ?, waba_id = ?, graph_version = ?, webhook_verify_token = ?, test_number = ?, unit_cost_paise = ?, booking_reminder_hours = ?, display_phone = ?, automations_json = ?, updated_at = ? WHERE cafe_id = ?`,
     [
       (input.phoneNumberId ?? current.phoneNumberId).trim(),
       (input.wabaId ?? current.wabaId).trim(),
@@ -616,6 +875,8 @@ export function saveSettings(input: {
       digits(input.testNumber ?? current.testNumber),
       Math.max(0, Math.round(input.unitCostPaise ?? current.unitCostPaise)),
       Math.min(168, Math.max(1, Math.round(input.bookingReminderHours ?? current.bookingReminderHours))),
+      (input.displayPhone ?? current.displayPhone).trim(),
+      automations,
       nowIso(),
       CAFE_ID,
     ],
@@ -648,6 +909,8 @@ export function emitGymEvent(type: string, input: {
   if (!member) return eventId;
   const def = templateByEvent(type);
   if (!def) return eventId;
+  const automationFlags = getSettingsPublic().automations;
+  if (Object.keys(automationFlags).length && automationFlags[type] === false) return eventId;
   const dedupeKey = `${type}:${input.entityId || eventId}:${member.id}`;
   const check = eligibleFor(def.category, member.id, member.mobile);
   if (!check.ok) return eventId;
@@ -764,26 +1027,68 @@ export function applyWebhook(body: unknown, raw: Buffer | string, signature: str
   if (env.whatsappAppSecret && !verifyWhatsAppSignature(raw, signature)) {
     throw new AppError(401, 'WEBHOOK', 'Invalid WhatsApp signature.');
   }
-  const updates = parseWhatsAppWebhook(body);
-  run(
-    `INSERT INTO whatsapp_webhook_events (id, cafe_id, wa_message_id, payload_json, received_at) VALUES (?, ?, ?, ?, ?)`,
-    [randomUUID(), CAFE_ID, updates[0]?.waMessageId ?? '', JSON.stringify(body).slice(0, 20_000), nowIso()],
-  );
-  for (const update of updates) {
+  const parsed = parseWhatsAppWebhook(body);
+  const eventKey = [
+    parsed.fields.join(','),
+    parsed.statuses.map((row) => `${row.waMessageId}:${row.status}`).join('|'),
+    parsed.messages.map((row) => row.waMessageId).join('|'),
+    parsed.echoes.map((row) => row.waMessageId).join('|'),
+  ].join('#');
+  const existing = eventKey
+    ? get<{ id: string }>('SELECT id FROM whatsapp_webhook_events WHERE cafe_id = ? AND event_key = ?', [CAFE_ID, eventKey.slice(0, 500)])
+    : null;
+  if (!existing) {
+    run(
+      `INSERT INTO whatsapp_webhook_events (id, cafe_id, wa_message_id, payload_json, received_at, field, event_key)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`,
+      [
+        randomUUID(),
+        CAFE_ID,
+        parsed.statuses[0]?.waMessageId || parsed.messages[0]?.waMessageId || '',
+        JSON.stringify(body).slice(0, 20_000),
+        nowIso(),
+        parsed.fields.join(',') || 'messages',
+        eventKey.slice(0, 500),
+      ],
+    );
+  }
+  for (const update of parsed.statuses) {
     if (!update.waMessageId) continue;
     const mapped = update.status === 'sent' ? 'SENT' : update.status === 'delivered' ? 'DELIVERED' : update.status === 'read' ? 'READ' : 'FAILED';
     const current = get<{ status: string }>('SELECT status FROM whatsapp_messages WHERE wa_message_id = ?', [update.waMessageId]);
     if (!current) continue;
-    const rank = { QUEUED: 0, ACCEPTED: 1, SENT: 2, DELIVERED: 3, READ: 4, FAILED: 5, SKIPPED: 5 };
+    const rank = { QUEUED: 0, SENDING: 1, ACCEPTED: 2, SENT: 3, DELIVERED: 4, READ: 5, FAILED: 6, SKIPPED: 6 };
     const nextRank = rank[mapped as keyof typeof rank] ?? 0;
     const prevRank = rank[current.status as keyof typeof rank] ?? 0;
     if (mapped !== 'FAILED' && nextRank < prevRank) continue;
+    const stamp = nowIso();
     run(
-      `UPDATE whatsapp_messages SET status = ?, error_code = ?, error_message = ?, updated_at = ? WHERE wa_message_id = ?`,
-      [mapped, update.errorCode, update.errorMessage, nowIso(), update.waMessageId],
+      `UPDATE whatsapp_messages SET status = ?, error_code = ?, error_message = ?, updated_at = ?,
+        sent_at = CASE WHEN ? = 'SENT' AND sent_at IS NULL THEN ? ELSE sent_at END,
+        delivered_at = CASE WHEN ? IN ('DELIVERED','READ') AND delivered_at IS NULL THEN ? ELSE delivered_at END,
+        read_at = CASE WHEN ? = 'READ' AND read_at IS NULL THEN ? ELSE read_at END,
+        failed_at = CASE WHEN ? = 'FAILED' THEN ? ELSE failed_at END
+       WHERE wa_message_id = ?`,
+      [mapped, update.errorCode, update.errorMessage, stamp, mapped, stamp, mapped, stamp, mapped, stamp, mapped, stamp, update.waMessageId],
     );
   }
-  return { ok: true, updates: updates.length };
+  if (parsed.accountUpdates.length || parsed.history.length || parsed.smbAppState.length || parsed.echoes.length) {
+    run(
+      `UPDATE whatsapp_settings SET last_sync_at = ?, coexistence_status = CASE
+         WHEN coexistence_status = '' THEN coexistence_status
+         ELSE coexistence_status
+       END, updated_at = ? WHERE cafe_id = ?`,
+      [nowIso(), nowIso(), CAFE_ID],
+    );
+  }
+  return {
+    ok: true,
+    updates: parsed.statuses.length,
+    messages: parsed.messages.length,
+    echoes: parsed.echoes.length,
+    fields: parsed.fields,
+    duplicate: Boolean(existing),
+  };
 }
 
 export function webhookChallenge(mode: string, token: string, challenge: string) {
@@ -983,6 +1288,45 @@ export function registerCommsRoutes(
   }));
   app.post('/api/gym/communications/test', allowAdmin(), wrap((req, res) => {
     res.json(sendTestMessage(String(req.body?.templateKey ?? 'announcement'), actor(req).name));
+  }));
+  app.post('/api/gym/communications/demo/send', allowAdmin(), wrap(async (req, res) => {
+    res.json(await sendDemoMessage({
+      to: req.body?.to != null ? String(req.body.to) : undefined,
+      templateKey: req.body?.templateKey != null ? String(req.body.templateKey) : undefined,
+      templateName: req.body?.templateName != null ? String(req.body.templateName) : undefined,
+      language: req.body?.language != null ? String(req.body.language) : undefined,
+      parameters: Array.isArray(req.body?.parameters) ? req.body.parameters.map((item: unknown) => String(item ?? '')) : undefined,
+      orderId: req.body?.orderId != null ? String(req.body.orderId) : undefined,
+      customerId: req.body?.customerId != null ? String(req.body.customerId) : undefined,
+      actor: actor(req).name,
+    }));
+  }));
+  app.post('/api/gym/communications/session-text', allowAdmin(), wrap(async (req, res) => {
+    res.json(await sendSessionTextMessage({
+      to: String(req.body?.to ?? ''),
+      body: String(req.body?.body ?? ''),
+      customerId: req.body?.customerId != null ? String(req.body.customerId) : undefined,
+      orderId: req.body?.orderId != null ? String(req.body.orderId) : undefined,
+      actor: actor(req).name,
+    }));
+  }));
+  app.post('/api/gym/communications/templates', allowAdmin(), wrap(async (req, res) => {
+    res.status(201).json(await createManagedTemplate({
+      name: String(req.body?.name ?? ''),
+      language: req.body?.language != null ? String(req.body.language) : 'en',
+      category: (String(req.body?.category ?? 'UTILITY').toUpperCase() as 'UTILITY' | 'MARKETING' | 'AUTHENTICATION'),
+      body: String(req.body?.body ?? ''),
+      examples: Array.isArray(req.body?.examples) ? req.body.examples.map((item: unknown) => String(item ?? '')) : undefined,
+      key: req.body?.key != null ? String(req.body.key) : undefined,
+    }));
+  }));
+  app.post('/api/gym/communications/embedded-signup', allowAdmin(), wrap(async (req, res) => {
+    res.json(await completeEmbeddedSignup({
+      code: String(req.body?.code ?? ''),
+      wabaId: String(req.body?.wabaId ?? ''),
+      phoneNumberId: req.body?.phoneNumberId != null ? String(req.body.phoneNumberId) : undefined,
+      coexistence: Boolean(req.body?.coexistence),
+    }));
   }));
   app.get('/api/gym/communications/settings', allowAdmin(), wrap((_req, res) => {
     res.json(getSettingsPublic());

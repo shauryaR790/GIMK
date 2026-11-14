@@ -53,6 +53,7 @@ export function peopleTabId(pathname: string, tab: string | null) {
 
 export const COMMUNICATIONS_TABS = [
   { id: 'overview', label: 'Overview', to: '/pos/backend/communications' },
+  { id: 'demo', label: 'App Review demo', to: '/pos/backend/communications/demo' },
   { id: 'compose', label: 'Compose', to: '/pos/backend/communications/compose' },
   { id: 'audience', label: 'Active members', to: '/pos/backend/communications/audience' },
   { id: 'automations', label: 'Automations', to: '/pos/backend/communications/automations' },
@@ -63,6 +64,7 @@ export const COMMUNICATIONS_TABS = [
 ] as const;
 
 export function communicationsTabId(pathname: string) {
+  if (pathname.includes('/communications/demo')) return 'demo';
   if (pathname.includes('/communications/compose')) return 'compose';
   if (pathname.includes('/communications/audience')) return 'audience';
   if (pathname.includes('/communications/automations')) return 'automations';

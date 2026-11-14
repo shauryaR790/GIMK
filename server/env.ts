@@ -48,10 +48,13 @@ export const env = {
   razorpayKeySecret: process.env.RAZORPAY_KEY_SECRET || '',
   whatsappAccessToken: process.env.WHATSAPP_ACCESS_TOKEN || '',
   whatsappPhoneNumberId: process.env.WHATSAPP_PHONE_NUMBER_ID || '',
-  whatsappWabaId: process.env.WHATSAPP_WABA_ID || '',
+  /** Prefer WHATSAPP_BUSINESS_ACCOUNT_ID; WHATSAPP_WABA_ID kept as alias. */
+  whatsappWabaId: process.env.WHATSAPP_BUSINESS_ACCOUNT_ID || process.env.WHATSAPP_WABA_ID || '',
+  whatsappAppId: process.env.WHATSAPP_APP_ID || '',
   whatsappAppSecret: process.env.WHATSAPP_APP_SECRET || '',
-  whatsappVerifyToken: process.env.WHATSAPP_VERIFY_TOKEN || '',
-  whatsappGraphVersion: process.env.WHATSAPP_GRAPH_VERSION || 'v21.0',
+  whatsappVerifyToken: process.env.WHATSAPP_WEBHOOK_VERIFY_TOKEN || process.env.WHATSAPP_VERIFY_TOKEN || '',
+  whatsappConfigId: process.env.WHATSAPP_CONFIG_ID || '',
+  whatsappGraphVersion: process.env.WHATSAPP_API_VERSION || process.env.WHATSAPP_GRAPH_VERSION || 'v21.0',
 };
 
 export function isProduction() {

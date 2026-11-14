@@ -748,7 +748,25 @@ CREATE TABLE IF NOT EXISTS whatsapp_webhook_events (
   payload_json TEXT NOT NULL,
   received_at TEXT NOT NULL
 );
+CREATE UNIQUE INDEX IF NOT EXISTS idx_wa_webhook_dedupe ON whatsapp_webhook_events(cafe_id, wa_message_id) WHERE wa_message_id != '';
 `);
+  addColumn(database, 'whatsapp_settings', 'access_token_enc', "TEXT NOT NULL DEFAULT ''");
+  addColumn(database, 'whatsapp_settings', 'display_phone', "TEXT NOT NULL DEFAULT ''");
+  addColumn(database, 'whatsapp_settings', 'connection_method', "TEXT NOT NULL DEFAULT 'env'");
+  addColumn(database, 'whatsapp_settings', 'coexistence_status', "TEXT NOT NULL DEFAULT ''");
+  addColumn(database, 'whatsapp_settings', 'last_sync_at', 'TEXT');
+  addColumn(database, 'whatsapp_settings', 'automations_json', "TEXT NOT NULL DEFAULT '{}'");
+  addColumn(database, 'whatsapp_settings', 'onboarding_status', "TEXT NOT NULL DEFAULT ''");
+  addColumn(database, 'whatsapp_messages', 'message_type', "TEXT NOT NULL DEFAULT 'TEMPLATE'");
+  addColumn(database, 'whatsapp_messages', 'order_id', "TEXT NOT NULL DEFAULT ''");
+  addColumn(database, 'whatsapp_messages', 'api_response_json', "TEXT NOT NULL DEFAULT ''");
+  addColumn(database, 'whatsapp_messages', 'sent_at', 'TEXT');
+  addColumn(database, 'whatsapp_messages', 'delivered_at', 'TEXT');
+  addColumn(database, 'whatsapp_messages', 'read_at', 'TEXT');
+  addColumn(database, 'whatsapp_messages', 'failed_at', 'TEXT');
+  addColumn(database, 'whatsapp_templates', 'meta_id', "TEXT NOT NULL DEFAULT ''");
+  addColumn(database, 'whatsapp_webhook_events', 'field', "TEXT NOT NULL DEFAULT ''");
+  addColumn(database, 'whatsapp_webhook_events', 'event_key', "TEXT NOT NULL DEFAULT ''");
   const userVersion = (database.prepare('PRAGMA user_version').get() as { user_version: number }).user_version;
   if (userVersion < 2) {
     database.exec('UPDATE orders SET customer_id = NULL');

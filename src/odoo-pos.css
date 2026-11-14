@@ -9231,6 +9231,42 @@ body:has(.o-login),
   padding: 0 16px 8px;
 }
 
+.gk-comms-form select {
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid #3a3a3a;
+  background: #111;
+  color: #fff;
+}
+
+.gk-comms-status,
+.gk-comms-result {
+  display: grid;
+  gap: 6px;
+  max-width: 720px;
+  margin: 0 16px 20px;
+  padding: 14px 16px;
+  border: 1px solid #3a3a3a;
+  background: #141414;
+}
+
+.gk-comms-json {
+  margin: 8px 0 0;
+  padding: 12px;
+  overflow: auto;
+  max-height: 280px;
+  font-size: 12px;
+  background: #0a0a0a;
+  border: 1px solid #2a2a2a;
+}
+
+.gk-check {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  grid-template-columns: none !important;
+}
+
 .odoo-pos--backend .gk-comms-form,
 .odoo-pos--backend .gk-comms-form label,
 .odoo-pos--backend .gk-comms-confirm,

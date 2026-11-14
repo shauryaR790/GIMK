@@ -74,6 +74,7 @@ type Preview = {
 type Settings = {
   phoneNumberId: string;
   wabaId: string;
+  displayPhone?: string;
   graphVersion: string;
   webhookPath: string;
   webhookVerifyToken: string;
@@ -83,9 +84,31 @@ type Settings = {
   bookingReminderHours: number;
   hasAccessToken: boolean;
   hasAppSecret: boolean;
+  hasAppId?: boolean;
+  configId?: string;
+  appId?: string;
+  connectionMethod?: string;
+  coexistenceStatus?: string;
+  onboardingStatus?: string;
+  lastSyncAt?: string | null;
+  automations?: Record<string, boolean>;
   configured: boolean;
   missing: string[];
   consentWording: string;
+};
+
+type DemoResult = {
+  ok: boolean;
+  to: string;
+  templateName: string;
+  parameters: string[];
+  messageRecordId: string;
+  campaignId: string;
+  waMessageId: string;
+  status: string;
+  error?: string;
+  httpStatus?: number;
+  graph?: unknown;
 };
 
 type MemberRow = {
@@ -164,6 +187,7 @@ export function CommunicationsPage() {
   const { pathname } = useLocation();
   const params = useParams();
   const tab = params.tab || communicationsTabId(pathname);
+  if (tab === 'demo') return <DemoSendView />;
   if (tab === 'compose') return <ComposeView />;
   if (tab === 'audience') return <AudienceView />;
   if (tab === 'automations') return <AutomationsView />;
@@ -172,6 +196,132 @@ export function CommunicationsPage() {
   if (tab === 'reports') return params.id ? <ReportView id={params.id} /> : <HistoryView reports />;
   if (tab === 'settings') return <SettingsView />;
   return <OverviewView />;
+}
+
+function DemoSendView() {
+  const [templates, setTemplates] = useState<TemplateRow[]>([]);
+  const [settings, setSettings] = useState<Settings | null>(null);
+  const [to, setTo] = useState('');
+  const [templateKey, setTemplateKey] = useState('announcement');
+  const [language, setLanguage] = useState('en');
+  const [params, setParams] = useState<string[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [result, setResult] = useState<DemoResult | null>(null);
+
+  const selected = templates.find((row) => row.key === templateKey) || templates[0];
+  const catalog = templateByKey(templateKey);
+  const placeholders = catalog?.variables.length
+    ? catalog.variables
+    : Array.from({ length: (selected?.body.match(/\{\{[^}]+\}\}/g) || []).length }, (_, index) => ({ key: `var${index + 1}`, label: `Variable ${index + 1}` }));
+
+  useEffect(() => {
+    void api<{ templates: TemplateRow[] }>('/api/gym/communications/templates').then((data) => {
+      setTemplates(data.templates);
+      if (data.templates[0]) setTemplateKey(data.templates[0].key);
+    }).catch((err) => pushToast(err instanceof Error ? err.message : 'Could not load templates.', 'err'));
+    void api<Settings>('/api/gym/communications/settings').then((row) => {
+      setSettings(row);
+      setTo(row.testNumber || '');
+    }).catch((err) => pushToast(err instanceof Error ? err.message : 'Managers only.', 'err'));
+  }, []);
+
+  useEffect(() => {
+    const count = placeholders.length;
+    setParams((prev) => Array.from({ length: count }, (_, index) => prev[index] || ''));
+  }, [templateKey, placeholders.length]);
+
+  const preview = fillTemplate(
+    catalog?.body || selected?.body || selected?.localBody || '',
+    Object.fromEntries(placeholders.map((item, index) => [item.key, params[index] || `{{${item.key}}}`])),
+  );
+
+  async function send(event: FormEvent) {
+    event.preventDefault();
+    setBusy(true);
+    setResult(null);
+    try {
+      const data = await api<DemoResult>('/api/gym/communications/demo/send', {
+        method: 'POST',
+        body: JSON.stringify({
+          to,
+          templateKey: selected?.key || templateKey,
+          templateName: selected?.meta_name,
+          language: language || selected?.language || 'en',
+          parameters: params,
+        }),
+      });
+      setResult(data);
+      if (data.ok) pushToast(`WhatsApp accepted · ${data.waMessageId}`);
+      else pushToast(data.error || 'Send failed', 'err');
+    } catch (err) {
+      pushToast(err instanceof Error ? err.message : 'Send failed.', 'err');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <Shell title="App Review demo">
+      <header className="o-track__hello">
+        <h2>Send WhatsApp message</h2>
+      </header>
+      <p className="gk-muted">
+        Live Cloud API call for Meta App Review (<code>whatsapp_business_messaging</code>). Uses your server token — nothing is faked.
+      </p>
+      {settings && !settings.configured ? (
+        <p className="gk-comms-warn">Missing {settings.missing.join(', ')}. Set server env and Settings before recording.</p>
+      ) : null}
+      <form className="gk-comms-form" onSubmit={(event) => void send(event)}>
+        <label>
+          Recipient (authorized test number)
+          <input value={to} onChange={(event) => setTo(event.target.value)} placeholder="91XXXXXXXXXX or 10-digit" required />
+        </label>
+        <label>
+          Template
+          <select value={selected?.key || templateKey} onChange={(event) => setTemplateKey(event.target.value)}>
+            {templates.map((row) => (
+              <option key={row.id} value={row.key}>
+                {row.label || row.key} · {statusLabel(row.status)} · {row.meta_name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Language
+          <input value={language} onChange={(event) => setLanguage(event.target.value)} />
+        </label>
+        {placeholders.map((item, index) => (
+          <label key={item.key}>
+            {item.label}
+            <input
+              value={params[index] || ''}
+              onChange={(event) => setParams((prev) => prev.map((value, i) => (i === index ? event.target.value : value)))}
+              placeholder={`{{${item.key}}}`}
+            />
+          </label>
+        ))}
+        <div className="gk-comms-preview">
+          <strong>Preview</strong>
+          <p>{preview || 'Select a template'}</p>
+          <p className="gk-muted">Meta status: {statusLabel(selected?.status || 'NOT_SYNCED')} · Graph name: {selected?.meta_name || '—'}</p>
+        </div>
+        <button type="submit" className="gk-btn" disabled={busy || !to}>
+          {busy ? 'Calling Cloud API…' : 'Send WhatsApp Message'}
+        </button>
+      </form>
+      {result ? (
+        <section className="gk-comms-result">
+          <h3>{result.ok ? 'Accepted by Meta' : 'API error'}</h3>
+          <p>Status: {result.status}{result.error ? ` · ${result.error}` : ''}</p>
+          <p>Recipient: {result.to}</p>
+          <p>Template: {result.templateName}</p>
+          <p>WhatsApp message id: {result.waMessageId || '—'}</p>
+          <p>Record id: {result.messageRecordId}</p>
+          <pre className="gk-comms-json">{JSON.stringify(result.graph ?? { error: result.error, httpStatus: result.httpStatus }, null, 2)}</pre>
+        </section>
+      ) : null}
+    </Shell>
+  );
 }
 
 function OverviewView() {
@@ -625,6 +775,11 @@ function TemplatesView() {
   const [rows, setRows] = useState<TemplateRow[]>([]);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [name, setName] = useState('pos_utility_demo');
+  const [category, setCategory] = useState<'UTILITY' | 'MARKETING' | 'AUTHENTICATION'>('UTILITY');
+  const [body, setBody] = useState('Hello {{1}}, your Gymkhana update: {{2}}.');
+  const [example1, setExample1] = useState('Asha');
+  const [example2, setExample2] = useState('Your booking is confirmed.');
   const load = useCallback(async () => {
     try {
       const data = await api<{ templates: TemplateRow[] }>('/api/gym/communications/templates');
@@ -649,6 +804,28 @@ function TemplatesView() {
       setBusy(false);
     }
   }
+  async function createTemplate(event: FormEvent) {
+    event.preventDefault();
+    setBusy(true);
+    try {
+      const data = await api<{ template: { name: string; status: string }; local: TemplateRow[] }>('/api/gym/communications/templates', {
+        method: 'POST',
+        body: JSON.stringify({
+          name,
+          category,
+          body,
+          language: 'en',
+          examples: [example1, example2].filter(Boolean),
+        }),
+      });
+      setRows(data.local);
+      pushToast(`Template submitted · Meta status ${data.template.status}`);
+    } catch (err) {
+      pushToast(err instanceof Error ? err.message : 'Could not create template.', 'err');
+    } finally {
+      setBusy(false);
+    }
+  }
   async function test(key: string) {
     try {
       await api('/api/gym/communications/test', { method: 'POST', body: JSON.stringify({ templateKey: key }) });
@@ -663,7 +840,25 @@ function TemplatesView() {
         <h2>Message templates</h2>
         <button type="button" className="gk-btn" disabled={busy} onClick={() => void sync()}>{busy ? 'Syncing…' : 'Sync from Meta'}</button>
       </header>
-      <p className="gk-muted">Approval status comes from Meta after sync. A local draft is not treated as approved.</p>
+      <p className="gk-muted">
+        Create and refresh via WhatsApp Business Management API for App Review (<code>whatsapp_business_management</code>). Pending or rejected is shown as Meta returns it — never forced to Approved.
+      </p>
+      <form className="gk-comms-form" onSubmit={(event) => void createTemplate(event)}>
+        <h3>Create template</h3>
+        <label>Name (snake_case)<input value={name} onChange={(event) => setName(event.target.value)} required /></label>
+        <label>
+          Category
+          <select value={category} onChange={(event) => setCategory(event.target.value as typeof category)}>
+            <option value="UTILITY">UTILITY</option>
+            <option value="MARKETING">MARKETING</option>
+            <option value="AUTHENTICATION">AUTHENTICATION</option>
+          </select>
+        </label>
+        <label>Body<textarea value={body} onChange={(event) => setBody(event.target.value)} rows={3} required /></label>
+        <label>Example for {'{{1}}'}<input value={example1} onChange={(event) => setExample1(event.target.value)} /></label>
+        <label>Example for {'{{2}}'}<input value={example2} onChange={(event) => setExample2(event.target.value)} /></label>
+        <button type="submit" className="gk-btn" disabled={busy}>{busy ? 'Submitting…' : 'Submit to Meta'}</button>
+      </form>
       <table className="o-be-table gk-table">
         <thead><tr><th>Template</th><th>Meta name</th><th>Category</th><th>Status</th><th>Preview</th><th /></tr></thead>
         <tbody>
@@ -674,7 +869,7 @@ function TemplatesView() {
               <td>{row.category}</td>
               <td>{statusLabel(row.status)}</td>
               <td className="gk-muted">{row.localBody || row.body}</td>
-              <td className="gk-actions"><button type="button" className="gk-btn gk-btn--sm" onClick={() => void test(row.key)}>Test</button></td>
+              <td className="gk-actions"><button type="button" className="gk-btn gk-btn--sm" onClick={() => void test(row.key)}>Queue test</button></td>
             </tr>
           ))}
           {!rows.length ? <tr><td colSpan={6} className="o-be-table__empty">No templates yet — they appear after the first load</td></tr> : null}
@@ -810,10 +1005,42 @@ function ReportView({ id }: { id: string }) {
   );
 }
 
+declare global {
+  interface Window {
+    fbAsyncInit?: () => void;
+    FB?: {
+      init: (opts: Record<string, unknown>) => void;
+      login: (cb: (response: { authResponse?: { code?: string } }) => void, opts: Record<string, unknown>) => void;
+    };
+  }
+}
+
+function loadFacebookSdk(appId: string) {
+  return new Promise<void>((resolve, reject) => {
+    if (window.FB) {
+      resolve();
+      return;
+    }
+    window.fbAsyncInit = () => {
+      window.FB?.init({ appId, cookie: true, xfbml: false, version: 'v21.0' });
+      resolve();
+    };
+    const existing = document.getElementById('facebook-jssdk');
+    if (existing) return;
+    const script = document.createElement('script');
+    script.id = 'facebook-jssdk';
+    script.async = true;
+    script.src = 'https://connect.facebook.net/en_US/sdk.js';
+    script.onerror = () => reject(new Error('Could not load Facebook SDK'));
+    document.body.appendChild(script);
+  });
+}
+
 function SettingsView() {
   const [data, setData] = useState<Settings | null>(null);
   const [phoneNumberId, setPhoneNumberId] = useState('');
   const [wabaId, setWabaId] = useState('');
+  const [displayPhone, setDisplayPhone] = useState('');
   const [graphVersion, setGraphVersion] = useState('v21.0');
   const [verifyToken, setVerifyToken] = useState('');
   const [testNumber, setTestNumber] = useState('');
@@ -821,17 +1048,39 @@ function SettingsView() {
   const [hours, setHours] = useState('24');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [sessionWaba, setSessionWaba] = useState('');
+  const [sessionPhone, setSessionPhone] = useState('');
+  const [coexistence, setCoexistence] = useState(true);
+
   useEffect(() => {
     void api<Settings>('/api/gym/communications/settings').then((row) => {
       setData(row);
       setPhoneNumberId(row.phoneNumberId);
       setWabaId(row.wabaId);
+      setDisplayPhone(row.displayPhone || '');
       setGraphVersion(row.graphVersion);
       setVerifyToken(row.webhookVerifyToken);
       setTestNumber(row.testNumber);
       setUnit(String(row.unitCostPaise));
       setHours(String(row.bookingReminderHours));
     }).catch((err) => setError(err instanceof Error ? err.message : 'Managers only.'));
+  }, []);
+
+  useEffect(() => {
+    function onMessage(event: MessageEvent) {
+      if (typeof event.origin !== 'string' || !event.origin.includes('facebook.com')) return;
+      try {
+        const payload = typeof event.data === 'string' ? JSON.parse(event.data) as { type?: string; event?: string; data?: { waba_id?: string; phone_number_id?: string } } : event.data as { type?: string; event?: string; data?: { waba_id?: string; phone_number_id?: string } };
+        if (payload?.type !== 'WA_EMBEDDED_SIGNUP') return;
+        if (payload.data?.waba_id) setSessionWaba(payload.data.waba_id);
+        if (payload.data?.phone_number_id) setSessionPhone(payload.data.phone_number_id);
+        if (payload.event === 'FINISH_WHATSAPP_BUSINESS_APP_ONBOARDING') setCoexistence(true);
+      } catch {
+        /* ignore non-JSON */
+      }
+    }
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
   }, []);
 
   async function save(event: FormEvent) {
@@ -843,6 +1092,7 @@ function SettingsView() {
         body: JSON.stringify({
           phoneNumberId,
           wabaId,
+          displayPhone,
           graphVersion,
           webhookVerifyToken: verifyToken || undefined,
           testNumber,
@@ -860,29 +1110,108 @@ function SettingsView() {
     }
   }
 
+  async function connectExisting() {
+    if (!data?.appId || !data.configId) {
+      pushToast('Set WHATSAPP_APP_ID and WHATSAPP_CONFIG_ID on the server first.', 'err');
+      return;
+    }
+    setBusy(true);
+    try {
+      await loadFacebookSdk(data.appId);
+      await new Promise<void>((resolve, reject) => {
+        window.FB?.login((response) => {
+          void (async () => {
+            try {
+              const code = response.authResponse?.code;
+              if (!code) {
+                reject(new Error('Embedded Signup did not return an authorization code.'));
+                return;
+              }
+              const row = await api<Settings & { note?: string; displayPhone?: string }>('/api/gym/communications/embedded-signup', {
+                method: 'POST',
+                body: JSON.stringify({
+                  code,
+                  wabaId: sessionWaba || wabaId,
+                  phoneNumberId: sessionPhone || undefined,
+                  coexistence,
+                }),
+              });
+              setData(row);
+              setPhoneNumberId(row.phoneNumberId);
+              setWabaId(row.wabaId);
+              setDisplayPhone(row.displayPhone || '');
+              pushToast(row.note || 'WhatsApp account connected');
+              resolve();
+            } catch (err) {
+              reject(err instanceof Error ? err : new Error('Embedded Signup failed'));
+            }
+          })();
+        }, {
+          config_id: data.configId,
+          response_type: 'code',
+          override_default_response_type: true,
+          extras: coexistence
+            ? { setup: {}, featureType: 'whatsapp_business_app_onboarding', sessionInfoVersion: '3' }
+            : { setup: {} },
+        });
+      });
+    } catch (err) {
+      pushToast(err instanceof Error ? err.message : 'Could not start Embedded Signup.', 'err');
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return (
     <Shell title="WhatsApp settings" error={error}>
       <header className="o-track__hello"><h2>WhatsApp settings</h2></header>
       {data ? (
-        <form className="gk-comms-form" onSubmit={(event) => void save(event)}>
-          <p className="gk-muted">{data.consentWording}</p>
-          {data.missing.length ? <p className="gk-comms-warn">Still missing: {data.missing.join(', ')}. Access token and app secret stay in server env only.</p> : <p>Cloud API credentials are present.</p>}
-          <p className="gk-muted">Access token: {data.hasAccessToken ? 'set in env' : 'missing WHATSAPP_ACCESS_TOKEN'}. App secret: {data.hasAppSecret ? 'set in env' : 'missing WHATSAPP_APP_SECRET'}.</p>
-          <label>Phone number ID<input value={phoneNumberId} onChange={(event) => setPhoneNumberId(event.target.value)} autoComplete="off" /></label>
-          <label>WhatsApp Business Account ID<input value={wabaId} onChange={(event) => setWabaId(event.target.value)} autoComplete="off" /></label>
-          <label>Graph API version<input value={graphVersion} onChange={(event) => setGraphVersion(event.target.value)} /></label>
-          <label>
-            Callback URL
-            <input readOnly value={`${window.location.origin}${data.webhookPath || '/api/webhooks/whatsapp'}`} onFocus={(event) => event.currentTarget.select()} />
-          </label>
-          <p className="gk-muted">Paste that into Meta → Callback URL. Meta needs a public https URL, not localhost. On Vercel use the live site origin with the same path.</p>
-          <label>Verify token<input value={verifyToken} onChange={(event) => setVerifyToken(event.target.value)} placeholder="Same value as Meta Verify token" autoComplete="off" /></label>
-          <p className="gk-muted">Paste the same verify token into Meta. Leave client certificate off.</p>
-          <label>Authorized test number<input value={testNumber} onChange={(event) => setTestNumber(event.target.value)} placeholder="10-digit mobile" /></label>
-          <label>Estimated cost per message (paise)<input value={unit} inputMode="numeric" onChange={(event) => setUnit(event.target.value)} /></label>
-          <label>Booking reminder hours<input value={hours} inputMode="numeric" onChange={(event) => setHours(event.target.value)} /></label>
-          <button type="submit" className="gk-btn" disabled={busy}>{busy ? 'Saving…' : 'Save'}</button>
-        </form>
+        <>
+          <section className="gk-comms-status">
+            <p><strong>Integration:</strong> {data.configured ? 'Ready' : 'Incomplete'}</p>
+            <p><strong>Connection:</strong> {data.connectionMethod || 'env'}</p>
+            <p><strong>Onboarding:</strong> {data.onboardingStatus || '—'}</p>
+            <p><strong>Coexistence:</strong> {data.coexistenceStatus || 'Not claimed yet'}</p>
+            <p><strong>Display number:</strong> {data.displayPhone || '—'}</p>
+            <p><strong>Phone number ID:</strong> {data.phoneNumberId || '—'}</p>
+            <p><strong>WABA ID:</strong> {data.wabaId || '—'}</p>
+            <p><strong>Last sync:</strong> {data.lastSyncAt ? when(data.lastSyncAt) : '—'}</p>
+          </section>
+          <div className="gk-comms-form">
+            <h3>WhatsApp Coexistence</h3>
+            <p className="gk-muted">
+              Connect an existing WhatsApp Business app number through Meta Embedded Signup (v4 config + <code>whatsapp_business_app_onboarding</code>).
+              Requires Tech Provider / App Review completion before production use. Do not delete the restaurant Business app account.
+            </p>
+            <label className="gk-check">
+              <input type="checkbox" checked={coexistence} onChange={(event) => setCoexistence(event.target.checked)} />
+              Use WhatsApp Business app onboarding (Coexistence)
+            </label>
+            <button type="button" className="gk-btn" disabled={busy || !data.appId || !data.configId} onClick={() => void connectExisting()}>
+              {busy ? 'Connecting…' : 'Connect Existing WhatsApp Business Account'}
+            </button>
+            {!data.appId || !data.configId ? <p className="gk-comms-warn">Missing WHATSAPP_APP_ID or WHATSAPP_CONFIG_ID in server env.</p> : null}
+          </div>
+          <form className="gk-comms-form" onSubmit={(event) => void save(event)}>
+            <p className="gk-muted">{data.consentWording}</p>
+            {data.missing.length ? <p className="gk-comms-warn">Still missing: {data.missing.join(', ')}. Access token and app secret stay in server env only.</p> : <p>Cloud API credentials are present.</p>}
+            <p className="gk-muted">Access token: {data.hasAccessToken ? 'set (env or encrypted connection)' : 'missing'}. App secret: {data.hasAppSecret ? 'set in env' : 'missing WHATSAPP_APP_SECRET'}.</p>
+            <label>Phone number ID<input value={phoneNumberId} onChange={(event) => setPhoneNumberId(event.target.value)} autoComplete="off" /></label>
+            <label>WhatsApp Business Account ID<input value={wabaId} onChange={(event) => setWabaId(event.target.value)} autoComplete="off" /></label>
+            <label>Display phone<input value={displayPhone} onChange={(event) => setDisplayPhone(event.target.value)} autoComplete="off" /></label>
+            <label>Graph API version<input value={graphVersion} onChange={(event) => setGraphVersion(event.target.value)} /></label>
+            <label>
+              Callback URL
+              <input readOnly value={`${window.location.origin}${data.webhookPath || '/api/webhooks/whatsapp'}`} onFocus={(event) => event.currentTarget.select()} />
+            </label>
+            <p className="gk-muted">Meta webhook fields to enable: messages, message_template_status_update, account_update, history, smb_app_state_sync, smb_message_echoes.</p>
+            <label>Verify token<input value={verifyToken} onChange={(event) => setVerifyToken(event.target.value)} placeholder="Same value as Meta Verify token" autoComplete="off" /></label>
+            <label>Authorized test number<input value={testNumber} onChange={(event) => setTestNumber(event.target.value)} placeholder="10-digit mobile" /></label>
+            <label>Estimated cost per message (paise)<input value={unit} inputMode="numeric" onChange={(event) => setUnit(event.target.value)} /></label>
+            <label>Booking reminder hours<input value={hours} inputMode="numeric" onChange={(event) => setHours(event.target.value)} /></label>
+            <button type="submit" className="gk-btn" disabled={busy}>{busy ? 'Saving…' : 'Save'}</button>
+          </form>
+        </>
       ) : null}
     </Shell>
   );
