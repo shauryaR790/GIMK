@@ -340,8 +340,6 @@ CREATE TABLE IF NOT EXISTS table_geometry (
   addColumn(database, 'customers', 'membership_status', "TEXT NOT NULL DEFAULT 'PENDING'");
   addColumn(database, 'customers', 'plan_id', 'TEXT');
   addColumn(database, 'customers', 'membership_expires_at', 'TEXT');
-  addColumn(database, 'membership_plans', 'admission_fee', 'INTEGER NOT NULL DEFAULT 0');
-  addColumn(database, 'membership_plans', 'deposit_fee', 'INTEGER NOT NULL DEFAULT 0');
   addColumn(database, 'customers', 'photo_url', "TEXT NOT NULL DEFAULT ''");
   addColumn(database, 'customers', 'emergency_contact', "TEXT NOT NULL DEFAULT ''");
   addColumn(database, 'customers', 'notify_prefs', "TEXT NOT NULL DEFAULT 'sms,email'");
@@ -598,6 +596,8 @@ CREATE TABLE IF NOT EXISTS seed_marks (
   created_at TEXT NOT NULL
 );
 `);
+  addColumn(database, 'membership_plans', 'admission_fee', 'INTEGER NOT NULL DEFAULT 0');
+  addColumn(database, 'membership_plans', 'deposit_fee', 'INTEGER NOT NULL DEFAULT 0');
   addColumn(database, 'trainers', 'email', "TEXT NOT NULL DEFAULT ''");
   addColumn(database, 'trainers', 'govt_id_label', "TEXT NOT NULL DEFAULT ''");
   addColumn(database, 'trainers', 'govt_id_url', "TEXT NOT NULL DEFAULT ''");
