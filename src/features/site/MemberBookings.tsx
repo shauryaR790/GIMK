@@ -56,7 +56,7 @@ export function MemberBookings() {
   if (done) {
     return (
       <DoneScreen
-        copy="Your booking request has been Completed you will receive the final confirmation on your registered mail id"
+        copy="Your booking request has been sent to the Gymkhana desk. Its status will appear in My Bookings once the desk reviews it."
         onContinue={() => navigate('/member/bookings/mine', { replace: true })}
       />
     );
