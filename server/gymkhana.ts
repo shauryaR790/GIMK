@@ -4081,7 +4081,7 @@ export function registerGymRoutes(
         throw new AppError(400, 'PASSWORD', 'Enter a password of at least 4 characters.');
       }
       const row = get<{ id: string; password_hash: string; customer_id: string; mobile: string }>(
-        `SELECT id, password_hash, customer_id, mobile FROM join_requests WHERE cafe_id = ? AND lower(email) = ? ORDER BY updated_at DESC LIMIT 1`,
+        `SELECT id, password_hash, customer_id, mobile FROM join_requests WHERE cafe_id = ? AND lower(email) = ? AND kind = 'JOIN' AND password_hash != '' ORDER BY updated_at DESC LIMIT 1`,
         [CAFE_ID, email],
       );
       if (!row?.password_hash || !(await verifyPassword(password, row.password_hash))) {
