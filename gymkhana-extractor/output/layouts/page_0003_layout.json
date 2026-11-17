@@ -1,0 +1,77 @@
+{
+  "page_number": 3,
+  "width": 8334,
+  "height": 6250,
+  "rotation_applied": 90,
+  "cards": [
+    {
+      "card_index": 0,
+      "bbox": {
+        "x": 0,
+        "y": 0,
+        "w": 4167,
+        "h": 6250
+      },
+      "member_no_box": {
+        "x": 92,
+        "y": 1139,
+        "w": 250,
+        "h": 441
+      },
+      "name_box": {
+        "x": 250,
+        "y": 83,
+        "w": 20,
+        "h": 758
+      },
+      "phone_box": {
+        "x": 250,
+        "y": 841,
+        "w": 20,
+        "h": 325
+      },
+      "grid_box": null,
+      "year_headers": [],
+      "month_rows": [],
+      "cells": []
+    },
+    {
+      "card_index": 1,
+      "bbox": {
+        "x": 4167,
+        "y": 0,
+        "w": 4167,
+        "h": 6250
+      },
+      "member_no_box": {
+        "x": 5306,
+        "y": 641,
+        "w": 38,
+        "h": 44
+      },
+      "name_box": {
+        "x": 250,
+        "y": 83,
+        "w": 5048,
+        "h": 758
+      },
+      "phone_box": {
+        "x": 250,
+        "y": 841,
+        "w": 5048,
+        "h": 325
+      },
+      "grid_box": null,
+      "year_headers": [],
+      "month_rows": [],
+      "cells": []
+    }
+  ],
+  "debug_paths": {
+    "card0": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\layouts\\page_0003_card0.jpg",
+    "card0_debug": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\layouts\\page_0003_card0_debug.jpg",
+    "card1": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\layouts\\page_0003_card1.jpg",
+    "card1_debug": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\layouts\\page_0003_card1_debug.jpg",
+    "overview": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\layouts\\page_0003_overview.jpg"
+  }
+}

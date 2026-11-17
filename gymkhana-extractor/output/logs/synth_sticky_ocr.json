@@ -1,0 +1,4972 @@
+{
+  "total": 191,
+  "mobile_found": 1,
+  "landline_only": 82,
+  "no_phone_on_sticky": 84,
+  "no_sticky": 0,
+  "no_page": 24,
+  "found": [
+    {
+      "gr": "360",
+      "member_no": "360",
+      "name": "Nishit J.Vyas",
+      "page": 187,
+      "status": "mobile_found",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0187_c1.jpg",
+      "ocr_text": "360\nNishit J.Vyas\nPlot no.67,Sector-19\nGandhinagar\n9824031999\n23221999",
+      "mobiles": [
+        "9824031999"
+      ],
+      "landlines": [],
+      "match_score": 12,
+      "chosen_mobile": "9824031999"
+    }
+  ],
+  "landline_only_rows": [
+    {
+      "gr": "30",
+      "member_no": "030",
+      "name": "H.B.Surati",
+      "page": 14,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0014_c0.jpg",
+      "ocr_text": "SumL6heu\n31\nS.G.Joshi\nPlot No.776/2Sneh\npalace maharast bhavan,\nSector-21,Gandhinagar\n23240711v9428597479\n6194W",
+      "mobiles": [],
+      "landlines": [
+        "23240711"
+      ],
+      "match_score": 1,
+      "chosen_landline": "23240711"
+    },
+    {
+      "gr": "45",
+      "member_no": "045",
+      "name": "Dr. N.J.Dave",
+      "page": 21,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0021_c0.jpg",
+      "ocr_text": "45\nDr.N.J.Dave\nPlotno.202,Sector-22\nGandhinagar\n2HI\n23222326",
+      "mobiles": [],
+      "landlines": [
+        "23222326"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23222326"
+    },
+    {
+      "gr": "49",
+      "member_no": "049",
+      "name": "Dr. D.P.Shah",
+      "page": 21,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0021_c0.jpg",
+      "ocr_text": "45\nDr.N.J.Dave\nPlotno.202,Sector-22\nGandhinagar\n2HI\n23222326",
+      "mobiles": [],
+      "landlines": [
+        "23222326"
+      ],
+      "match_score": 1,
+      "chosen_landline": "23222326"
+    },
+    {
+      "gr": "67",
+      "member_no": "067",
+      "name": "Surendrakumar Wadhva (Dena Bank)",
+      "page": 32,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0032_c0.jpg",
+      "ocr_text": "Block No.230/2,\nSector-19\nGandhinagar\n23221818",
+      "mobiles": [],
+      "landlines": [
+        "23221818"
+      ],
+      "match_score": 1,
+      "chosen_landline": "23221818"
+    },
+    {
+      "gr": "70",
+      "member_no": "070",
+      "name": "Mrs. Kokilaben Trivedi",
+      "page": 34,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0034_c1.jpg",
+      "ocr_text": "70\nMrs.Kokilaben Trivedi\nPlot No.28, Sector-19,\nGandhinagar\n23220425",
+      "mobiles": [],
+      "landlines": [
+        "23220425"
+      ],
+      "match_score": 12,
+      "chosen_landline": "23220425"
+    },
+    {
+      "gr": "71",
+      "member_no": "071",
+      "name": "H.K.Akhani",
+      "page": 84,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0084_c0.jpg",
+      "ocr_text": "171\nMahesh V.Ganatra\nPlotNo.543/1,Sector-8B\nGandhinagar\n23227799\ni",
+      "mobiles": [],
+      "landlines": [
+        "23227799"
+      ],
+      "match_score": 1,
+      "chosen_landline": "23227799"
+    },
+    {
+      "gr": "72",
+      "member_no": "072",
+      "name": "V.G.Manek",
+      "page": 35,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0035_c1.jpg",
+      "ocr_text": "72\nV.G.Manek\nGandhinagar\n23220518",
+      "mobiles": [],
+      "landlines": [
+        "23220518"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23220518"
+    },
+    {
+      "gr": "84",
+      "member_no": "084",
+      "name": "M.S.Kapadiya",
+      "page": 41,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0041_c0.jpg",
+      "ocr_text": "85\nV.G.Vanzara Bungla no.\n532,Lord Ayappa Templeopp\nSector 1,Gandhinagar\n23260605-9428759692\n94092860579634949565",
+      "mobiles": [],
+      "landlines": [
+        "23260605"
+      ],
+      "match_score": 1,
+      "chosen_landline": "23260605"
+    },
+    {
+      "gr": "103",
+      "member_no": "103",
+      "name": "V.K.Kumar",
+      "page": 50,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0050_c0.jpg",
+      "ocr_text": "V.k.kumar\nPlotNo.298,Sector\nGandhinagar\n23223018",
+      "mobiles": [],
+      "landlines": [
+        "23223018"
+      ],
+      "match_score": 3,
+      "chosen_landline": "23223018"
+    },
+    {
+      "gr": "112",
+      "member_no": "112",
+      "name": "K.C.Kapoor",
+      "page": 55,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0055_c1.jpg",
+      "ocr_text": "M.NO.\n112\n112\nK.C.Kapoor\nPlot No.178,Sector-8C\nGandhinagar\n23226095",
+      "mobiles": [],
+      "landlines": [
+        "23226095"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23226095"
+    },
+    {
+      "gr": "120",
+      "member_no": "120",
+      "name": "J.K.Champavat",
+      "page": 59,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0059_c1.jpg",
+      "ocr_text": "120\nJ.K.Chamipavat\nPlot 195/2,Sector-1\nGandhinagar\n23222283",
+      "mobiles": [],
+      "landlines": [
+        "23222283"
+      ],
+      "match_score": 6,
+      "chosen_landline": "23222283"
+    },
+    {
+      "gr": "122",
+      "member_no": "122",
+      "name": "Balrajsingh Gehlot",
+      "page": 60,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0060_c1.jpg",
+      "ocr_text": ".NO.\n22\n122\nBalrajsingh Gehlot\nGandhinagar\n23223020",
+      "mobiles": [],
+      "landlines": [
+        "23223020"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23223020"
+    },
+    {
+      "gr": "134",
+      "member_no": "134",
+      "name": "Smt. Sudha Anchalia",
+      "page": 66,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0066_c1.jpg",
+      "ocr_text": "134\nSmt.Sudha Anchalia\nPiot no.157,Sector-8C\nGandhinagar\n23224432\nM\nReceipts",
+      "mobiles": [],
+      "landlines": [
+        "23224432"
+      ],
+      "match_score": 12,
+      "chosen_landline": "23224432"
+    },
+    {
+      "gr": "135",
+      "member_no": "135",
+      "name": "Dr. Das Prafulkumar",
+      "page": 66,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0066_c0.jpg",
+      "ocr_text": "Dr.Das Prafulkumar\nPlot no.275,Near Gayatri\nTemple,Sector-1C,\nGandhinagar\n23226474",
+      "mobiles": [],
+      "landlines": [
+        "23226474"
+      ],
+      "match_score": 5,
+      "chosen_landline": "23226474"
+    },
+    {
+      "gr": "142",
+      "member_no": "142",
+      "name": "P.C.Mehta",
+      "page": 70,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0070_c1.jpg",
+      "ocr_text": "142\nP.C.Mehta\nPlot 1525/1,Sector-3D\nGandhinagar\n23237085",
+      "mobiles": [],
+      "landlines": [
+        "23237085"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23237085"
+    },
+    {
+      "gr": "146",
+      "member_no": "146",
+      "name": "H.B.Raval",
+      "page": 72,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0072_c1.jpg",
+      "ocr_text": "146\nH.B.Raval\nPlot No.781/2,Sector-2\nGandhinagar\n23222595",
+      "mobiles": [],
+      "landlines": [
+        "23222595"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23222595"
+    },
+    {
+      "gr": "159",
+      "member_no": "159",
+      "name": "P.C.Darji",
+      "page": 78,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0078_c0.jpg",
+      "ocr_text": "M.NO.15\nNA\n159\nP.C.Darji\n2,Sarvodayanagar,Sector-\n30,Gandhinagar\n23225187\nNO\nceip\n2028",
+      "mobiles": [],
+      "landlines": [
+        "23225187"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23225187"
+    },
+    {
+      "gr": "161",
+      "member_no": "161",
+      "name": "M.M.Maskati",
+      "page": 79,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0079_c0.jpg",
+      "ocr_text": "154\n161\nM.M.Maskati\nPlotno.950/1.Sector-4D\nGandhinagar\n23239664\nts",
+      "mobiles": [],
+      "landlines": [
+        "23239664"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23239664"
+    },
+    {
+      "gr": "165",
+      "member_no": "165",
+      "name": "J.B.Patel",
+      "page": 81,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0081_c0.jpg",
+      "ocr_text": "165\nJ.B.Patel\nPlotNo.96/A,Sector-19，\nGandhinagar\n23255575\nots",
+      "mobiles": [],
+      "landlines": [
+        "23255575"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23255575"
+    },
+    {
+      "gr": "169",
+      "member_no": "169",
+      "name": "K.C.TRIVEDI",
+      "page": 83,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0083_c0.jpg",
+      "ocr_text": "169\nK.C.Trivedi\nPlotn0.-1157,Sector-3D，\nGandhinagar\n23227606\nts",
+      "mobiles": [],
+      "landlines": [
+        "23227606"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23227606"
+    },
+    {
+      "gr": "170",
+      "member_no": "170",
+      "name": "Bharat Barot  Ex. Minister",
+      "page": 84,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0084_c1.jpg",
+      "ocr_text": "170\nAhmedabad\n23235680",
+      "mobiles": [],
+      "landlines": [
+        "23235680"
+      ],
+      "match_score": 6,
+      "chosen_landline": "23235680"
+    },
+    {
+      "gr": "175",
+      "member_no": "175",
+      "name": "Dr. K.T. Akhani",
+      "page": 86,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0086_c0.jpg",
+      "ocr_text": "175\nDr.K.T.Akhani\nPlotno.350/2,Sector-7A,\nGandhinagar\n23232534\ne",
+      "mobiles": [],
+      "landlines": [
+        "23232534"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23232534"
+    },
+    {
+      "gr": "177",
+      "member_no": "177",
+      "name": "C.P.Soni",
+      "page": 87,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0087_c0.jpg",
+      "ocr_text": "177\nC.P.Soni\nPlotno.790/A,Sector-\nGandhinagar\n23227471",
+      "mobiles": [],
+      "landlines": [
+        "23227471"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23227471"
+    },
+    {
+      "gr": "178",
+      "member_no": "178",
+      "name": "Nirmam Shah",
+      "page": 88,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0088_c0.jpg",
+      "ocr_text": "179\nMadanjit Singh Duggal\nAhmdupur house,Sector-\n19,Gandhinagar\n23237064\nipt",
+      "mobiles": [],
+      "landlines": [
+        "23237064"
+      ],
+      "match_score": 1,
+      "chosen_landline": "23237064"
+    },
+    {
+      "gr": "179",
+      "member_no": "179",
+      "name": "Madanjit Singh Duggal",
+      "page": 88,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0088_c0.jpg",
+      "ocr_text": "179\nMadanjit Singh Duggal\nAhmdupur house,Sector-\n19,Gandhinagar\n23237064\nipt",
+      "mobiles": [],
+      "landlines": [
+        "23237064"
+      ],
+      "match_score": 12,
+      "chosen_landline": "23237064"
+    },
+    {
+      "gr": "181",
+      "member_no": "181",
+      "name": "Brijesh .A. Merja",
+      "page": 89,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0089_c0.jpg",
+      "ocr_text": "M.NO.\n181\nBrijesh A.Merja\nPlot no.353,Sector-8,The\nCapital Villa,Gandhinagar\n23230088\nipts\nM",
+      "mobiles": [],
+      "landlines": [
+        "23230088"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23230088"
+    },
+    {
+      "gr": "184",
+      "member_no": "184",
+      "name": "R.Ramabadran",
+      "page": 91,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0091_c1.jpg",
+      "ocr_text": "IM.NO.\n189\n184\nR.Ramabadran\nPlot no.134,Sector-8C\nGandhinagar\n23238305",
+      "mobiles": [],
+      "landlines": [
+        "23238305"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23238305"
+    },
+    {
+      "gr": "185",
+      "member_no": "185",
+      "name": "S.N.Modi",
+      "page": 91,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0091_c0.jpg",
+      "ocr_text": "185\n185\n155\nIPOw'N'S\nBncel\nPlotno.481/1,Sector-8B\nGandhinagar\n23220110\ne",
+      "mobiles": [],
+      "landlines": [
+        "23220110"
+      ],
+      "match_score": 6,
+      "chosen_landline": "23220110"
+    },
+    {
+      "gr": "186",
+      "member_no": "186",
+      "name": "Ganibhai Adambhai Wadiya",
+      "page": 92,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0092_c1.jpg",
+      "ocr_text": "186\nShri G.A.Wadiya\n28,Gandhinagar\n23226012\neipts",
+      "mobiles": [],
+      "landlines": [
+        "23226012"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23226012"
+    },
+    {
+      "gr": "193",
+      "member_no": "193",
+      "name": "P.A.Jethwa",
+      "page": 70,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0070_c1.jpg",
+      "ocr_text": "142\nP.C.Mehta\nPlot 1525/1,Sector-3D\nGandhinagar\n23237085",
+      "mobiles": [],
+      "landlines": [
+        "23237085"
+      ],
+      "match_score": 1,
+      "chosen_landline": "23237085"
+    },
+    {
+      "gr": "194",
+      "member_no": "194",
+      "name": "Atanu Chakraborty  IAS",
+      "page": 96,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0096_c1.jpg",
+      "ocr_text": "M.NO.\n19\n194\nAtanu Chakraborty\n493/B,Sector-1C,\nGandhinagar\n23221583\neipts",
+      "mobiles": [],
+      "landlines": [
+        "23221583"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23221583"
+    },
+    {
+      "gr": "203",
+      "member_no": "203",
+      "name": "Goyal Tirthprakash R.",
+      "page": 100,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0100_c0.jpg",
+      "ocr_text": "203\nGoyal Tirthprakash R.\nPlotno.43/1,Sector-2A\nGandhinagar\n23234597\np",
+      "mobiles": [],
+      "landlines": [
+        "23234597"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23234597"
+    },
+    {
+      "gr": "210",
+      "member_no": "210",
+      "name": "Sunil.C.Parikh",
+      "page": 104,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0104_c1.jpg",
+      "ocr_text": "210\nSunil.C.Parikh\nPlot No.380/1,Sect\nGandhinagar\n23232146",
+      "mobiles": [],
+      "landlines": [
+        "23232146"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23232146"
+    },
+    {
+      "gr": "211",
+      "member_no": "211",
+      "name": "Harshad S. Patel",
+      "page": 104,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0104_c0.jpg",
+      "ocr_text": "211\nPatelHarshad S\nPlotno.567/1,Sector-6B\nGandhinagar\n23237431\neipts",
+      "mobiles": [],
+      "landlines": [
+        "23237431"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23237431"
+    },
+    {
+      "gr": "215",
+      "member_no": "215",
+      "name": "P.A.Mistri",
+      "page": 108,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0108_c0.jpg",
+      "ocr_text": "215\nP.A.Mistri\n13SamathanParkkh-0\nCircle Sargasan Cross\nRoad,Gandhinagar\n23248673\nts",
+      "mobiles": [],
+      "landlines": [
+        "23248673"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23248673"
+    },
+    {
+      "gr": "220",
+      "member_no": "220",
+      "name": "A.M.Bhardwaj",
+      "page": 111,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0111_c1.jpg",
+      "ocr_text": "220\nA.M.Bhardwaj\nOut station\n23254940",
+      "mobiles": [],
+      "landlines": [
+        "23254940"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23254940"
+    },
+    {
+      "gr": "225",
+      "member_no": "225",
+      "name": "Pankajkumar",
+      "page": 113,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0113_c0.jpg",
+      "ocr_text": "225\nPankajkumar\nPlotno.845,Sector-8\nGandhinagar\n23254952",
+      "mobiles": [],
+      "landlines": [
+        "23254952"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23254952"
+    },
+    {
+      "gr": "229",
+      "member_no": "229",
+      "name": "D.Thara",
+      "page": 115,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0115_c0.jpg",
+      "ocr_text": "229\nD.Thara\nOut station\n23260679",
+      "mobiles": [],
+      "landlines": [
+        "23260679"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23260679"
+    },
+    {
+      "gr": "231",
+      "member_no": "231",
+      "name": "D.J.Pandyen",
+      "page": 116,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0116_c0.jpg",
+      "ocr_text": "231\nD.J.Pandyen\nPlot no.-214,Sector-19\nGandhinagar\n23254844\nip",
+      "mobiles": [],
+      "landlines": [
+        "23254844"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23254844"
+    },
+    {
+      "gr": "239",
+      "member_no": "239",
+      "name": "D.G.Vanjara",
+      "page": 120,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0120_c0.jpg",
+      "ocr_text": "239\nD.G.Vanjara\nPlot no.20,Sector-19\nGandhinagar\n23234666\not",
+      "mobiles": [],
+      "landlines": [
+        "23234666"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23234666"
+    },
+    {
+      "gr": "243",
+      "member_no": "243",
+      "name": "S.A.Golakiya",
+      "page": 122,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0122_c0.jpg",
+      "ocr_text": "243\nS.A.Golakiya\nKh-14,Sector-19\nGandhinagar\n23237730\neir",
+      "mobiles": [],
+      "landlines": [
+        "23237730"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23237730"
+    },
+    {
+      "gr": "245",
+      "member_no": "245",
+      "name": "I.R.Patel",
+      "page": 123,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0123_c0.jpg",
+      "ocr_text": "245\nI.R.Patel\nPlotno.685/1,Sector-\nGandhinagar\n23259419",
+      "mobiles": [],
+      "landlines": [
+        "23259419"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23259419"
+    },
+    {
+      "gr": "246",
+      "member_no": "246",
+      "name": "R.B.Jantigiya",
+      "page": 124,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0124_c1.jpg",
+      "ocr_text": "M.No.296\n246\nR.B.Jantigiya\nOutstation\n23250781",
+      "mobiles": [],
+      "landlines": [
+        "23250781"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23250781"
+    },
+    {
+      "gr": "250",
+      "member_no": "250",
+      "name": "Jaydeep .N.Singh",
+      "page": 126,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0126_c1.jpg",
+      "ocr_text": "250\nJaydeep.N.Singh\nK-6,Sector-19,\nGandhinagar\n23243734",
+      "mobiles": [],
+      "landlines": [
+        "23243734"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23243734"
+    },
+    {
+      "gr": "254",
+      "member_no": "254",
+      "name": "S.K.Shah",
+      "page": 128,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0128_c1.jpg",
+      "ocr_text": "254\nS.K.Shah\nPlot No.3/15,Sect\nGandhinagar\n23224008",
+      "mobiles": [],
+      "landlines": [
+        "23224008"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23224008"
+    },
+    {
+      "gr": "269",
+      "member_no": "269",
+      "name": "C.V.Som",
+      "page": 135,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0135_c1.jpg",
+      "ocr_text": "268\nSuramya D.Vora\nK-209,Sectot-19\nGandhinagar\n23238779,23254850\n9825409087\ne",
+      "mobiles": [
+        "9825409087"
+      ],
+      "landlines": [
+        "23238779"
+      ],
+      "match_score": 4,
+      "chosen_landline": "23238779"
+    },
+    {
+      "gr": "339",
+      "member_no": "339",
+      "name": "D.U. Kumar",
+      "page": 176,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0176_c0.jpg",
+      "ocr_text": "BloCk\nno.8/2,G-1Type,\nSector-20,Gandhinagar\n23238569",
+      "mobiles": [],
+      "landlines": [
+        "23238569"
+      ],
+      "match_score": 1,
+      "chosen_landline": "23238569"
+    },
+    {
+      "gr": "344",
+      "member_no": "344",
+      "name": "Sahgal Vashistha",
+      "page": 179,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0179_c1.jpg",
+      "ocr_text": "344\nSahgal Vashistha\nGandhinagar\n23242643\ne",
+      "mobiles": [],
+      "landlines": [
+        "23242643"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23242643"
+    },
+    {
+      "gr": "345",
+      "member_no": "345",
+      "name": "Rajat R. Tamane",
+      "page": 179,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0179_c0.jpg",
+      "ocr_text": "3a5\n345\nRajat R.Tamane\nPlotno.158,Sector-8C，\n福\nGandhinagar\nipt\n23244076",
+      "mobiles": [],
+      "landlines": [
+        "23244076"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23244076"
+    },
+    {
+      "gr": "366",
+      "member_no": "366",
+      "name": "Kalavatibahen N.Patel",
+      "page": 191,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0191_c1.jpg",
+      "ocr_text": "366yuti\nKalabahen N.Patel\nPlot No.480/1,Sector-22\nGandhinagar\n23223595",
+      "mobiles": [],
+      "landlines": [
+        "23223595"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23223595"
+    },
+    {
+      "gr": "370",
+      "member_no": "370",
+      "name": "J.I.Hindocha",
+      "page": 193,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0193_c1.jpg",
+      "ocr_text": "370\nJ.I.Hindocha\n23240763",
+      "mobiles": [],
+      "landlines": [
+        "23240763"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23240763"
+    },
+    {
+      "gr": "372",
+      "member_no": "372",
+      "name": "M.L.Brahmbhatt",
+      "page": 194,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0194_c1.jpg",
+      "ocr_text": "372\n372\nM.L.Brahmbhatt\n57,Sarvodaya Housing\nBoard,Sector-30\nGandhinagar\n23262256",
+      "mobiles": [],
+      "landlines": [
+        "23262256"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23262256"
+    },
+    {
+      "gr": "378",
+      "member_no": "378",
+      "name": "Amit Chorasiya",
+      "page": 197,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0197_c1.jpg",
+      "ocr_text": "378\nAmit Chorasiya\nPlot no.16/1,Sector-19,\nGandhinagar\n23220416",
+      "mobiles": [],
+      "landlines": [
+        "23220416"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23220416"
+    },
+    {
+      "gr": "395",
+      "member_no": "395",
+      "name": "M.J.Amin",
+      "page": 205,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0205_c0.jpg",
+      "ocr_text": "CSC\n395\nM.J.Amin PlotNo.745/3\nSector-22,Gandhinagar\n23229463\nts",
+      "mobiles": [],
+      "landlines": [
+        "23229463"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23229463"
+    },
+    {
+      "gr": "398",
+      "member_no": "398",
+      "name": "Dr. Subhash .H. Joshi",
+      "page": 207,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0207_c1.jpg",
+      "ocr_text": "398\nNo.488/2,Sector-8\nGandhinagar\nC\n23227033",
+      "mobiles": [],
+      "landlines": [
+        "23227033"
+      ],
+      "match_score": 6,
+      "chosen_landline": "23227033"
+    },
+    {
+      "gr": "399",
+      "member_no": "399",
+      "name": "Gr.C.Karunakaran Sudip",
+      "page": 207,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0207_c0.jpg",
+      "ocr_text": "399\nGr.C.Karunakaran Sudip\nBlock No..236/5/6,Sector-\n17,Gandhinagar\n23242431\nts",
+      "mobiles": [],
+      "landlines": [
+        "23242431"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23242431"
+    },
+    {
+      "gr": "415",
+      "member_no": "415",
+      "name": "Dr.Goyal Koshal .T",
+      "page": 216,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0216_c0.jpg",
+      "ocr_text": "415\nDr.Goyal Koshal T Plot\nno.43/1,Sector-2A,\nGandhinagar\n23234597\nE",
+      "mobiles": [],
+      "landlines": [
+        "23234597"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23234597"
+    },
+    {
+      "gr": "420",
+      "member_no": "420",
+      "name": "Ka. Sunilkumar",
+      "page": 219,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0219_c1.jpg",
+      "ocr_text": "420\n6/2,Sector-20\nGandhinagar\n23260028\nIpis",
+      "mobiles": [],
+      "landlines": [
+        "23260028"
+      ],
+      "match_score": 6,
+      "chosen_landline": "23260028"
+    },
+    {
+      "gr": "432",
+      "member_no": "432",
+      "name": "Jagdishprashad Gupta",
+      "page": 225,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0225_c1.jpg",
+      "ocr_text": "432\nJagdishprashad Gupta\nGandhinagar\n23254860\neipts",
+      "mobiles": [],
+      "landlines": [
+        "23254860"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23254860"
+    },
+    {
+      "gr": "439",
+      "member_no": "439",
+      "name": "P.V.Shah",
+      "page": 228,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0228_c0.jpg",
+      "ocr_text": "439\nP.V.ShahPlotno.195/3\nSector-22,Gandhinagar\n23223824",
+      "mobiles": [],
+      "landlines": [
+        "23223824"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23223824"
+    },
+    {
+      "gr": "442",
+      "member_no": "442",
+      "name": "Dinesh Misra",
+      "page": 230,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0230_c1.jpg",
+      "ocr_text": "942\n442\nSector-8,Gandhinagar\n23230441",
+      "mobiles": [],
+      "landlines": [
+        "23230441"
+      ],
+      "match_score": 6,
+      "chosen_landline": "23230441"
+    },
+    {
+      "gr": "476",
+      "member_no": "476",
+      "name": "K.V.Bhanujan",
+      "page": 248,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0248_c1.jpg",
+      "ocr_text": "476\nSector-8, Gandhinagar\n23232405\nceipts",
+      "mobiles": [],
+      "landlines": [
+        "23232405"
+      ],
+      "match_score": 6,
+      "chosen_landline": "23232405"
+    },
+    {
+      "gr": "484",
+      "member_no": "484",
+      "name": "Hiren  Joshi",
+      "page": 252,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0252_c1.jpg",
+      "ocr_text": "484\nTYPE,Sector-19\nGandhinagar\n23250037\neceipts",
+      "mobiles": [],
+      "landlines": [
+        "23250037"
+      ],
+      "match_score": 6,
+      "chosen_landline": "23250037"
+    },
+    {
+      "gr": "488",
+      "member_no": "488",
+      "name": "Kimesh R.Shah",
+      "page": 254,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0254_c1.jpg",
+      "ocr_text": "488\nKimesh R.Shah 6\nTapodhan Society\n23221847\ny-203#\n26\n2027",
+      "mobiles": [],
+      "landlines": [
+        "23221847"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23221847"
+    },
+    {
+      "gr": "510",
+      "member_no": "510",
+      "name": "V.K.Pujara",
+      "page": 265,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0265_c1.jpg",
+      "ocr_text": "510\nSector-19,Gandhinagar\n23220170",
+      "mobiles": [],
+      "landlines": [
+        "23220170"
+      ],
+      "match_score": 6,
+      "chosen_landline": "23220170"
+    },
+    {
+      "gr": "522",
+      "member_no": "522",
+      "name": "Dalsukhram Parmar",
+      "page": 271,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0271_c1.jpg",
+      "ocr_text": "522\nGandhinagar\n23224515",
+      "mobiles": [],
+      "landlines": [
+        "23224515"
+      ],
+      "match_score": 6,
+      "chosen_landline": "23224515"
+    },
+    {
+      "gr": "547",
+      "member_no": "547",
+      "name": "Kuldeep Goyal",
+      "page": 283,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0283_c0.jpg",
+      "ocr_text": "547\nKuldeep Goyal K-203，\nSector-19,Gandhinagar\n23254858",
+      "mobiles": [],
+      "landlines": [
+        "23254858"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23254858"
+    },
+    {
+      "gr": "575",
+      "member_no": "575",
+      "name": "P. Swaroop",
+      "page": 297,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0297_c0.jpg",
+      "ocr_text": "575\nP.Swaroop Blcck no.34,\nShopping Center,Sector-\n19 Gandhinagar\n®\n23259030\nip",
+      "mobiles": [],
+      "landlines": [
+        "23259030"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23259030"
+    },
+    {
+      "gr": "579",
+      "member_no": "579",
+      "name": "Rameshkumar  L.Sadhu",
+      "page": 299,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0299_c0.jpg",
+      "ocr_text": "579\nRameshkumar\nL.Sadhu\nGH-70/3,Sector-29，\nGandhinagar\n23210825",
+      "mobiles": [],
+      "landlines": [
+        "23210825"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23210825"
+    },
+    {
+      "gr": "581",
+      "member_no": "581",
+      "name": "Nareshkumar P.Patel",
+      "page": 300,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0300_c0.jpg",
+      "ocr_text": "581\nNareshkumarP.PatelPlot\nno.211/1,Sector-1B,\nGandhinagar\n23235295\neipts",
+      "mobiles": [],
+      "landlines": [
+        "23235295"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23235295"
+    },
+    {
+      "gr": "599",
+      "member_no": "599",
+      "name": "Sanjay Kaul",
+      "page": 309,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0309_c0.jpg",
+      "ocr_text": "599\nSanjay Kaul Bungla No.G-\n9,Sector-9,Gandhinagar\n23235246\nots",
+      "mobiles": [],
+      "landlines": [
+        "23235246"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23235246"
+    },
+    {
+      "gr": "614",
+      "member_no": "614",
+      "name": "Narottambhai Panachand Parmar",
+      "page": 318,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0318_c1.jpg",
+      "ocr_text": "614\nSector-27,Gandhinagar\n23227653\nceipts",
+      "mobiles": [],
+      "landlines": [
+        "23227653"
+      ],
+      "match_score": 6,
+      "chosen_landline": "23227653"
+    },
+    {
+      "gr": "617",
+      "member_no": "617",
+      "name": "Sanatkumar Thakorlal Shastri",
+      "page": 319,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0319_c0.jpg",
+      "ocr_text": "617\nSanatkumarThakorlal\nShastriAsmakamPlot\nno.336/2,Sector-7,\nGandhinagar\nots\n23225354",
+      "mobiles": [],
+      "landlines": [
+        "23225354"
+      ],
+      "match_score": 12,
+      "chosen_landline": "23225354"
+    },
+    {
+      "gr": "623",
+      "member_no": "623",
+      "name": "Dr. Subhashchandra Vashishtha",
+      "page": 322,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0322_c0.jpg",
+      "ocr_text": "623\nDr.Subhashchandra\nVashishtha 228-Kh,Sector-\n19,Gandhinagar\n23253306\nP",
+      "mobiles": [],
+      "landlines": [
+        "23253306"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23253306"
+    },
+    {
+      "gr": "656",
+      "member_no": "656",
+      "name": "Prakash G Soni",
+      "page": 339,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0339_c1.jpg",
+      "ocr_text": "M.NO.#56\n656\nPrakash G Soni Plot No\n160/2,Sector-19\nGandhinagar\n23256332",
+      "mobiles": [],
+      "landlines": [
+        "23256332"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23256332"
+    },
+    {
+      "gr": "682",
+      "member_no": "682",
+      "name": "Ashokbhai Patel",
+      "page": 351,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0351_c1.jpg",
+      "ocr_text": "682\nSector-9,Gandhinagar\n23242600",
+      "mobiles": [],
+      "landlines": [
+        "23242600"
+      ],
+      "match_score": 6,
+      "chosen_landline": "23242600"
+    },
+    {
+      "gr": "686",
+      "member_no": "686",
+      "name": "Dwivedi Dhananjay",
+      "page": 354,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0354_c1.jpg",
+      "ocr_text": "686\nDwivedi Dhananjay Kh-41\nSector-9,Gandhinagar\n23257099\neipts",
+      "mobiles": [],
+      "landlines": [
+        "23257099"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23257099"
+    },
+    {
+      "gr": "805",
+      "member_no": "805",
+      "name": "Manjita K. Vanzara",
+      "page": 414,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0414_c0.jpg",
+      "ocr_text": "805\nManjita K.Vanzara Plot No\n364,Sector-1C,\nGandhinagar\n23247030",
+      "mobiles": [],
+      "landlines": [
+        "23247030"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23247030"
+    },
+    {
+      "gr": "808",
+      "member_no": "808",
+      "name": "Jarin A. Joshi",
+      "page": 416,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0416_c1.jpg",
+      "ocr_text": "808\nJarin A. Joshi Block No.\n30,Gandhinagar\n23257656",
+      "mobiles": [],
+      "landlines": [
+        "23257656"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23257656"
+    },
+    {
+      "gr": "857",
+      "member_no": "857",
+      "name": "Diwanray Batukray Pandya",
+      "page": 441,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0441_c0.jpg",
+      "ocr_text": "183\n857\nDiwanray Batukray Pandya\nMIG/233,GH Board,Sector-\n30,Gandhinagar\n079-23261743",
+      "mobiles": [],
+      "landlines": [
+        "23261743"
+      ],
+      "match_score": 12,
+      "chosen_landline": "23261743"
+    },
+    {
+      "gr": "870",
+      "member_no": "870",
+      "name": "Arvindbhai Babubhai Datania",
+      "page": 448,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0448_c1.jpg",
+      "ocr_text": "870\n870\nArvindbhai Babubhai\nDatania Plot No. 353/A-2\nSector-12C,Gandhinagar\n23241218",
+      "mobiles": [],
+      "landlines": [
+        "23241218"
+      ],
+      "match_score": 12,
+      "chosen_landline": "23241218"
+    },
+    {
+      "gr": "878",
+      "member_no": "878",
+      "name": "Suryakant Shanabhai Parekh",
+      "page": 452,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0452_c1.jpg",
+      "ocr_text": "878\nSuryakant Shanabhai\nParekh Plot No.-1706/1,\nSector-2D,Gandhinagar\n23243076",
+      "mobiles": [],
+      "landlines": [
+        "23243076"
+      ],
+      "match_score": 12,
+      "chosen_landline": "23243076"
+    }
+  ],
+  "blank_rows": [
+    {
+      "gr": "6",
+      "member_no": "006",
+      "name": "Praful N. Patel",
+      "page": 4,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0004_c1.jpg",
+      "ocr_text": "6\nPraful N.Patel\n52,Viratnagar Society\nSector-23,Gandhinagar",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 9
+    },
+    {
+      "gr": "22",
+      "member_no": "022",
+      "name": "Vinayakbhai B.Buch",
+      "page": 11,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0011_c0.jpg",
+      "ocr_text": "23\nArif Husainkhan Kahan\nUnit-4,Second Floor,\nTenament No.-18,GHB\nSector-21,Gandhinagar\n9824015200",
+      "mobiles": [
+        "9824015200"
+      ],
+      "landlines": [],
+      "match_score": 3
+    },
+    {
+      "gr": "28",
+      "member_no": "028",
+      "name": "J.P.Sahani",
+      "page": 13,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0013_c0.jpg",
+      "ocr_text": "29\nMrs.V.L.Joshi\nOut of Station,",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 0
+    },
+    {
+      "gr": "29",
+      "member_no": "029",
+      "name": "Mrs. V.L.Joshi",
+      "page": 13,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0013_c0.jpg",
+      "ocr_text": "29\nMrs.V.L.Joshi\nOut of Station,",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 9
+    },
+    {
+      "gr": "39",
+      "member_no": "039",
+      "name": "A.B.Chudasma",
+      "page": 16,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0016_c0.jpg",
+      "ocr_text": "35\nK.M.Thakkar\nPlotNo.1366/1,Sector-\n4D,Gandhinagar\n9924123901",
+      "mobiles": [
+        "9924123901"
+      ],
+      "landlines": [],
+      "match_score": 3
+    },
+    {
+      "gr": "50",
+      "member_no": "050",
+      "name": "A.D.Desai",
+      "page": 24,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0024_c1.jpg",
+      "ocr_text": "11hh0621ch1311c\n2s22-96,\nmla\n#####y#i#n###\n01-03-202\nae",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 0
+    },
+    {
+      "gr": "52",
+      "member_no": "052",
+      "name": "N.B.Shah",
+      "page": 25,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0025_c0.jpg",
+      "ocr_text": "J\nJ\na",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 0
+    },
+    {
+      "gr": "65",
+      "member_no": "065",
+      "name": "Mahesh L.Goplani",
+      "page": 31,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0031_c0.jpg",
+      "ocr_text": "",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 0
+    },
+    {
+      "gr": "68",
+      "member_no": "068",
+      "name": "Dr. Vijay S. Upadhyay",
+      "page": 33,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0033_c0.jpg",
+      "ocr_text": "",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 0
+    },
+    {
+      "gr": "75",
+      "member_no": "075",
+      "name": "J.A.Patel",
+      "page": 36,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0036_c0.jpg",
+      "ocr_text": "",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 0
+    },
+    {
+      "gr": "76",
+      "member_no": "076",
+      "name": "A.J.Chavda",
+      "page": 37,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0037_c0.jpg",
+      "ocr_text": "",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 0
+    },
+    {
+      "gr": "82",
+      "member_no": "082",
+      "name": "V.R.Jadav",
+      "page": 40,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0040_c0.jpg",
+      "ocr_text": "83\nGafarMohamadMalek\n283/2,\"GH\"Type,Sector-\n19,Gandhinagar\n23254247\n7567660400",
+      "mobiles": [
+        "7567660400"
+      ],
+      "landlines": [],
+      "match_score": 3
+    },
+    {
+      "gr": "92",
+      "member_no": "092",
+      "name": "Sudhir Mankad",
+      "page": 45,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0045_c0.jpg",
+      "ocr_text": "3",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 0
+    },
+    {
+      "gr": "93",
+      "member_no": "093",
+      "name": "Robert Villiam Parmar",
+      "page": 20,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0020_c0.jpg",
+      "ocr_text": "43\nR.L.Goplani C-703,\ny\nShukan heights near city\n(RIRR\nplus Raysan\n2HI.GS\nGandhinagar\ndefhuinu\n9825250904\nMLAITW\nR HE",
+      "mobiles": [
+        "9825250904"
+      ],
+      "landlines": [],
+      "match_score": 3
+    },
+    {
+      "gr": "97",
+      "member_no": "097",
+      "name": "K.M.Patel",
+      "page": 22,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0022_c0.jpg",
+      "ocr_text": "47\nB.A.Mandali\nPlot No.581,Ekta\nSociety,Sector-27,\nGandhinagar\n9825297440",
+      "mobiles": [
+        "9825297440"
+      ],
+      "landlines": [],
+      "match_score": 3
+    },
+    {
+      "gr": "101",
+      "member_no": "101",
+      "name": "Dipak N.Saheba",
+      "page": 49,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0049_c0.jpg",
+      "ocr_text": "101\nD.N.Saheba\nSaheba Agency,Sector-21,\nGandhinagar\np",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 7
+    },
+    {
+      "gr": "124",
+      "member_no": "124",
+      "name": "Anil Mukim",
+      "page": 61,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0061_c1.jpg",
+      "ocr_text": "124\nAnilMukim\nQut Station\nV",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 9
+    },
+    {
+      "gr": "138",
+      "member_no": "138",
+      "name": "P.K.Laheri",
+      "page": 68,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0068_c1.jpg",
+      "ocr_text": "138\n138\nP.K.Laheri\nA404 Bageshri Flet\n,Funrepublik Theator\n,Ramdevnagar Isro Road\nA,bad.\n23220536\n2027",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 7
+    },
+    {
+      "gr": "150",
+      "member_no": "150",
+      "name": "Dr. P.K.Mishra",
+      "page": 74,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0074_c0.jpg",
+      "ocr_text": "151\nDushyant A.Chaudhary\nPlotNo.151,Opp.Raj\nBhavan,Sector-20,\nGandhinagar\n98799185589825208558\npts",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 0
+    },
+    {
+      "gr": "154",
+      "member_no": "154",
+      "name": "Mukesh .K.Dave",
+      "page": 76,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0076_c1.jpg",
+      "ocr_text": "154\nMukesh.K.Dave\nKh-255,Sector-19\nGandhinagar",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 9
+    },
+    {
+      "gr": "158",
+      "member_no": "158",
+      "name": "J.B.Gohil",
+      "page": 78,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0078_c1.jpg",
+      "ocr_text": "158\n158\nJ.B.Gohil\nGandhinagar\n23224809\n6",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 7
+    },
+    {
+      "gr": "160",
+      "member_no": "160",
+      "name": "Ashwinikumar  Pradhan",
+      "page": 79,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0079_c1.jpg",
+      "ocr_text": "160\nAshwinikumar\nPradhan\nGandhinagar\n6563347",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 9
+    },
+    {
+      "gr": "195",
+      "member_no": "195",
+      "name": "V.K.Kothari",
+      "page": 71,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0071_c0.jpg",
+      "ocr_text": "145\nC.R.parmar\n5PS\nPlotno.462/1,Sector-1B\nGandhinagar\n9426382238",
+      "mobiles": [
+        "9426382238"
+      ],
+      "landlines": [],
+      "match_score": 3
+    },
+    {
+      "gr": "200",
+      "member_no": "200",
+      "name": "D.N.Pandya",
+      "page": 99,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0099_c1.jpg",
+      "ocr_text": "200\nD.N.Pandya\nPlot No.544/1, Se\nGandhinagar\n23222812\n2027",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 7
+    },
+    {
+      "gr": "218",
+      "member_no": "218",
+      "name": "Dr. H.H.Bhrambhatt",
+      "page": 110,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0110_c1.jpg",
+      "ocr_text": "218\n218\nDr.H.H.Bhrambhatt\nA/103,Infocity Townshi\nNear Gh-0\n23230443",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 7
+    },
+    {
+      "gr": "221",
+      "member_no": "221",
+      "name": "K.P.Gupta",
+      "page": 111,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0111_c0.jpg",
+      "ocr_text": "221\nK.P.Gupta\nK-5,Sector-19\nGandhinagar",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 7
+    },
+    {
+      "gr": "227",
+      "member_no": "227",
+      "name": "A.B.Malek",
+      "page": 114,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0114_c0.jpg",
+      "ocr_text": "227\nA.B.Malek\nPlotno.643/2,Sector-\nGandhinagar",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 7
+    },
+    {
+      "gr": "248",
+      "member_no": "248",
+      "name": "B.O.Shah",
+      "page": 125,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0125_c1.jpg",
+      "ocr_text": "M.No.\n248\nB.O.Shah\nOut Station\n6\n2027",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 7
+    },
+    {
+      "gr": "253",
+      "member_no": "253",
+      "name": "R.P.Bhavsar",
+      "page": 127,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0127_c0.jpg",
+      "ocr_text": "",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 0
+    },
+    {
+      "gr": "255",
+      "member_no": "255",
+      "name": "L.K.Waghela   X. Min.",
+      "page": 128,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0128_c0.jpg",
+      "ocr_text": "255\n255\nLK.WaghelaX Min\nPiotno.744,Sedtor-21,\nGandhinagar\n55729911\npts",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 9
+    },
+    {
+      "gr": "260",
+      "member_no": "260",
+      "name": "Umedsinh N. Rathod",
+      "page": 131,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0131_c1.jpg",
+      "ocr_text": "260\n260\nUmedsinh N. Rathod\nGandhinagar\n23248351\n2027",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 9
+    },
+    {
+      "gr": "280",
+      "member_no": "280",
+      "name": "Brijeshkumar D.",
+      "page": 143,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0143_c1.jpg",
+      "ocr_text": "280\nBrijeshkumar\nPlot No.696/2, Sector\nGandhinagar\n2324141623238267\npee.23",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 7
+    },
+    {
+      "gr": "284",
+      "member_no": "284",
+      "name": "Raju Bhargav",
+      "page": 145,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0145_c0.jpg",
+      "ocr_text": "RGYMKHANA\nM.No.285\nandhinagar\n285\nS.K.Patel\nPlotno.-160/5,Sector-19\nGandhinagar\nM.No.\n98254222909426357533\nmorandum of Receipts\n2025\n2026\n2027\n2028",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 0
+    },
+    {
+      "gr": "301",
+      "member_no": "301",
+      "name": "Jekob Soni",
+      "page": 99,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0099_c0.jpg",
+      "ocr_text": "201\nPavan A.Bakeri\n20/2\"Sanskrut1stfloor.Old\nHigh Court, Opp.Ashram\nRoad,Ahmedabad-9\n79400013009825007360\neipls",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 0
+    },
+    {
+      "gr": "305",
+      "member_no": "305",
+      "name": "M.K.Abrol",
+      "page": 3,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0003_c1.jpg",
+      "ocr_text": "21c11311c\n111元02\n21522-96,\nHLOg-O3-",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 0
+    },
+    {
+      "gr": "316",
+      "member_no": "316",
+      "name": "Dipak  V. Patel",
+      "page": 165,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0165_c1.jpg",
+      "ocr_text": "316\nDipak V.Patel\nPlot No.645, Sector-8\nGandhinagar\n9925026826",
+      "mobiles": [
+        "9925026826"
+      ],
+      "landlines": [],
+      "match_score": 12
+    },
+    {
+      "gr": "323",
+      "member_no": "323",
+      "name": "Avantika Singh",
+      "page": 168,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0168_c1.jpg",
+      "ocr_text": "322\nJagat H.Karani\nPlot no.277,Sector-29\nGandhinagar\n232224388980911211",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 0
+    },
+    {
+      "gr": "352",
+      "member_no": "352",
+      "name": "Dilip K. Vaishnav",
+      "page": 183,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0183_c1.jpg",
+      "ocr_text": "352\nDilip K.Vaishnav\nGandhinagar\n2325958623232768\nOTS",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 9
+    },
+    {
+      "gr": "383",
+      "member_no": "383",
+      "name": "V.J.Shah",
+      "page": 199,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0199_c0.jpg",
+      "ocr_text": "383\nV.J.Shah\nPlotno.352 GH-6,Sector-\n29,Gandhinagar\n232619279824012204W",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 7
+    },
+    {
+      "gr": "387",
+      "member_no": "387",
+      "name": "K.M. Patel",
+      "page": 201,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0201_c0.jpg",
+      "ocr_text": "387\nK.M.Patel\nPlotno.693/Gh-5,Sector-\n23,Gandhinagar\n232513649227944567",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 7
+    },
+    {
+      "gr": "402",
+      "member_no": "402",
+      "name": "Dr.Purvi K.Patel",
+      "page": 210,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0210_c1.jpg",
+      "ocr_text": "402\nDr.Purvi K.Patel Plot\nNo.633/1,Sector-21\nGandhinagar\n23224633\n2027",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 9
+    },
+    {
+      "gr": "419",
+      "member_no": "419",
+      "name": "B.K.Pandya",
+      "page": 218,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0218_c0.jpg",
+      "ocr_text": "419\nB.K.Pandya Plot no.131\nSector-19,Gandhinagar\n23228040\n9898147072",
+      "mobiles": [
+        "9898147072"
+      ],
+      "landlines": [],
+      "match_score": 10
+    },
+    {
+      "gr": "446",
+      "member_no": "446",
+      "name": "Vallari Arun",
+      "page": 232,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0232_c1.jpg",
+      "ocr_text": "446\n23240368",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 5
+    },
+    {
+      "gr": "468",
+      "member_no": "468",
+      "name": "H.B.Shah",
+      "page": 244,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0244_c1.jpg",
+      "ocr_text": "468\n23226691",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 5
+    },
+    {
+      "gr": "480",
+      "member_no": "480",
+      "name": "Rahul M.Mehata",
+      "page": 39,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0039_c0.jpg",
+      "ocr_text": "",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 0
+    },
+    {
+      "gr": "493",
+      "member_no": "493",
+      "name": "Dinesh .B. Patel",
+      "page": 256,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0256_c1.jpg",
+      "ocr_text": "492\nRajesh G. Giya 122-\n382019\n9825050419",
+      "mobiles": [
+        "9825050419"
+      ],
+      "landlines": [],
+      "match_score": 3
+    },
+    {
+      "gr": "508",
+      "member_no": "508",
+      "name": "Manoj R.Gandhi",
+      "page": 264,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0264_c1.jpg",
+      "ocr_text": "508\nManoj R.Gandhi Plot\nno.1185,Sector-3D,\nGandhinagar\nC",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 9
+    },
+    {
+      "gr": "509",
+      "member_no": "509",
+      "name": "Dr. C.N.Pandey",
+      "page": 264,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0264_c0.jpg",
+      "ocr_text": "5J9\n509\nDr.C.N.Pandey k-14,\nSector-20,Gandhinagar\n23254887\n1o\neipts",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 7
+    },
+    {
+      "gr": "517",
+      "member_no": "517",
+      "name": "R. N. Das",
+      "page": 268,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0268_c0.jpg",
+      "ocr_text": "NA\nM.No.\n517\n517\nR.N.Das K-505,Sector-\n20,Gandhinagar\n2027\n2028",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 7
+    },
+    {
+      "gr": "520",
+      "member_no": "520",
+      "name": "Jpitaram .K. Suthar",
+      "page": 270,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0270_c1.jpg",
+      "ocr_text": "520\n314/1,Sector-7A,\nGandhinagar",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 5
+    },
+    {
+      "gr": "525",
+      "member_no": "525",
+      "name": "S. Jagdishan",
+      "page": 272,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0272_c1.jpg",
+      "ocr_text": "524\nGandhinagar\n9898065948\n23238237",
+      "mobiles": [
+        "9898065948"
+      ],
+      "landlines": [],
+      "match_score": 3
+    },
+    {
+      "gr": "534",
+      "member_no": "534",
+      "name": "Lochan Sahera",
+      "page": 277,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0277_c1.jpg",
+      "ocr_text": "534\nLochan Sahera G-30,\nSector-9,Gandhinagar\n2324003023237774",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 9
+    },
+    {
+      "gr": "535",
+      "member_no": "535",
+      "name": "Kingsukh Bishawash",
+      "page": 277,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0277_c0.jpg",
+      "ocr_text": "",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 0
+    },
+    {
+      "gr": "540",
+      "member_no": "540",
+      "name": "Min.Shri Dilip M. Sangani",
+      "page": 280,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0280_c1.jpg",
+      "ocr_text": "MNo\n540\nMin.Shri Dilip M. Sangani 7.\nminl.banglo,Sector-20\nGandhinagar\n2325012323259723\neceipts",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 11
+    },
+    {
+      "gr": "603",
+      "member_no": "603",
+      "name": "Bharatsinh B. Mer",
+      "page": 312,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0312_c0.jpg",
+      "ocr_text": "603\nBharatsinh B. Mer Plot\nno.625,Sector-8,\nGandhinagar\nO.",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 9
+    },
+    {
+      "gr": "609",
+      "member_no": "609",
+      "name": "Rajesh Kantilal Pandya",
+      "page": 315,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0315_c1.jpg",
+      "ocr_text": "608\nPlot no.233,Sector-7A,\nGandhinagar\n23247800\n9909980004",
+      "mobiles": [
+        "9909980004"
+      ],
+      "landlines": [],
+      "match_score": 3
+    },
+    {
+      "gr": "647",
+      "member_no": "647",
+      "name": "Dr. Jalaj Sinha",
+      "page": 334,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0334_c0.jpg",
+      "ocr_text": "647\nDr.Jalaj Sinha\nBSF,Campus,Chiloda\nRoad,Gandhinagar\n2320039723201055",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 9
+    },
+    {
+      "gr": "650",
+      "member_no": "650",
+      "name": "Shah Pious Fenil",
+      "page": 336,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0336_c1.jpg",
+      "ocr_text": "650\nShah Pious Fenil 6,\nTapovan Society,\nNehrunagar,Ambawadi,\nAhmedabad 380015\n9427462977\n9099553535",
+      "mobiles": [
+        "9427462977",
+        "9099553535"
+      ],
+      "landlines": [],
+      "match_score": 14
+    },
+    {
+      "gr": "651",
+      "member_no": "651",
+      "name": "Jigar Parosattambhai Rupala",
+      "page": 336,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0336_c0.jpg",
+      "ocr_text": "651\nJigar Parosattambhai Rupala\nPlotNo.1181.Sector-3D\nGandhinagar\n40040413\n9925513000",
+      "mobiles": [
+        "9925513000"
+      ],
+      "landlines": [],
+      "match_score": 14
+    },
+    {
+      "gr": "677",
+      "member_no": "677",
+      "name": "Mandar Arvine Badhe",
+      "page": 348,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0348_c1.jpg",
+      "ocr_text": "Sector-19\nhinagar\n14588",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 0
+    },
+    {
+      "gr": "683",
+      "member_no": "683",
+      "name": "Bipin J. Bhatt",
+      "page": 351,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0351_c0.jpg",
+      "ocr_text": "683\nBipin J.Bhatt\n152/2,G'Type,Sector-19,\nGandhinagar\n2322261826764922",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 9
+    },
+    {
+      "gr": "700",
+      "member_no": "700",
+      "name": "Mukeshkumar",
+      "page": 361,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0361_c1.jpg",
+      "ocr_text": "700\nMukeshkumar Kh-15\n23256012\n23254318",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 7
+    },
+    {
+      "gr": "703",
+      "member_no": "703",
+      "name": "Anil Chimanlal Shah",
+      "page": 362,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0362_c0.jpg",
+      "ocr_text": "manlalShah544/2.\nnagar,Sec.-21,\nnagar\n819\n9428502055",
+      "mobiles": [
+        "9428502055"
+      ],
+      "landlines": [],
+      "match_score": 5
+    },
+    {
+      "gr": "716",
+      "member_no": "716",
+      "name": "Dr. Urmila Kashiram Patel",
+      "page": 369,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0369_c1.jpg",
+      "ocr_text": "716\nDr.\nUrmila Kashiram Patel 29,\nViratnagar Society,Sector-23\nGandhinagar\n232248619712768689\nMuY-Lo36",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 11
+    },
+    {
+      "gr": "735",
+      "member_no": "735",
+      "name": "Comdt(Jg) B.K.Singh",
+      "page": 363,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0363_c0.jpg",
+      "ocr_text": "Tripathi431A\nSector-23\ngar\n9825511203",
+      "mobiles": [
+        "9825511203"
+      ],
+      "landlines": [],
+      "match_score": 3
+    },
+    {
+      "gr": "736",
+      "member_no": "736",
+      "name": "Rameshbhai Karshanbhai Roziwala",
+      "page": 379,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0379_c1.jpg",
+      "ocr_text": "736\n736\nRoziwala Harinagar Flet,\nPlot No.212, Sector-20\nGandhinagar\n23253947\n23260267",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 7
+    },
+    {
+      "gr": "772",
+      "member_no": "772",
+      "name": "Janak J. Thakkar",
+      "page": 397,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0397_c1.jpg",
+      "ocr_text": "772\n1361/2,Sector-7D,\nGandhinagar\n9898007009\nHoV.",
+      "mobiles": [
+        "9898007009"
+      ],
+      "landlines": [],
+      "match_score": 8
+    },
+    {
+      "gr": "775",
+      "member_no": "775",
+      "name": "Nilay Chhotubhai Desai",
+      "page": 398,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0398_c0.jpg",
+      "ocr_text": "775\nNilay\nChhotubh\nPlot No.669，\nΛ.1\nPanchshilpark",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 7
+    },
+    {
+      "gr": "778",
+      "member_no": "778",
+      "name": "Naranbhai Lalludas Patel",
+      "page": 400,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0400_c1.jpg",
+      "ocr_text": "778\nNaranbhai Lalludas Patel\nNear Charch, Sector-8,\nGandhinagar\nceipis",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 11
+    },
+    {
+      "gr": "787",
+      "member_no": "787",
+      "name": "Piyush N.Shah",
+      "page": 384,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0384_c0.jpg",
+      "ocr_text": "",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 0
+    },
+    {
+      "gr": "806",
+      "member_no": "806",
+      "name": "Himmat K. Vanzara",
+      "page": 415,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0415_c1.jpg",
+      "ocr_text": "806\nNo.364,Sector-1C，\nGandhinagar\n9913002127",
+      "mobiles": [
+        "9913002127"
+      ],
+      "landlines": [],
+      "match_score": 8
+    },
+    {
+      "gr": "807",
+      "member_no": "807",
+      "name": "Anurag K. Vanzara",
+      "page": 415,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0415_c1.jpg",
+      "ocr_text": "806\nNo.364,Sector-1C，\nGandhinagar\n9913002127",
+      "mobiles": [
+        "9913002127"
+      ],
+      "landlines": [],
+      "match_score": 3
+    },
+    {
+      "gr": "813",
+      "member_no": "813",
+      "name": "K.P.Parmar",
+      "page": 418,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0418_c0.jpg",
+      "ocr_text": "813\nK.P.Parmar Plot No.659/2\nSector-8,Gandhinagar\n232278729825353377\nTS",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 7
+    },
+    {
+      "gr": "814",
+      "member_no": "814",
+      "name": "Harishkumar K. Khanna",
+      "page": 419,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0419_c1.jpg",
+      "ocr_text": "814\nGandhinagar\n23228481\n2027",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 5
+    },
+    {
+      "gr": "836",
+      "member_no": "836",
+      "name": "Chaitanya Thakordas Nimavat",
+      "page": 431,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0431_c1.jpg",
+      "ocr_text": "836\nChaitanya Thakordas\n23236734\n9426401701",
+      "mobiles": [
+        "9426401701"
+      ],
+      "landlines": [],
+      "match_score": 12
+    },
+    {
+      "gr": "860",
+      "member_no": "860",
+      "name": "Rajkumar Rameshchandra Yadav",
+      "page": 443,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0443_c1.jpg",
+      "ocr_text": "860\n30,Gandhinagar\n9825606695",
+      "mobiles": [
+        "9825606695"
+      ],
+      "landlines": [],
+      "match_score": 8
+    },
+    {
+      "gr": "914",
+      "member_no": "914",
+      "name": "Patel Ravi Rambhai",
+      "page": 471,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0471_c1.jpg",
+      "ocr_text": "914\nPatel Ravi Rambhai Plot\nno.326,sector-22,\nGandhinagar\n9925020389",
+      "mobiles": [
+        "9925020389"
+      ],
+      "landlines": [],
+      "match_score": 14
+    },
+    {
+      "gr": "962",
+      "member_no": "962",
+      "name": "Ganatra Raj Maheshkumar",
+      "page": 497,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0497_c0.jpg",
+      "ocr_text": "M.No.963\n963\nRandive Rajendra\nNarayanrao 128,Urjanagar-\n2,B/H.Pratik Mall\nRandesan,Gandhinagar\n7600002986\npts",
+      "mobiles": [
+        "7600002986"
+      ],
+      "landlines": [],
+      "match_score": 5
+    },
+    {
+      "gr": "988",
+      "member_no": "988",
+      "name": "Jhatakia Mohak Jaideepbhai",
+      "page": 510,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0510_c1.jpg",
+      "ocr_text": "988\nPlot No.-105,Aishwarya-2\n2322124123228107\n8511174404",
+      "mobiles": [
+        "8511174404"
+      ],
+      "landlines": [],
+      "match_score": 8
+    },
+    {
+      "gr": "990",
+      "member_no": "990",
+      "name": "Kasliwal Keyur Ashokkumar",
+      "page": 511,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0511_c1.jpg",
+      "ocr_text": "066\nKasliwal Keyur Ashokkumar\n995/1,Sector-4D,\nGandhinagar\n8511174404",
+      "mobiles": [
+        "8511174404"
+      ],
+      "landlines": [],
+      "match_score": 9
+    },
+    {
+      "gr": "1003",
+      "member_no": "1003",
+      "name": "Chaudhary Haribhai Parthibhai",
+      "page": 517,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0517_c0.jpg",
+      "ocr_text": "M.No.1003\n1003\nChaudhary Haribhai\nParthibhai Plot No.-1072\nSector-8,Gandhinagar",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 11
+    },
+    {
+      "gr": "1020",
+      "member_no": "1020",
+      "name": "Mehta Deepak Harshadrai",
+      "page": 526,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0526_c1.jpg",
+      "ocr_text": "1020\n8530555577\n382421\n9624042090",
+      "mobiles": [
+        "8530555577",
+        "9624042090"
+      ],
+      "landlines": [],
+      "match_score": 8
+    },
+    {
+      "gr": "1091",
+      "member_no": "1091",
+      "name": "Jajadia Nilesh Bhikhabhai",
+      "page": 562,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0562_c1.jpg",
+      "ocr_text": "1090\n9978405681-W",
+      "mobiles": [
+        "9978405681"
+      ],
+      "landlines": [],
+      "match_score": 3
+    },
+    {
+      "gr": "1127",
+      "member_no": "1127",
+      "name": "Vasoya Lalitbhai Jasmatbhai",
+      "page": 580,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0580_c1.jpg",
+      "ocr_text": "",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 0
+    }
+  ],
+  "no_page_rows": [
+    {
+      "gr": "131",
+      "member_no": "131",
+      "name": "Kishore L.Bachani",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "141",
+      "member_no": "141",
+      "name": "M.M.Momin",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "144",
+      "member_no": "144",
+      "name": "V.D. Poojara",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "247",
+      "member_no": "247",
+      "name": "Sonal Misra",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "298",
+      "member_no": "298",
+      "name": "B.S.Thakker",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "355",
+      "member_no": "355",
+      "name": "Mahapatra  G.",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "403",
+      "member_no": "403",
+      "name": "Dr.P.R.Modi",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "408",
+      "member_no": "408",
+      "name": "Dr.Umesh Kariya",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "409",
+      "member_no": "409",
+      "name": "Nirulla Bhagvantsingh",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "434",
+      "member_no": "434",
+      "name": "Rg Venkteshwar",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "479",
+      "member_no": "479",
+      "name": "Shirish K.Kapdiya",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "601",
+      "member_no": "601",
+      "name": "U.D.Singh",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "747",
+      "member_no": "747",
+      "name": "Saarthak Dhananjay Gautam",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "1358",
+      "member_no": "1358",
+      "name": "Patadia Nayna Pankaj",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "1457",
+      "member_no": "1457",
+      "name": "Pratyush Prabhatkumar Patelia",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "1458",
+      "member_no": "1458",
+      "name": "Dhaneshwar Dhaval Tushar",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "1459",
+      "member_no": "1459",
+      "name": "Suthar Rameshchandra Vitthaldas",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "1460",
+      "member_no": "1460",
+      "name": "Pillai Priya",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "1461",
+      "member_no": "1461",
+      "name": "Dr.Parmar Basil Daniel",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "1462",
+      "member_no": "1462",
+      "name": "Kalor Anjana Sohanbhai",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "1463",
+      "member_no": "1463",
+      "name": "Domadia Hitesh Vrajlal",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "1464",
+      "member_no": "1464",
+      "name": "Thakkar Jatin Natvarlal",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "1465",
+      "member_no": "1465",
+      "name": "Vaghela Ajay",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "1466",
+      "member_no": "1466",
+      "name": "Sarvaiya Govindsinh Dilavarsinh  IFS",
+      "page": null,
+      "status": "no_page"
+    }
+  ],
+  "results": [
+    {
+      "gr": "6",
+      "member_no": "006",
+      "name": "Praful N. Patel",
+      "page": 4,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0004_c1.jpg",
+      "ocr_text": "6\nPraful N.Patel\n52,Viratnagar Society\nSector-23,Gandhinagar",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 9
+    },
+    {
+      "gr": "22",
+      "member_no": "022",
+      "name": "Vinayakbhai B.Buch",
+      "page": 11,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0011_c0.jpg",
+      "ocr_text": "23\nArif Husainkhan Kahan\nUnit-4,Second Floor,\nTenament No.-18,GHB\nSector-21,Gandhinagar\n9824015200",
+      "mobiles": [
+        "9824015200"
+      ],
+      "landlines": [],
+      "match_score": 3
+    },
+    {
+      "gr": "28",
+      "member_no": "028",
+      "name": "J.P.Sahani",
+      "page": 13,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0013_c0.jpg",
+      "ocr_text": "29\nMrs.V.L.Joshi\nOut of Station,",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 0
+    },
+    {
+      "gr": "29",
+      "member_no": "029",
+      "name": "Mrs. V.L.Joshi",
+      "page": 13,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0013_c0.jpg",
+      "ocr_text": "29\nMrs.V.L.Joshi\nOut of Station,",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 9
+    },
+    {
+      "gr": "30",
+      "member_no": "030",
+      "name": "H.B.Surati",
+      "page": 14,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0014_c0.jpg",
+      "ocr_text": "SumL6heu\n31\nS.G.Joshi\nPlot No.776/2Sneh\npalace maharast bhavan,\nSector-21,Gandhinagar\n23240711v9428597479\n6194W",
+      "mobiles": [],
+      "landlines": [
+        "23240711"
+      ],
+      "match_score": 1,
+      "chosen_landline": "23240711"
+    },
+    {
+      "gr": "39",
+      "member_no": "039",
+      "name": "A.B.Chudasma",
+      "page": 16,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0016_c0.jpg",
+      "ocr_text": "35\nK.M.Thakkar\nPlotNo.1366/1,Sector-\n4D,Gandhinagar\n9924123901",
+      "mobiles": [
+        "9924123901"
+      ],
+      "landlines": [],
+      "match_score": 3
+    },
+    {
+      "gr": "45",
+      "member_no": "045",
+      "name": "Dr. N.J.Dave",
+      "page": 21,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0021_c0.jpg",
+      "ocr_text": "45\nDr.N.J.Dave\nPlotno.202,Sector-22\nGandhinagar\n2HI\n23222326",
+      "mobiles": [],
+      "landlines": [
+        "23222326"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23222326"
+    },
+    {
+      "gr": "49",
+      "member_no": "049",
+      "name": "Dr. D.P.Shah",
+      "page": 21,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0021_c0.jpg",
+      "ocr_text": "45\nDr.N.J.Dave\nPlotno.202,Sector-22\nGandhinagar\n2HI\n23222326",
+      "mobiles": [],
+      "landlines": [
+        "23222326"
+      ],
+      "match_score": 1,
+      "chosen_landline": "23222326"
+    },
+    {
+      "gr": "50",
+      "member_no": "050",
+      "name": "A.D.Desai",
+      "page": 24,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0024_c1.jpg",
+      "ocr_text": "11hh0621ch1311c\n2s22-96,\nmla\n#####y#i#n###\n01-03-202\nae",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 0
+    },
+    {
+      "gr": "52",
+      "member_no": "052",
+      "name": "N.B.Shah",
+      "page": 25,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0025_c0.jpg",
+      "ocr_text": "J\nJ\na",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 0
+    },
+    {
+      "gr": "65",
+      "member_no": "065",
+      "name": "Mahesh L.Goplani",
+      "page": 31,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0031_c0.jpg",
+      "ocr_text": "",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 0
+    },
+    {
+      "gr": "67",
+      "member_no": "067",
+      "name": "Surendrakumar Wadhva (Dena Bank)",
+      "page": 32,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0032_c0.jpg",
+      "ocr_text": "Block No.230/2,\nSector-19\nGandhinagar\n23221818",
+      "mobiles": [],
+      "landlines": [
+        "23221818"
+      ],
+      "match_score": 1,
+      "chosen_landline": "23221818"
+    },
+    {
+      "gr": "68",
+      "member_no": "068",
+      "name": "Dr. Vijay S. Upadhyay",
+      "page": 33,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0033_c0.jpg",
+      "ocr_text": "",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 0
+    },
+    {
+      "gr": "70",
+      "member_no": "070",
+      "name": "Mrs. Kokilaben Trivedi",
+      "page": 34,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0034_c1.jpg",
+      "ocr_text": "70\nMrs.Kokilaben Trivedi\nPlot No.28, Sector-19,\nGandhinagar\n23220425",
+      "mobiles": [],
+      "landlines": [
+        "23220425"
+      ],
+      "match_score": 12,
+      "chosen_landline": "23220425"
+    },
+    {
+      "gr": "71",
+      "member_no": "071",
+      "name": "H.K.Akhani",
+      "page": 84,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0084_c0.jpg",
+      "ocr_text": "171\nMahesh V.Ganatra\nPlotNo.543/1,Sector-8B\nGandhinagar\n23227799\ni",
+      "mobiles": [],
+      "landlines": [
+        "23227799"
+      ],
+      "match_score": 1,
+      "chosen_landline": "23227799"
+    },
+    {
+      "gr": "72",
+      "member_no": "072",
+      "name": "V.G.Manek",
+      "page": 35,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0035_c1.jpg",
+      "ocr_text": "72\nV.G.Manek\nGandhinagar\n23220518",
+      "mobiles": [],
+      "landlines": [
+        "23220518"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23220518"
+    },
+    {
+      "gr": "75",
+      "member_no": "075",
+      "name": "J.A.Patel",
+      "page": 36,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0036_c0.jpg",
+      "ocr_text": "",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 0
+    },
+    {
+      "gr": "76",
+      "member_no": "076",
+      "name": "A.J.Chavda",
+      "page": 37,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0037_c0.jpg",
+      "ocr_text": "",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 0
+    },
+    {
+      "gr": "82",
+      "member_no": "082",
+      "name": "V.R.Jadav",
+      "page": 40,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0040_c0.jpg",
+      "ocr_text": "83\nGafarMohamadMalek\n283/2,\"GH\"Type,Sector-\n19,Gandhinagar\n23254247\n7567660400",
+      "mobiles": [
+        "7567660400"
+      ],
+      "landlines": [],
+      "match_score": 3
+    },
+    {
+      "gr": "84",
+      "member_no": "084",
+      "name": "M.S.Kapadiya",
+      "page": 41,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0041_c0.jpg",
+      "ocr_text": "85\nV.G.Vanzara Bungla no.\n532,Lord Ayappa Templeopp\nSector 1,Gandhinagar\n23260605-9428759692\n94092860579634949565",
+      "mobiles": [],
+      "landlines": [
+        "23260605"
+      ],
+      "match_score": 1,
+      "chosen_landline": "23260605"
+    },
+    {
+      "gr": "92",
+      "member_no": "092",
+      "name": "Sudhir Mankad",
+      "page": 45,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0045_c0.jpg",
+      "ocr_text": "3",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 0
+    },
+    {
+      "gr": "93",
+      "member_no": "093",
+      "name": "Robert Villiam Parmar",
+      "page": 20,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0020_c0.jpg",
+      "ocr_text": "43\nR.L.Goplani C-703,\ny\nShukan heights near city\n(RIRR\nplus Raysan\n2HI.GS\nGandhinagar\ndefhuinu\n9825250904\nMLAITW\nR HE",
+      "mobiles": [
+        "9825250904"
+      ],
+      "landlines": [],
+      "match_score": 3
+    },
+    {
+      "gr": "97",
+      "member_no": "097",
+      "name": "K.M.Patel",
+      "page": 22,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0022_c0.jpg",
+      "ocr_text": "47\nB.A.Mandali\nPlot No.581,Ekta\nSociety,Sector-27,\nGandhinagar\n9825297440",
+      "mobiles": [
+        "9825297440"
+      ],
+      "landlines": [],
+      "match_score": 3
+    },
+    {
+      "gr": "101",
+      "member_no": "101",
+      "name": "Dipak N.Saheba",
+      "page": 49,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0049_c0.jpg",
+      "ocr_text": "101\nD.N.Saheba\nSaheba Agency,Sector-21,\nGandhinagar\np",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 7
+    },
+    {
+      "gr": "103",
+      "member_no": "103",
+      "name": "V.K.Kumar",
+      "page": 50,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0050_c0.jpg",
+      "ocr_text": "V.k.kumar\nPlotNo.298,Sector\nGandhinagar\n23223018",
+      "mobiles": [],
+      "landlines": [
+        "23223018"
+      ],
+      "match_score": 3,
+      "chosen_landline": "23223018"
+    },
+    {
+      "gr": "112",
+      "member_no": "112",
+      "name": "K.C.Kapoor",
+      "page": 55,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0055_c1.jpg",
+      "ocr_text": "M.NO.\n112\n112\nK.C.Kapoor\nPlot No.178,Sector-8C\nGandhinagar\n23226095",
+      "mobiles": [],
+      "landlines": [
+        "23226095"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23226095"
+    },
+    {
+      "gr": "120",
+      "member_no": "120",
+      "name": "J.K.Champavat",
+      "page": 59,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0059_c1.jpg",
+      "ocr_text": "120\nJ.K.Chamipavat\nPlot 195/2,Sector-1\nGandhinagar\n23222283",
+      "mobiles": [],
+      "landlines": [
+        "23222283"
+      ],
+      "match_score": 6,
+      "chosen_landline": "23222283"
+    },
+    {
+      "gr": "122",
+      "member_no": "122",
+      "name": "Balrajsingh Gehlot",
+      "page": 60,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0060_c1.jpg",
+      "ocr_text": ".NO.\n22\n122\nBalrajsingh Gehlot\nGandhinagar\n23223020",
+      "mobiles": [],
+      "landlines": [
+        "23223020"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23223020"
+    },
+    {
+      "gr": "124",
+      "member_no": "124",
+      "name": "Anil Mukim",
+      "page": 61,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0061_c1.jpg",
+      "ocr_text": "124\nAnilMukim\nQut Station\nV",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 9
+    },
+    {
+      "gr": "131",
+      "member_no": "131",
+      "name": "Kishore L.Bachani",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "134",
+      "member_no": "134",
+      "name": "Smt. Sudha Anchalia",
+      "page": 66,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0066_c1.jpg",
+      "ocr_text": "134\nSmt.Sudha Anchalia\nPiot no.157,Sector-8C\nGandhinagar\n23224432\nM\nReceipts",
+      "mobiles": [],
+      "landlines": [
+        "23224432"
+      ],
+      "match_score": 12,
+      "chosen_landline": "23224432"
+    },
+    {
+      "gr": "135",
+      "member_no": "135",
+      "name": "Dr. Das Prafulkumar",
+      "page": 66,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0066_c0.jpg",
+      "ocr_text": "Dr.Das Prafulkumar\nPlot no.275,Near Gayatri\nTemple,Sector-1C,\nGandhinagar\n23226474",
+      "mobiles": [],
+      "landlines": [
+        "23226474"
+      ],
+      "match_score": 5,
+      "chosen_landline": "23226474"
+    },
+    {
+      "gr": "138",
+      "member_no": "138",
+      "name": "P.K.Laheri",
+      "page": 68,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0068_c1.jpg",
+      "ocr_text": "138\n138\nP.K.Laheri\nA404 Bageshri Flet\n,Funrepublik Theator\n,Ramdevnagar Isro Road\nA,bad.\n23220536\n2027",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 7
+    },
+    {
+      "gr": "141",
+      "member_no": "141",
+      "name": "M.M.Momin",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "142",
+      "member_no": "142",
+      "name": "P.C.Mehta",
+      "page": 70,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0070_c1.jpg",
+      "ocr_text": "142\nP.C.Mehta\nPlot 1525/1,Sector-3D\nGandhinagar\n23237085",
+      "mobiles": [],
+      "landlines": [
+        "23237085"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23237085"
+    },
+    {
+      "gr": "144",
+      "member_no": "144",
+      "name": "V.D. Poojara",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "146",
+      "member_no": "146",
+      "name": "H.B.Raval",
+      "page": 72,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0072_c1.jpg",
+      "ocr_text": "146\nH.B.Raval\nPlot No.781/2,Sector-2\nGandhinagar\n23222595",
+      "mobiles": [],
+      "landlines": [
+        "23222595"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23222595"
+    },
+    {
+      "gr": "150",
+      "member_no": "150",
+      "name": "Dr. P.K.Mishra",
+      "page": 74,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0074_c0.jpg",
+      "ocr_text": "151\nDushyant A.Chaudhary\nPlotNo.151,Opp.Raj\nBhavan,Sector-20,\nGandhinagar\n98799185589825208558\npts",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 0
+    },
+    {
+      "gr": "154",
+      "member_no": "154",
+      "name": "Mukesh .K.Dave",
+      "page": 76,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0076_c1.jpg",
+      "ocr_text": "154\nMukesh.K.Dave\nKh-255,Sector-19\nGandhinagar",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 9
+    },
+    {
+      "gr": "158",
+      "member_no": "158",
+      "name": "J.B.Gohil",
+      "page": 78,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0078_c1.jpg",
+      "ocr_text": "158\n158\nJ.B.Gohil\nGandhinagar\n23224809\n6",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 7
+    },
+    {
+      "gr": "159",
+      "member_no": "159",
+      "name": "P.C.Darji",
+      "page": 78,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0078_c0.jpg",
+      "ocr_text": "M.NO.15\nNA\n159\nP.C.Darji\n2,Sarvodayanagar,Sector-\n30,Gandhinagar\n23225187\nNO\nceip\n2028",
+      "mobiles": [],
+      "landlines": [
+        "23225187"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23225187"
+    },
+    {
+      "gr": "160",
+      "member_no": "160",
+      "name": "Ashwinikumar  Pradhan",
+      "page": 79,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0079_c1.jpg",
+      "ocr_text": "160\nAshwinikumar\nPradhan\nGandhinagar\n6563347",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 9
+    },
+    {
+      "gr": "161",
+      "member_no": "161",
+      "name": "M.M.Maskati",
+      "page": 79,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0079_c0.jpg",
+      "ocr_text": "154\n161\nM.M.Maskati\nPlotno.950/1.Sector-4D\nGandhinagar\n23239664\nts",
+      "mobiles": [],
+      "landlines": [
+        "23239664"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23239664"
+    },
+    {
+      "gr": "165",
+      "member_no": "165",
+      "name": "J.B.Patel",
+      "page": 81,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0081_c0.jpg",
+      "ocr_text": "165\nJ.B.Patel\nPlotNo.96/A,Sector-19，\nGandhinagar\n23255575\nots",
+      "mobiles": [],
+      "landlines": [
+        "23255575"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23255575"
+    },
+    {
+      "gr": "169",
+      "member_no": "169",
+      "name": "K.C.TRIVEDI",
+      "page": 83,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0083_c0.jpg",
+      "ocr_text": "169\nK.C.Trivedi\nPlotn0.-1157,Sector-3D，\nGandhinagar\n23227606\nts",
+      "mobiles": [],
+      "landlines": [
+        "23227606"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23227606"
+    },
+    {
+      "gr": "170",
+      "member_no": "170",
+      "name": "Bharat Barot  Ex. Minister",
+      "page": 84,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0084_c1.jpg",
+      "ocr_text": "170\nAhmedabad\n23235680",
+      "mobiles": [],
+      "landlines": [
+        "23235680"
+      ],
+      "match_score": 6,
+      "chosen_landline": "23235680"
+    },
+    {
+      "gr": "175",
+      "member_no": "175",
+      "name": "Dr. K.T. Akhani",
+      "page": 86,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0086_c0.jpg",
+      "ocr_text": "175\nDr.K.T.Akhani\nPlotno.350/2,Sector-7A,\nGandhinagar\n23232534\ne",
+      "mobiles": [],
+      "landlines": [
+        "23232534"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23232534"
+    },
+    {
+      "gr": "177",
+      "member_no": "177",
+      "name": "C.P.Soni",
+      "page": 87,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0087_c0.jpg",
+      "ocr_text": "177\nC.P.Soni\nPlotno.790/A,Sector-\nGandhinagar\n23227471",
+      "mobiles": [],
+      "landlines": [
+        "23227471"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23227471"
+    },
+    {
+      "gr": "178",
+      "member_no": "178",
+      "name": "Nirmam Shah",
+      "page": 88,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0088_c0.jpg",
+      "ocr_text": "179\nMadanjit Singh Duggal\nAhmdupur house,Sector-\n19,Gandhinagar\n23237064\nipt",
+      "mobiles": [],
+      "landlines": [
+        "23237064"
+      ],
+      "match_score": 1,
+      "chosen_landline": "23237064"
+    },
+    {
+      "gr": "179",
+      "member_no": "179",
+      "name": "Madanjit Singh Duggal",
+      "page": 88,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0088_c0.jpg",
+      "ocr_text": "179\nMadanjit Singh Duggal\nAhmdupur house,Sector-\n19,Gandhinagar\n23237064\nipt",
+      "mobiles": [],
+      "landlines": [
+        "23237064"
+      ],
+      "match_score": 12,
+      "chosen_landline": "23237064"
+    },
+    {
+      "gr": "181",
+      "member_no": "181",
+      "name": "Brijesh .A. Merja",
+      "page": 89,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0089_c0.jpg",
+      "ocr_text": "M.NO.\n181\nBrijesh A.Merja\nPlot no.353,Sector-8,The\nCapital Villa,Gandhinagar\n23230088\nipts\nM",
+      "mobiles": [],
+      "landlines": [
+        "23230088"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23230088"
+    },
+    {
+      "gr": "184",
+      "member_no": "184",
+      "name": "R.Ramabadran",
+      "page": 91,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0091_c1.jpg",
+      "ocr_text": "IM.NO.\n189\n184\nR.Ramabadran\nPlot no.134,Sector-8C\nGandhinagar\n23238305",
+      "mobiles": [],
+      "landlines": [
+        "23238305"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23238305"
+    },
+    {
+      "gr": "185",
+      "member_no": "185",
+      "name": "S.N.Modi",
+      "page": 91,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0091_c0.jpg",
+      "ocr_text": "185\n185\n155\nIPOw'N'S\nBncel\nPlotno.481/1,Sector-8B\nGandhinagar\n23220110\ne",
+      "mobiles": [],
+      "landlines": [
+        "23220110"
+      ],
+      "match_score": 6,
+      "chosen_landline": "23220110"
+    },
+    {
+      "gr": "186",
+      "member_no": "186",
+      "name": "Ganibhai Adambhai Wadiya",
+      "page": 92,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0092_c1.jpg",
+      "ocr_text": "186\nShri G.A.Wadiya\n28,Gandhinagar\n23226012\neipts",
+      "mobiles": [],
+      "landlines": [
+        "23226012"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23226012"
+    },
+    {
+      "gr": "193",
+      "member_no": "193",
+      "name": "P.A.Jethwa",
+      "page": 70,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0070_c1.jpg",
+      "ocr_text": "142\nP.C.Mehta\nPlot 1525/1,Sector-3D\nGandhinagar\n23237085",
+      "mobiles": [],
+      "landlines": [
+        "23237085"
+      ],
+      "match_score": 1,
+      "chosen_landline": "23237085"
+    },
+    {
+      "gr": "194",
+      "member_no": "194",
+      "name": "Atanu Chakraborty  IAS",
+      "page": 96,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0096_c1.jpg",
+      "ocr_text": "M.NO.\n19\n194\nAtanu Chakraborty\n493/B,Sector-1C,\nGandhinagar\n23221583\neipts",
+      "mobiles": [],
+      "landlines": [
+        "23221583"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23221583"
+    },
+    {
+      "gr": "195",
+      "member_no": "195",
+      "name": "V.K.Kothari",
+      "page": 71,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0071_c0.jpg",
+      "ocr_text": "145\nC.R.parmar\n5PS\nPlotno.462/1,Sector-1B\nGandhinagar\n9426382238",
+      "mobiles": [
+        "9426382238"
+      ],
+      "landlines": [],
+      "match_score": 3
+    },
+    {
+      "gr": "200",
+      "member_no": "200",
+      "name": "D.N.Pandya",
+      "page": 99,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0099_c1.jpg",
+      "ocr_text": "200\nD.N.Pandya\nPlot No.544/1, Se\nGandhinagar\n23222812\n2027",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 7
+    },
+    {
+      "gr": "203",
+      "member_no": "203",
+      "name": "Goyal Tirthprakash R.",
+      "page": 100,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0100_c0.jpg",
+      "ocr_text": "203\nGoyal Tirthprakash R.\nPlotno.43/1,Sector-2A\nGandhinagar\n23234597\np",
+      "mobiles": [],
+      "landlines": [
+        "23234597"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23234597"
+    },
+    {
+      "gr": "210",
+      "member_no": "210",
+      "name": "Sunil.C.Parikh",
+      "page": 104,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0104_c1.jpg",
+      "ocr_text": "210\nSunil.C.Parikh\nPlot No.380/1,Sect\nGandhinagar\n23232146",
+      "mobiles": [],
+      "landlines": [
+        "23232146"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23232146"
+    },
+    {
+      "gr": "211",
+      "member_no": "211",
+      "name": "Harshad S. Patel",
+      "page": 104,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0104_c0.jpg",
+      "ocr_text": "211\nPatelHarshad S\nPlotno.567/1,Sector-6B\nGandhinagar\n23237431\neipts",
+      "mobiles": [],
+      "landlines": [
+        "23237431"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23237431"
+    },
+    {
+      "gr": "215",
+      "member_no": "215",
+      "name": "P.A.Mistri",
+      "page": 108,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0108_c0.jpg",
+      "ocr_text": "215\nP.A.Mistri\n13SamathanParkkh-0\nCircle Sargasan Cross\nRoad,Gandhinagar\n23248673\nts",
+      "mobiles": [],
+      "landlines": [
+        "23248673"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23248673"
+    },
+    {
+      "gr": "218",
+      "member_no": "218",
+      "name": "Dr. H.H.Bhrambhatt",
+      "page": 110,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0110_c1.jpg",
+      "ocr_text": "218\n218\nDr.H.H.Bhrambhatt\nA/103,Infocity Townshi\nNear Gh-0\n23230443",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 7
+    },
+    {
+      "gr": "220",
+      "member_no": "220",
+      "name": "A.M.Bhardwaj",
+      "page": 111,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0111_c1.jpg",
+      "ocr_text": "220\nA.M.Bhardwaj\nOut station\n23254940",
+      "mobiles": [],
+      "landlines": [
+        "23254940"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23254940"
+    },
+    {
+      "gr": "221",
+      "member_no": "221",
+      "name": "K.P.Gupta",
+      "page": 111,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0111_c0.jpg",
+      "ocr_text": "221\nK.P.Gupta\nK-5,Sector-19\nGandhinagar",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 7
+    },
+    {
+      "gr": "225",
+      "member_no": "225",
+      "name": "Pankajkumar",
+      "page": 113,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0113_c0.jpg",
+      "ocr_text": "225\nPankajkumar\nPlotno.845,Sector-8\nGandhinagar\n23254952",
+      "mobiles": [],
+      "landlines": [
+        "23254952"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23254952"
+    },
+    {
+      "gr": "227",
+      "member_no": "227",
+      "name": "A.B.Malek",
+      "page": 114,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0114_c0.jpg",
+      "ocr_text": "227\nA.B.Malek\nPlotno.643/2,Sector-\nGandhinagar",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 7
+    },
+    {
+      "gr": "229",
+      "member_no": "229",
+      "name": "D.Thara",
+      "page": 115,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0115_c0.jpg",
+      "ocr_text": "229\nD.Thara\nOut station\n23260679",
+      "mobiles": [],
+      "landlines": [
+        "23260679"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23260679"
+    },
+    {
+      "gr": "231",
+      "member_no": "231",
+      "name": "D.J.Pandyen",
+      "page": 116,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0116_c0.jpg",
+      "ocr_text": "231\nD.J.Pandyen\nPlot no.-214,Sector-19\nGandhinagar\n23254844\nip",
+      "mobiles": [],
+      "landlines": [
+        "23254844"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23254844"
+    },
+    {
+      "gr": "239",
+      "member_no": "239",
+      "name": "D.G.Vanjara",
+      "page": 120,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0120_c0.jpg",
+      "ocr_text": "239\nD.G.Vanjara\nPlot no.20,Sector-19\nGandhinagar\n23234666\not",
+      "mobiles": [],
+      "landlines": [
+        "23234666"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23234666"
+    },
+    {
+      "gr": "243",
+      "member_no": "243",
+      "name": "S.A.Golakiya",
+      "page": 122,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0122_c0.jpg",
+      "ocr_text": "243\nS.A.Golakiya\nKh-14,Sector-19\nGandhinagar\n23237730\neir",
+      "mobiles": [],
+      "landlines": [
+        "23237730"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23237730"
+    },
+    {
+      "gr": "245",
+      "member_no": "245",
+      "name": "I.R.Patel",
+      "page": 123,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0123_c0.jpg",
+      "ocr_text": "245\nI.R.Patel\nPlotno.685/1,Sector-\nGandhinagar\n23259419",
+      "mobiles": [],
+      "landlines": [
+        "23259419"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23259419"
+    },
+    {
+      "gr": "246",
+      "member_no": "246",
+      "name": "R.B.Jantigiya",
+      "page": 124,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0124_c1.jpg",
+      "ocr_text": "M.No.296\n246\nR.B.Jantigiya\nOutstation\n23250781",
+      "mobiles": [],
+      "landlines": [
+        "23250781"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23250781"
+    },
+    {
+      "gr": "247",
+      "member_no": "247",
+      "name": "Sonal Misra",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "248",
+      "member_no": "248",
+      "name": "B.O.Shah",
+      "page": 125,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0125_c1.jpg",
+      "ocr_text": "M.No.\n248\nB.O.Shah\nOut Station\n6\n2027",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 7
+    },
+    {
+      "gr": "250",
+      "member_no": "250",
+      "name": "Jaydeep .N.Singh",
+      "page": 126,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0126_c1.jpg",
+      "ocr_text": "250\nJaydeep.N.Singh\nK-6,Sector-19,\nGandhinagar\n23243734",
+      "mobiles": [],
+      "landlines": [
+        "23243734"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23243734"
+    },
+    {
+      "gr": "253",
+      "member_no": "253",
+      "name": "R.P.Bhavsar",
+      "page": 127,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0127_c0.jpg",
+      "ocr_text": "",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 0
+    },
+    {
+      "gr": "254",
+      "member_no": "254",
+      "name": "S.K.Shah",
+      "page": 128,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0128_c1.jpg",
+      "ocr_text": "254\nS.K.Shah\nPlot No.3/15,Sect\nGandhinagar\n23224008",
+      "mobiles": [],
+      "landlines": [
+        "23224008"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23224008"
+    },
+    {
+      "gr": "255",
+      "member_no": "255",
+      "name": "L.K.Waghela   X. Min.",
+      "page": 128,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0128_c0.jpg",
+      "ocr_text": "255\n255\nLK.WaghelaX Min\nPiotno.744,Sedtor-21,\nGandhinagar\n55729911\npts",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 9
+    },
+    {
+      "gr": "260",
+      "member_no": "260",
+      "name": "Umedsinh N. Rathod",
+      "page": 131,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0131_c1.jpg",
+      "ocr_text": "260\n260\nUmedsinh N. Rathod\nGandhinagar\n23248351\n2027",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 9
+    },
+    {
+      "gr": "269",
+      "member_no": "269",
+      "name": "C.V.Som",
+      "page": 135,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0135_c1.jpg",
+      "ocr_text": "268\nSuramya D.Vora\nK-209,Sectot-19\nGandhinagar\n23238779,23254850\n9825409087\ne",
+      "mobiles": [
+        "9825409087"
+      ],
+      "landlines": [
+        "23238779"
+      ],
+      "match_score": 4,
+      "chosen_landline": "23238779"
+    },
+    {
+      "gr": "280",
+      "member_no": "280",
+      "name": "Brijeshkumar D.",
+      "page": 143,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0143_c1.jpg",
+      "ocr_text": "280\nBrijeshkumar\nPlot No.696/2, Sector\nGandhinagar\n2324141623238267\npee.23",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 7
+    },
+    {
+      "gr": "284",
+      "member_no": "284",
+      "name": "Raju Bhargav",
+      "page": 145,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0145_c0.jpg",
+      "ocr_text": "RGYMKHANA\nM.No.285\nandhinagar\n285\nS.K.Patel\nPlotno.-160/5,Sector-19\nGandhinagar\nM.No.\n98254222909426357533\nmorandum of Receipts\n2025\n2026\n2027\n2028",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 0
+    },
+    {
+      "gr": "298",
+      "member_no": "298",
+      "name": "B.S.Thakker",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "301",
+      "member_no": "301",
+      "name": "Jekob Soni",
+      "page": 99,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0099_c0.jpg",
+      "ocr_text": "201\nPavan A.Bakeri\n20/2\"Sanskrut1stfloor.Old\nHigh Court, Opp.Ashram\nRoad,Ahmedabad-9\n79400013009825007360\neipls",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 0
+    },
+    {
+      "gr": "305",
+      "member_no": "305",
+      "name": "M.K.Abrol",
+      "page": 3,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0003_c1.jpg",
+      "ocr_text": "21c11311c\n111元02\n21522-96,\nHLOg-O3-",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 0
+    },
+    {
+      "gr": "316",
+      "member_no": "316",
+      "name": "Dipak  V. Patel",
+      "page": 165,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0165_c1.jpg",
+      "ocr_text": "316\nDipak V.Patel\nPlot No.645, Sector-8\nGandhinagar\n9925026826",
+      "mobiles": [
+        "9925026826"
+      ],
+      "landlines": [],
+      "match_score": 12
+    },
+    {
+      "gr": "323",
+      "member_no": "323",
+      "name": "Avantika Singh",
+      "page": 168,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0168_c1.jpg",
+      "ocr_text": "322\nJagat H.Karani\nPlot no.277,Sector-29\nGandhinagar\n232224388980911211",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 0
+    },
+    {
+      "gr": "339",
+      "member_no": "339",
+      "name": "D.U. Kumar",
+      "page": 176,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0176_c0.jpg",
+      "ocr_text": "BloCk\nno.8/2,G-1Type,\nSector-20,Gandhinagar\n23238569",
+      "mobiles": [],
+      "landlines": [
+        "23238569"
+      ],
+      "match_score": 1,
+      "chosen_landline": "23238569"
+    },
+    {
+      "gr": "344",
+      "member_no": "344",
+      "name": "Sahgal Vashistha",
+      "page": 179,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0179_c1.jpg",
+      "ocr_text": "344\nSahgal Vashistha\nGandhinagar\n23242643\ne",
+      "mobiles": [],
+      "landlines": [
+        "23242643"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23242643"
+    },
+    {
+      "gr": "345",
+      "member_no": "345",
+      "name": "Rajat R. Tamane",
+      "page": 179,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0179_c0.jpg",
+      "ocr_text": "3a5\n345\nRajat R.Tamane\nPlotno.158,Sector-8C，\n福\nGandhinagar\nipt\n23244076",
+      "mobiles": [],
+      "landlines": [
+        "23244076"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23244076"
+    },
+    {
+      "gr": "352",
+      "member_no": "352",
+      "name": "Dilip K. Vaishnav",
+      "page": 183,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0183_c1.jpg",
+      "ocr_text": "352\nDilip K.Vaishnav\nGandhinagar\n2325958623232768\nOTS",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 9
+    },
+    {
+      "gr": "355",
+      "member_no": "355",
+      "name": "Mahapatra  G.",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "360",
+      "member_no": "360",
+      "name": "Nishit J.Vyas",
+      "page": 187,
+      "status": "mobile_found",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0187_c1.jpg",
+      "ocr_text": "360\nNishit J.Vyas\nPlot no.67,Sector-19\nGandhinagar\n9824031999\n23221999",
+      "mobiles": [
+        "9824031999"
+      ],
+      "landlines": [],
+      "match_score": 12,
+      "chosen_mobile": "9824031999"
+    },
+    {
+      "gr": "366",
+      "member_no": "366",
+      "name": "Kalavatibahen N.Patel",
+      "page": 191,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0191_c1.jpg",
+      "ocr_text": "366yuti\nKalabahen N.Patel\nPlot No.480/1,Sector-22\nGandhinagar\n23223595",
+      "mobiles": [],
+      "landlines": [
+        "23223595"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23223595"
+    },
+    {
+      "gr": "370",
+      "member_no": "370",
+      "name": "J.I.Hindocha",
+      "page": 193,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0193_c1.jpg",
+      "ocr_text": "370\nJ.I.Hindocha\n23240763",
+      "mobiles": [],
+      "landlines": [
+        "23240763"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23240763"
+    },
+    {
+      "gr": "372",
+      "member_no": "372",
+      "name": "M.L.Brahmbhatt",
+      "page": 194,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0194_c1.jpg",
+      "ocr_text": "372\n372\nM.L.Brahmbhatt\n57,Sarvodaya Housing\nBoard,Sector-30\nGandhinagar\n23262256",
+      "mobiles": [],
+      "landlines": [
+        "23262256"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23262256"
+    },
+    {
+      "gr": "378",
+      "member_no": "378",
+      "name": "Amit Chorasiya",
+      "page": 197,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0197_c1.jpg",
+      "ocr_text": "378\nAmit Chorasiya\nPlot no.16/1,Sector-19,\nGandhinagar\n23220416",
+      "mobiles": [],
+      "landlines": [
+        "23220416"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23220416"
+    },
+    {
+      "gr": "383",
+      "member_no": "383",
+      "name": "V.J.Shah",
+      "page": 199,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0199_c0.jpg",
+      "ocr_text": "383\nV.J.Shah\nPlotno.352 GH-6,Sector-\n29,Gandhinagar\n232619279824012204W",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 7
+    },
+    {
+      "gr": "387",
+      "member_no": "387",
+      "name": "K.M. Patel",
+      "page": 201,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0201_c0.jpg",
+      "ocr_text": "387\nK.M.Patel\nPlotno.693/Gh-5,Sector-\n23,Gandhinagar\n232513649227944567",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 7
+    },
+    {
+      "gr": "395",
+      "member_no": "395",
+      "name": "M.J.Amin",
+      "page": 205,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0205_c0.jpg",
+      "ocr_text": "CSC\n395\nM.J.Amin PlotNo.745/3\nSector-22,Gandhinagar\n23229463\nts",
+      "mobiles": [],
+      "landlines": [
+        "23229463"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23229463"
+    },
+    {
+      "gr": "398",
+      "member_no": "398",
+      "name": "Dr. Subhash .H. Joshi",
+      "page": 207,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0207_c1.jpg",
+      "ocr_text": "398\nNo.488/2,Sector-8\nGandhinagar\nC\n23227033",
+      "mobiles": [],
+      "landlines": [
+        "23227033"
+      ],
+      "match_score": 6,
+      "chosen_landline": "23227033"
+    },
+    {
+      "gr": "399",
+      "member_no": "399",
+      "name": "Gr.C.Karunakaran Sudip",
+      "page": 207,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0207_c0.jpg",
+      "ocr_text": "399\nGr.C.Karunakaran Sudip\nBlock No..236/5/6,Sector-\n17,Gandhinagar\n23242431\nts",
+      "mobiles": [],
+      "landlines": [
+        "23242431"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23242431"
+    },
+    {
+      "gr": "402",
+      "member_no": "402",
+      "name": "Dr.Purvi K.Patel",
+      "page": 210,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0210_c1.jpg",
+      "ocr_text": "402\nDr.Purvi K.Patel Plot\nNo.633/1,Sector-21\nGandhinagar\n23224633\n2027",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 9
+    },
+    {
+      "gr": "403",
+      "member_no": "403",
+      "name": "Dr.P.R.Modi",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "408",
+      "member_no": "408",
+      "name": "Dr.Umesh Kariya",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "409",
+      "member_no": "409",
+      "name": "Nirulla Bhagvantsingh",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "415",
+      "member_no": "415",
+      "name": "Dr.Goyal Koshal .T",
+      "page": 216,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0216_c0.jpg",
+      "ocr_text": "415\nDr.Goyal Koshal T Plot\nno.43/1,Sector-2A,\nGandhinagar\n23234597\nE",
+      "mobiles": [],
+      "landlines": [
+        "23234597"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23234597"
+    },
+    {
+      "gr": "419",
+      "member_no": "419",
+      "name": "B.K.Pandya",
+      "page": 218,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0218_c0.jpg",
+      "ocr_text": "419\nB.K.Pandya Plot no.131\nSector-19,Gandhinagar\n23228040\n9898147072",
+      "mobiles": [
+        "9898147072"
+      ],
+      "landlines": [],
+      "match_score": 10
+    },
+    {
+      "gr": "420",
+      "member_no": "420",
+      "name": "Ka. Sunilkumar",
+      "page": 219,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0219_c1.jpg",
+      "ocr_text": "420\n6/2,Sector-20\nGandhinagar\n23260028\nIpis",
+      "mobiles": [],
+      "landlines": [
+        "23260028"
+      ],
+      "match_score": 6,
+      "chosen_landline": "23260028"
+    },
+    {
+      "gr": "432",
+      "member_no": "432",
+      "name": "Jagdishprashad Gupta",
+      "page": 225,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0225_c1.jpg",
+      "ocr_text": "432\nJagdishprashad Gupta\nGandhinagar\n23254860\neipts",
+      "mobiles": [],
+      "landlines": [
+        "23254860"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23254860"
+    },
+    {
+      "gr": "434",
+      "member_no": "434",
+      "name": "Rg Venkteshwar",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "439",
+      "member_no": "439",
+      "name": "P.V.Shah",
+      "page": 228,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0228_c0.jpg",
+      "ocr_text": "439\nP.V.ShahPlotno.195/3\nSector-22,Gandhinagar\n23223824",
+      "mobiles": [],
+      "landlines": [
+        "23223824"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23223824"
+    },
+    {
+      "gr": "442",
+      "member_no": "442",
+      "name": "Dinesh Misra",
+      "page": 230,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0230_c1.jpg",
+      "ocr_text": "942\n442\nSector-8,Gandhinagar\n23230441",
+      "mobiles": [],
+      "landlines": [
+        "23230441"
+      ],
+      "match_score": 6,
+      "chosen_landline": "23230441"
+    },
+    {
+      "gr": "446",
+      "member_no": "446",
+      "name": "Vallari Arun",
+      "page": 232,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0232_c1.jpg",
+      "ocr_text": "446\n23240368",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 5
+    },
+    {
+      "gr": "468",
+      "member_no": "468",
+      "name": "H.B.Shah",
+      "page": 244,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0244_c1.jpg",
+      "ocr_text": "468\n23226691",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 5
+    },
+    {
+      "gr": "476",
+      "member_no": "476",
+      "name": "K.V.Bhanujan",
+      "page": 248,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0248_c1.jpg",
+      "ocr_text": "476\nSector-8, Gandhinagar\n23232405\nceipts",
+      "mobiles": [],
+      "landlines": [
+        "23232405"
+      ],
+      "match_score": 6,
+      "chosen_landline": "23232405"
+    },
+    {
+      "gr": "479",
+      "member_no": "479",
+      "name": "Shirish K.Kapdiya",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "480",
+      "member_no": "480",
+      "name": "Rahul M.Mehata",
+      "page": 39,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0039_c0.jpg",
+      "ocr_text": "",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 0
+    },
+    {
+      "gr": "484",
+      "member_no": "484",
+      "name": "Hiren  Joshi",
+      "page": 252,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0252_c1.jpg",
+      "ocr_text": "484\nTYPE,Sector-19\nGandhinagar\n23250037\neceipts",
+      "mobiles": [],
+      "landlines": [
+        "23250037"
+      ],
+      "match_score": 6,
+      "chosen_landline": "23250037"
+    },
+    {
+      "gr": "488",
+      "member_no": "488",
+      "name": "Kimesh R.Shah",
+      "page": 254,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0254_c1.jpg",
+      "ocr_text": "488\nKimesh R.Shah 6\nTapodhan Society\n23221847\ny-203#\n26\n2027",
+      "mobiles": [],
+      "landlines": [
+        "23221847"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23221847"
+    },
+    {
+      "gr": "493",
+      "member_no": "493",
+      "name": "Dinesh .B. Patel",
+      "page": 256,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0256_c1.jpg",
+      "ocr_text": "492\nRajesh G. Giya 122-\n382019\n9825050419",
+      "mobiles": [
+        "9825050419"
+      ],
+      "landlines": [],
+      "match_score": 3
+    },
+    {
+      "gr": "508",
+      "member_no": "508",
+      "name": "Manoj R.Gandhi",
+      "page": 264,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0264_c1.jpg",
+      "ocr_text": "508\nManoj R.Gandhi Plot\nno.1185,Sector-3D,\nGandhinagar\nC",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 9
+    },
+    {
+      "gr": "509",
+      "member_no": "509",
+      "name": "Dr. C.N.Pandey",
+      "page": 264,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0264_c0.jpg",
+      "ocr_text": "5J9\n509\nDr.C.N.Pandey k-14,\nSector-20,Gandhinagar\n23254887\n1o\neipts",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 7
+    },
+    {
+      "gr": "510",
+      "member_no": "510",
+      "name": "V.K.Pujara",
+      "page": 265,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0265_c1.jpg",
+      "ocr_text": "510\nSector-19,Gandhinagar\n23220170",
+      "mobiles": [],
+      "landlines": [
+        "23220170"
+      ],
+      "match_score": 6,
+      "chosen_landline": "23220170"
+    },
+    {
+      "gr": "517",
+      "member_no": "517",
+      "name": "R. N. Das",
+      "page": 268,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0268_c0.jpg",
+      "ocr_text": "NA\nM.No.\n517\n517\nR.N.Das K-505,Sector-\n20,Gandhinagar\n2027\n2028",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 7
+    },
+    {
+      "gr": "520",
+      "member_no": "520",
+      "name": "Jpitaram .K. Suthar",
+      "page": 270,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0270_c1.jpg",
+      "ocr_text": "520\n314/1,Sector-7A,\nGandhinagar",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 5
+    },
+    {
+      "gr": "522",
+      "member_no": "522",
+      "name": "Dalsukhram Parmar",
+      "page": 271,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0271_c1.jpg",
+      "ocr_text": "522\nGandhinagar\n23224515",
+      "mobiles": [],
+      "landlines": [
+        "23224515"
+      ],
+      "match_score": 6,
+      "chosen_landline": "23224515"
+    },
+    {
+      "gr": "525",
+      "member_no": "525",
+      "name": "S. Jagdishan",
+      "page": 272,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0272_c1.jpg",
+      "ocr_text": "524\nGandhinagar\n9898065948\n23238237",
+      "mobiles": [
+        "9898065948"
+      ],
+      "landlines": [],
+      "match_score": 3
+    },
+    {
+      "gr": "534",
+      "member_no": "534",
+      "name": "Lochan Sahera",
+      "page": 277,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0277_c1.jpg",
+      "ocr_text": "534\nLochan Sahera G-30,\nSector-9,Gandhinagar\n2324003023237774",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 9
+    },
+    {
+      "gr": "535",
+      "member_no": "535",
+      "name": "Kingsukh Bishawash",
+      "page": 277,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0277_c0.jpg",
+      "ocr_text": "",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 0
+    },
+    {
+      "gr": "540",
+      "member_no": "540",
+      "name": "Min.Shri Dilip M. Sangani",
+      "page": 280,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0280_c1.jpg",
+      "ocr_text": "MNo\n540\nMin.Shri Dilip M. Sangani 7.\nminl.banglo,Sector-20\nGandhinagar\n2325012323259723\neceipts",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 11
+    },
+    {
+      "gr": "547",
+      "member_no": "547",
+      "name": "Kuldeep Goyal",
+      "page": 283,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0283_c0.jpg",
+      "ocr_text": "547\nKuldeep Goyal K-203，\nSector-19,Gandhinagar\n23254858",
+      "mobiles": [],
+      "landlines": [
+        "23254858"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23254858"
+    },
+    {
+      "gr": "575",
+      "member_no": "575",
+      "name": "P. Swaroop",
+      "page": 297,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0297_c0.jpg",
+      "ocr_text": "575\nP.Swaroop Blcck no.34,\nShopping Center,Sector-\n19 Gandhinagar\n®\n23259030\nip",
+      "mobiles": [],
+      "landlines": [
+        "23259030"
+      ],
+      "match_score": 8,
+      "chosen_landline": "23259030"
+    },
+    {
+      "gr": "579",
+      "member_no": "579",
+      "name": "Rameshkumar  L.Sadhu",
+      "page": 299,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0299_c0.jpg",
+      "ocr_text": "579\nRameshkumar\nL.Sadhu\nGH-70/3,Sector-29，\nGandhinagar\n23210825",
+      "mobiles": [],
+      "landlines": [
+        "23210825"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23210825"
+    },
+    {
+      "gr": "581",
+      "member_no": "581",
+      "name": "Nareshkumar P.Patel",
+      "page": 300,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0300_c0.jpg",
+      "ocr_text": "581\nNareshkumarP.PatelPlot\nno.211/1,Sector-1B,\nGandhinagar\n23235295\neipts",
+      "mobiles": [],
+      "landlines": [
+        "23235295"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23235295"
+    },
+    {
+      "gr": "599",
+      "member_no": "599",
+      "name": "Sanjay Kaul",
+      "page": 309,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0309_c0.jpg",
+      "ocr_text": "599\nSanjay Kaul Bungla No.G-\n9,Sector-9,Gandhinagar\n23235246\nots",
+      "mobiles": [],
+      "landlines": [
+        "23235246"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23235246"
+    },
+    {
+      "gr": "601",
+      "member_no": "601",
+      "name": "U.D.Singh",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "603",
+      "member_no": "603",
+      "name": "Bharatsinh B. Mer",
+      "page": 312,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0312_c0.jpg",
+      "ocr_text": "603\nBharatsinh B. Mer Plot\nno.625,Sector-8,\nGandhinagar\nO.",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 9
+    },
+    {
+      "gr": "609",
+      "member_no": "609",
+      "name": "Rajesh Kantilal Pandya",
+      "page": 315,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0315_c1.jpg",
+      "ocr_text": "608\nPlot no.233,Sector-7A,\nGandhinagar\n23247800\n9909980004",
+      "mobiles": [
+        "9909980004"
+      ],
+      "landlines": [],
+      "match_score": 3
+    },
+    {
+      "gr": "614",
+      "member_no": "614",
+      "name": "Narottambhai Panachand Parmar",
+      "page": 318,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0318_c1.jpg",
+      "ocr_text": "614\nSector-27,Gandhinagar\n23227653\nceipts",
+      "mobiles": [],
+      "landlines": [
+        "23227653"
+      ],
+      "match_score": 6,
+      "chosen_landline": "23227653"
+    },
+    {
+      "gr": "617",
+      "member_no": "617",
+      "name": "Sanatkumar Thakorlal Shastri",
+      "page": 319,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0319_c0.jpg",
+      "ocr_text": "617\nSanatkumarThakorlal\nShastriAsmakamPlot\nno.336/2,Sector-7,\nGandhinagar\nots\n23225354",
+      "mobiles": [],
+      "landlines": [
+        "23225354"
+      ],
+      "match_score": 12,
+      "chosen_landline": "23225354"
+    },
+    {
+      "gr": "623",
+      "member_no": "623",
+      "name": "Dr. Subhashchandra Vashishtha",
+      "page": 322,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0322_c0.jpg",
+      "ocr_text": "623\nDr.Subhashchandra\nVashishtha 228-Kh,Sector-\n19,Gandhinagar\n23253306\nP",
+      "mobiles": [],
+      "landlines": [
+        "23253306"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23253306"
+    },
+    {
+      "gr": "647",
+      "member_no": "647",
+      "name": "Dr. Jalaj Sinha",
+      "page": 334,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0334_c0.jpg",
+      "ocr_text": "647\nDr.Jalaj Sinha\nBSF,Campus,Chiloda\nRoad,Gandhinagar\n2320039723201055",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 9
+    },
+    {
+      "gr": "650",
+      "member_no": "650",
+      "name": "Shah Pious Fenil",
+      "page": 336,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0336_c1.jpg",
+      "ocr_text": "650\nShah Pious Fenil 6,\nTapovan Society,\nNehrunagar,Ambawadi,\nAhmedabad 380015\n9427462977\n9099553535",
+      "mobiles": [
+        "9427462977",
+        "9099553535"
+      ],
+      "landlines": [],
+      "match_score": 14
+    },
+    {
+      "gr": "651",
+      "member_no": "651",
+      "name": "Jigar Parosattambhai Rupala",
+      "page": 336,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0336_c0.jpg",
+      "ocr_text": "651\nJigar Parosattambhai Rupala\nPlotNo.1181.Sector-3D\nGandhinagar\n40040413\n9925513000",
+      "mobiles": [
+        "9925513000"
+      ],
+      "landlines": [],
+      "match_score": 14
+    },
+    {
+      "gr": "656",
+      "member_no": "656",
+      "name": "Prakash G Soni",
+      "page": 339,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0339_c1.jpg",
+      "ocr_text": "M.NO.#56\n656\nPrakash G Soni Plot No\n160/2,Sector-19\nGandhinagar\n23256332",
+      "mobiles": [],
+      "landlines": [
+        "23256332"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23256332"
+    },
+    {
+      "gr": "677",
+      "member_no": "677",
+      "name": "Mandar Arvine Badhe",
+      "page": 348,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0348_c1.jpg",
+      "ocr_text": "Sector-19\nhinagar\n14588",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 0
+    },
+    {
+      "gr": "682",
+      "member_no": "682",
+      "name": "Ashokbhai Patel",
+      "page": 351,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0351_c1.jpg",
+      "ocr_text": "682\nSector-9,Gandhinagar\n23242600",
+      "mobiles": [],
+      "landlines": [
+        "23242600"
+      ],
+      "match_score": 6,
+      "chosen_landline": "23242600"
+    },
+    {
+      "gr": "683",
+      "member_no": "683",
+      "name": "Bipin J. Bhatt",
+      "page": 351,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0351_c0.jpg",
+      "ocr_text": "683\nBipin J.Bhatt\n152/2,G'Type,Sector-19,\nGandhinagar\n2322261826764922",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 9
+    },
+    {
+      "gr": "686",
+      "member_no": "686",
+      "name": "Dwivedi Dhananjay",
+      "page": 354,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0354_c1.jpg",
+      "ocr_text": "686\nDwivedi Dhananjay Kh-41\nSector-9,Gandhinagar\n23257099\neipts",
+      "mobiles": [],
+      "landlines": [
+        "23257099"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23257099"
+    },
+    {
+      "gr": "700",
+      "member_no": "700",
+      "name": "Mukeshkumar",
+      "page": 361,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0361_c1.jpg",
+      "ocr_text": "700\nMukeshkumar Kh-15\n23256012\n23254318",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 7
+    },
+    {
+      "gr": "703",
+      "member_no": "703",
+      "name": "Anil Chimanlal Shah",
+      "page": 362,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0362_c0.jpg",
+      "ocr_text": "manlalShah544/2.\nnagar,Sec.-21,\nnagar\n819\n9428502055",
+      "mobiles": [
+        "9428502055"
+      ],
+      "landlines": [],
+      "match_score": 5
+    },
+    {
+      "gr": "716",
+      "member_no": "716",
+      "name": "Dr. Urmila Kashiram Patel",
+      "page": 369,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0369_c1.jpg",
+      "ocr_text": "716\nDr.\nUrmila Kashiram Patel 29,\nViratnagar Society,Sector-23\nGandhinagar\n232248619712768689\nMuY-Lo36",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 11
+    },
+    {
+      "gr": "735",
+      "member_no": "735",
+      "name": "Comdt(Jg) B.K.Singh",
+      "page": 363,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0363_c0.jpg",
+      "ocr_text": "Tripathi431A\nSector-23\ngar\n9825511203",
+      "mobiles": [
+        "9825511203"
+      ],
+      "landlines": [],
+      "match_score": 3
+    },
+    {
+      "gr": "736",
+      "member_no": "736",
+      "name": "Rameshbhai Karshanbhai Roziwala",
+      "page": 379,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0379_c1.jpg",
+      "ocr_text": "736\n736\nRoziwala Harinagar Flet,\nPlot No.212, Sector-20\nGandhinagar\n23253947\n23260267",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 7
+    },
+    {
+      "gr": "747",
+      "member_no": "747",
+      "name": "Saarthak Dhananjay Gautam",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "772",
+      "member_no": "772",
+      "name": "Janak J. Thakkar",
+      "page": 397,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0397_c1.jpg",
+      "ocr_text": "772\n1361/2,Sector-7D,\nGandhinagar\n9898007009\nHoV.",
+      "mobiles": [
+        "9898007009"
+      ],
+      "landlines": [],
+      "match_score": 8
+    },
+    {
+      "gr": "775",
+      "member_no": "775",
+      "name": "Nilay Chhotubhai Desai",
+      "page": 398,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0398_c0.jpg",
+      "ocr_text": "775\nNilay\nChhotubh\nPlot No.669，\nΛ.1\nPanchshilpark",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 7
+    },
+    {
+      "gr": "778",
+      "member_no": "778",
+      "name": "Naranbhai Lalludas Patel",
+      "page": 400,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0400_c1.jpg",
+      "ocr_text": "778\nNaranbhai Lalludas Patel\nNear Charch, Sector-8,\nGandhinagar\nceipis",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 11
+    },
+    {
+      "gr": "787",
+      "member_no": "787",
+      "name": "Piyush N.Shah",
+      "page": 384,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0384_c0.jpg",
+      "ocr_text": "",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 0
+    },
+    {
+      "gr": "805",
+      "member_no": "805",
+      "name": "Manjita K. Vanzara",
+      "page": 414,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0414_c0.jpg",
+      "ocr_text": "805\nManjita K.Vanzara Plot No\n364,Sector-1C,\nGandhinagar\n23247030",
+      "mobiles": [],
+      "landlines": [
+        "23247030"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23247030"
+    },
+    {
+      "gr": "806",
+      "member_no": "806",
+      "name": "Himmat K. Vanzara",
+      "page": 415,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0415_c1.jpg",
+      "ocr_text": "806\nNo.364,Sector-1C，\nGandhinagar\n9913002127",
+      "mobiles": [
+        "9913002127"
+      ],
+      "landlines": [],
+      "match_score": 8
+    },
+    {
+      "gr": "807",
+      "member_no": "807",
+      "name": "Anurag K. Vanzara",
+      "page": 415,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0415_c1.jpg",
+      "ocr_text": "806\nNo.364,Sector-1C，\nGandhinagar\n9913002127",
+      "mobiles": [
+        "9913002127"
+      ],
+      "landlines": [],
+      "match_score": 3
+    },
+    {
+      "gr": "808",
+      "member_no": "808",
+      "name": "Jarin A. Joshi",
+      "page": 416,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0416_c1.jpg",
+      "ocr_text": "808\nJarin A. Joshi Block No.\n30,Gandhinagar\n23257656",
+      "mobiles": [],
+      "landlines": [
+        "23257656"
+      ],
+      "match_score": 10,
+      "chosen_landline": "23257656"
+    },
+    {
+      "gr": "813",
+      "member_no": "813",
+      "name": "K.P.Parmar",
+      "page": 418,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0418_c0.jpg",
+      "ocr_text": "813\nK.P.Parmar Plot No.659/2\nSector-8,Gandhinagar\n232278729825353377\nTS",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 7
+    },
+    {
+      "gr": "814",
+      "member_no": "814",
+      "name": "Harishkumar K. Khanna",
+      "page": 419,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0419_c1.jpg",
+      "ocr_text": "814\nGandhinagar\n23228481\n2027",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 5
+    },
+    {
+      "gr": "836",
+      "member_no": "836",
+      "name": "Chaitanya Thakordas Nimavat",
+      "page": 431,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0431_c1.jpg",
+      "ocr_text": "836\nChaitanya Thakordas\n23236734\n9426401701",
+      "mobiles": [
+        "9426401701"
+      ],
+      "landlines": [],
+      "match_score": 12
+    },
+    {
+      "gr": "857",
+      "member_no": "857",
+      "name": "Diwanray Batukray Pandya",
+      "page": 441,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0441_c0.jpg",
+      "ocr_text": "183\n857\nDiwanray Batukray Pandya\nMIG/233,GH Board,Sector-\n30,Gandhinagar\n079-23261743",
+      "mobiles": [],
+      "landlines": [
+        "23261743"
+      ],
+      "match_score": 12,
+      "chosen_landline": "23261743"
+    },
+    {
+      "gr": "860",
+      "member_no": "860",
+      "name": "Rajkumar Rameshchandra Yadav",
+      "page": 443,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0443_c1.jpg",
+      "ocr_text": "860\n30,Gandhinagar\n9825606695",
+      "mobiles": [
+        "9825606695"
+      ],
+      "landlines": [],
+      "match_score": 8
+    },
+    {
+      "gr": "870",
+      "member_no": "870",
+      "name": "Arvindbhai Babubhai Datania",
+      "page": 448,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0448_c1.jpg",
+      "ocr_text": "870\n870\nArvindbhai Babubhai\nDatania Plot No. 353/A-2\nSector-12C,Gandhinagar\n23241218",
+      "mobiles": [],
+      "landlines": [
+        "23241218"
+      ],
+      "match_score": 12,
+      "chosen_landline": "23241218"
+    },
+    {
+      "gr": "878",
+      "member_no": "878",
+      "name": "Suryakant Shanabhai Parekh",
+      "page": 452,
+      "status": "landline_only",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0452_c1.jpg",
+      "ocr_text": "878\nSuryakant Shanabhai\nParekh Plot No.-1706/1,\nSector-2D,Gandhinagar\n23243076",
+      "mobiles": [],
+      "landlines": [
+        "23243076"
+      ],
+      "match_score": 12,
+      "chosen_landline": "23243076"
+    },
+    {
+      "gr": "914",
+      "member_no": "914",
+      "name": "Patel Ravi Rambhai",
+      "page": 471,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0471_c1.jpg",
+      "ocr_text": "914\nPatel Ravi Rambhai Plot\nno.326,sector-22,\nGandhinagar\n9925020389",
+      "mobiles": [
+        "9925020389"
+      ],
+      "landlines": [],
+      "match_score": 14
+    },
+    {
+      "gr": "962",
+      "member_no": "962",
+      "name": "Ganatra Raj Maheshkumar",
+      "page": 497,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0497_c0.jpg",
+      "ocr_text": "M.No.963\n963\nRandive Rajendra\nNarayanrao 128,Urjanagar-\n2,B/H.Pratik Mall\nRandesan,Gandhinagar\n7600002986\npts",
+      "mobiles": [
+        "7600002986"
+      ],
+      "landlines": [],
+      "match_score": 5
+    },
+    {
+      "gr": "988",
+      "member_no": "988",
+      "name": "Jhatakia Mohak Jaideepbhai",
+      "page": 510,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0510_c1.jpg",
+      "ocr_text": "988\nPlot No.-105,Aishwarya-2\n2322124123228107\n8511174404",
+      "mobiles": [
+        "8511174404"
+      ],
+      "landlines": [],
+      "match_score": 8
+    },
+    {
+      "gr": "990",
+      "member_no": "990",
+      "name": "Kasliwal Keyur Ashokkumar",
+      "page": 511,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0511_c1.jpg",
+      "ocr_text": "066\nKasliwal Keyur Ashokkumar\n995/1,Sector-4D,\nGandhinagar\n8511174404",
+      "mobiles": [
+        "8511174404"
+      ],
+      "landlines": [],
+      "match_score": 9
+    },
+    {
+      "gr": "1003",
+      "member_no": "1003",
+      "name": "Chaudhary Haribhai Parthibhai",
+      "page": 517,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0517_c0.jpg",
+      "ocr_text": "M.No.1003\n1003\nChaudhary Haribhai\nParthibhai Plot No.-1072\nSector-8,Gandhinagar",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 11
+    },
+    {
+      "gr": "1020",
+      "member_no": "1020",
+      "name": "Mehta Deepak Harshadrai",
+      "page": 526,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0526_c1.jpg",
+      "ocr_text": "1020\n8530555577\n382421\n9624042090",
+      "mobiles": [
+        "8530555577",
+        "9624042090"
+      ],
+      "landlines": [],
+      "match_score": 8
+    },
+    {
+      "gr": "1091",
+      "member_no": "1091",
+      "name": "Jajadia Nilesh Bhikhabhai",
+      "page": 562,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0562_c1.jpg",
+      "ocr_text": "1090\n9978405681-W",
+      "mobiles": [
+        "9978405681"
+      ],
+      "landlines": [],
+      "match_score": 3
+    },
+    {
+      "gr": "1127",
+      "member_no": "1127",
+      "name": "Vasoya Lalitbhai Jasmatbhai",
+      "page": 580,
+      "status": "no_phone_on_sticky",
+      "crop": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0580_c1.jpg",
+      "ocr_text": "",
+      "mobiles": [],
+      "landlines": [],
+      "match_score": 0
+    },
+    {
+      "gr": "1358",
+      "member_no": "1358",
+      "name": "Patadia Nayna Pankaj",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "1457",
+      "member_no": "1457",
+      "name": "Pratyush Prabhatkumar Patelia",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "1458",
+      "member_no": "1458",
+      "name": "Dhaneshwar Dhaval Tushar",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "1459",
+      "member_no": "1459",
+      "name": "Suthar Rameshchandra Vitthaldas",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "1460",
+      "member_no": "1460",
+      "name": "Pillai Priya",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "1461",
+      "member_no": "1461",
+      "name": "Dr.Parmar Basil Daniel",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "1462",
+      "member_no": "1462",
+      "name": "Kalor Anjana Sohanbhai",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "1463",
+      "member_no": "1463",
+      "name": "Domadia Hitesh Vrajlal",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "1464",
+      "member_no": "1464",
+      "name": "Thakkar Jatin Natvarlal",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "1465",
+      "member_no": "1465",
+      "name": "Vaghela Ajay",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "1466",
+      "member_no": "1466",
+      "name": "Sarvaiya Govindsinh Dilavarsinh  IFS",
+      "page": null,
+      "status": "no_page"
+    }
+  ]
+}

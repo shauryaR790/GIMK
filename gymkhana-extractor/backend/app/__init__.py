@@ -1,0 +1,1 @@
+"""Gymkhana membership register extractor."""

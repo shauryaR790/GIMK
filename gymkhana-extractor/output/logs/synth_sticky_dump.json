@@ -1,0 +1,3309 @@
+{
+  "total": 191,
+  "dumped": 167,
+  "no_sticky": 0,
+  "no_page": 24,
+  "rows": [
+    {
+      "gr": "6",
+      "member_no": "006",
+      "name": "Praful N. Patel",
+      "page": 4,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0004_c0.jpg",
+          "area": 1425228
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0004_c1.jpg",
+          "area": 1001700
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "22",
+      "member_no": "022",
+      "name": "Vinayakbhai B.Buch",
+      "page": 11,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0011_c0.jpg",
+          "area": 600795
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0011_c1.jpg",
+          "area": 539563
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "28",
+      "member_no": "028",
+      "name": "J.P.Sahani",
+      "page": 13,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0013_c0.jpg",
+          "area": 408240
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0013_c1.jpg",
+          "area": 811440
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "29",
+      "member_no": "029",
+      "name": "Mrs. V.L.Joshi",
+      "page": 13,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0013_c0.jpg",
+          "area": 408240
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0013_c1.jpg",
+          "area": 811440
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "30",
+      "member_no": "030",
+      "name": "H.B.Surati",
+      "page": 14,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0014_c0.jpg",
+          "area": 600194
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0014_c1.jpg",
+          "area": 411729
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "39",
+      "member_no": "039",
+      "name": "A.B.Chudasma",
+      "page": 16,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0016_c0.jpg",
+          "area": 397474
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0016_c1.jpg",
+          "area": 250448
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "45",
+      "member_no": "045",
+      "name": "Dr. N.J.Dave",
+      "page": 21,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0021_c0.jpg",
+          "area": 710784
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0021_c1.jpg",
+          "area": 480872
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "49",
+      "member_no": "049",
+      "name": "Dr. D.P.Shah",
+      "page": 21,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0021_c0.jpg",
+          "area": 710784
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0021_c1.jpg",
+          "area": 480872
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "50",
+      "member_no": "050",
+      "name": "A.D.Desai",
+      "page": 24,
+      "stickies": [
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0024_c1.jpg",
+          "area": 1114707
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "52",
+      "member_no": "052",
+      "name": "N.B.Shah",
+      "page": 25,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0025_c0.jpg",
+          "area": 135423
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0025_c1.jpg",
+          "area": 479850
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "65",
+      "member_no": "065",
+      "name": "Mahesh L.Goplani",
+      "page": 31,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0031_c0.jpg",
+          "area": 385200
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0031_c1.jpg",
+          "area": 642840
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "67",
+      "member_no": "067",
+      "name": "Surendrakumar Wadhva (Dena Bank)",
+      "page": 32,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0032_c0.jpg",
+          "area": 273070
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0032_c1.jpg",
+          "area": 580000
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "68",
+      "member_no": "068",
+      "name": "Dr. Vijay S. Upadhyay",
+      "page": 33,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0033_c0.jpg",
+          "area": 337088
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0033_c1.jpg",
+          "area": 661671
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "70",
+      "member_no": "070",
+      "name": "Mrs. Kokilaben Trivedi",
+      "page": 34,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0034_c0.jpg",
+          "area": 115420
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0034_c1.jpg",
+          "area": 481134
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "71",
+      "member_no": "071",
+      "name": "H.K.Akhani",
+      "page": 84,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0084_c0.jpg",
+          "area": 503040
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0084_c1.jpg",
+          "area": 561202
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "72",
+      "member_no": "072",
+      "name": "V.G.Manek",
+      "page": 35,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0035_c0.jpg",
+          "area": 272094
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0035_c1.jpg",
+          "area": 455616
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "75",
+      "member_no": "075",
+      "name": "J.A.Patel",
+      "page": 36,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0036_c0.jpg",
+          "area": 230488
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0036_c1.jpg",
+          "area": 484899
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "76",
+      "member_no": "076",
+      "name": "A.J.Chavda",
+      "page": 37,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0037_c0.jpg",
+          "area": 291841
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0037_c1.jpg",
+          "area": 544128
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "82",
+      "member_no": "082",
+      "name": "V.R.Jadav",
+      "page": 40,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0040_c0.jpg",
+          "area": 489952
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0040_c1.jpg",
+          "area": 727242
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "84",
+      "member_no": "084",
+      "name": "M.S.Kapadiya",
+      "page": 41,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0041_c0.jpg",
+          "area": 584240
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0041_c1.jpg",
+          "area": 528220
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "92",
+      "member_no": "092",
+      "name": "Sudhir Mankad",
+      "page": 45,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0045_c0.jpg",
+          "area": 442928
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0045_c1.jpg",
+          "area": 267472
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "93",
+      "member_no": "093",
+      "name": "Robert Villiam Parmar",
+      "page": 20,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0020_c0.jpg",
+          "area": 521404
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0020_c1.jpg",
+          "area": 496506
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "97",
+      "member_no": "097",
+      "name": "K.M.Patel",
+      "page": 22,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0022_c0.jpg",
+          "area": 557949
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0022_c1.jpg",
+          "area": 854410
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "101",
+      "member_no": "101",
+      "name": "Dipak N.Saheba",
+      "page": 49,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0049_c0.jpg",
+          "area": 401472
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0049_c1.jpg",
+          "area": 553280
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "103",
+      "member_no": "103",
+      "name": "V.K.Kumar",
+      "page": 50,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0050_c0.jpg",
+          "area": 218960
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0050_c1.jpg",
+          "area": 418552
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "112",
+      "member_no": "112",
+      "name": "K.C.Kapoor",
+      "page": 55,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0055_c0.jpg",
+          "area": 437248
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0055_c1.jpg",
+          "area": 495556
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "120",
+      "member_no": "120",
+      "name": "J.K.Champavat",
+      "page": 59,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0059_c0.jpg",
+          "area": 471885
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0059_c1.jpg",
+          "area": 438616
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "122",
+      "member_no": "122",
+      "name": "Balrajsingh Gehlot",
+      "page": 60,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0060_c0.jpg",
+          "area": 367650
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0060_c1.jpg",
+          "area": 515957
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "124",
+      "member_no": "124",
+      "name": "Anil Mukim",
+      "page": 61,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0061_c0.jpg",
+          "area": 559232
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0061_c1.jpg",
+          "area": 301864
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "131",
+      "member_no": "131",
+      "name": "Kishore L.Bachani",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "134",
+      "member_no": "134",
+      "name": "Smt. Sudha Anchalia",
+      "page": 66,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0066_c0.jpg",
+          "area": 341517
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0066_c1.jpg",
+          "area": 428464
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "135",
+      "member_no": "135",
+      "name": "Dr. Das Prafulkumar",
+      "page": 66,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0066_c0.jpg",
+          "area": 341517
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0066_c1.jpg",
+          "area": 428464
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "138",
+      "member_no": "138",
+      "name": "P.K.Laheri",
+      "page": 68,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0068_c0.jpg",
+          "area": 264067
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0068_c1.jpg",
+          "area": 520960
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "141",
+      "member_no": "141",
+      "name": "M.M.Momin",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "142",
+      "member_no": "142",
+      "name": "P.C.Mehta",
+      "page": 70,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0070_c0.jpg",
+          "area": 183924
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0070_c1.jpg",
+          "area": 401024
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "144",
+      "member_no": "144",
+      "name": "V.D. Poojara",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "146",
+      "member_no": "146",
+      "name": "H.B.Raval",
+      "page": 72,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0072_c0.jpg",
+          "area": 522580
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0072_c1.jpg",
+          "area": 359424
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "150",
+      "member_no": "150",
+      "name": "Dr. P.K.Mishra",
+      "page": 74,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0074_c0.jpg",
+          "area": 405450
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0074_c1.jpg",
+          "area": 183015
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "154",
+      "member_no": "154",
+      "name": "Mukesh .K.Dave",
+      "page": 76,
+      "stickies": [
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0076_c1.jpg",
+          "area": 303810
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "158",
+      "member_no": "158",
+      "name": "J.B.Gohil",
+      "page": 78,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0078_c0.jpg",
+          "area": 1102587
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0078_c1.jpg",
+          "area": 420959
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "159",
+      "member_no": "159",
+      "name": "P.C.Darji",
+      "page": 78,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0078_c0.jpg",
+          "area": 1102587
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0078_c1.jpg",
+          "area": 420959
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "160",
+      "member_no": "160",
+      "name": "Ashwinikumar  Pradhan",
+      "page": 79,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0079_c0.jpg",
+          "area": 439282
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0079_c1.jpg",
+          "area": 370440
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "161",
+      "member_no": "161",
+      "name": "M.M.Maskati",
+      "page": 79,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0079_c0.jpg",
+          "area": 439282
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0079_c1.jpg",
+          "area": 370440
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "165",
+      "member_no": "165",
+      "name": "J.B.Patel",
+      "page": 81,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0081_c0.jpg",
+          "area": 343036
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0081_c1.jpg",
+          "area": 476064
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "169",
+      "member_no": "169",
+      "name": "K.C.TRIVEDI",
+      "page": 83,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0083_c0.jpg",
+          "area": 494424
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0083_c1.jpg",
+          "area": 424800
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "170",
+      "member_no": "170",
+      "name": "Bharat Barot  Ex. Minister",
+      "page": 84,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0084_c0.jpg",
+          "area": 503040
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0084_c1.jpg",
+          "area": 561202
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "175",
+      "member_no": "175",
+      "name": "Dr. K.T. Akhani",
+      "page": 86,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0086_c0.jpg",
+          "area": 497720
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0086_c1.jpg",
+          "area": 656010
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "177",
+      "member_no": "177",
+      "name": "C.P.Soni",
+      "page": 87,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0087_c0.jpg",
+          "area": 321735
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0087_c1.jpg",
+          "area": 629368
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "178",
+      "member_no": "178",
+      "name": "Nirmam Shah",
+      "page": 88,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0088_c0.jpg",
+          "area": 478640
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0088_c1.jpg",
+          "area": 458388
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "179",
+      "member_no": "179",
+      "name": "Madanjit Singh Duggal",
+      "page": 88,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0088_c0.jpg",
+          "area": 478640
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0088_c1.jpg",
+          "area": 458388
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "181",
+      "member_no": "181",
+      "name": "Brijesh .A. Merja",
+      "page": 89,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0089_c0.jpg",
+          "area": 495976
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0089_c1.jpg",
+          "area": 531396
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "184",
+      "member_no": "184",
+      "name": "R.Ramabadran",
+      "page": 91,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0091_c0.jpg",
+          "area": 453010
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0091_c1.jpg",
+          "area": 427455
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "185",
+      "member_no": "185",
+      "name": "S.N.Modi",
+      "page": 91,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0091_c0.jpg",
+          "area": 453010
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0091_c1.jpg",
+          "area": 427455
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "186",
+      "member_no": "186",
+      "name": "Ganibhai Adambhai Wadiya",
+      "page": 92,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0092_c0.jpg",
+          "area": 340288
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0092_c1.jpg",
+          "area": 408576
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "193",
+      "member_no": "193",
+      "name": "P.A.Jethwa",
+      "page": 70,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0070_c0.jpg",
+          "area": 183924
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0070_c1.jpg",
+          "area": 401024
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "194",
+      "member_no": "194",
+      "name": "Atanu Chakraborty  IAS",
+      "page": 96,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0096_c0.jpg",
+          "area": 422940
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0096_c1.jpg",
+          "area": 363168
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "195",
+      "member_no": "195",
+      "name": "V.K.Kothari",
+      "page": 71,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0071_c0.jpg",
+          "area": 351232
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0071_c1.jpg",
+          "area": 335118
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "200",
+      "member_no": "200",
+      "name": "D.N.Pandya",
+      "page": 99,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0099_c0.jpg",
+          "area": 532174
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0099_c1.jpg",
+          "area": 471276
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "203",
+      "member_no": "203",
+      "name": "Goyal Tirthprakash R.",
+      "page": 100,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0100_c0.jpg",
+          "area": 431124
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0100_c1.jpg",
+          "area": 487256
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "210",
+      "member_no": "210",
+      "name": "Sunil.C.Parikh",
+      "page": 104,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0104_c0.jpg",
+          "area": 391845
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0104_c1.jpg",
+          "area": 334335
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "211",
+      "member_no": "211",
+      "name": "Harshad S. Patel",
+      "page": 104,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0104_c0.jpg",
+          "area": 391845
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0104_c1.jpg",
+          "area": 334335
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "215",
+      "member_no": "215",
+      "name": "P.A.Mistri",
+      "page": 108,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0108_c0.jpg",
+          "area": 491492
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0108_c1.jpg",
+          "area": 334050
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "218",
+      "member_no": "218",
+      "name": "Dr. H.H.Bhrambhatt",
+      "page": 110,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0110_c0.jpg",
+          "area": 401375
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0110_c1.jpg",
+          "area": 404915
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "220",
+      "member_no": "220",
+      "name": "A.M.Bhardwaj",
+      "page": 111,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0111_c0.jpg",
+          "area": 148784
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0111_c1.jpg",
+          "area": 272025
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "221",
+      "member_no": "221",
+      "name": "K.P.Gupta",
+      "page": 111,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0111_c0.jpg",
+          "area": 148784
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0111_c1.jpg",
+          "area": 272025
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "225",
+      "member_no": "225",
+      "name": "Pankajkumar",
+      "page": 113,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0113_c0.jpg",
+          "area": 336490
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0113_c1.jpg",
+          "area": 481200
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "227",
+      "member_no": "227",
+      "name": "A.B.Malek",
+      "page": 114,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0114_c0.jpg",
+          "area": 157480
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0114_c1.jpg",
+          "area": 232960
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "229",
+      "member_no": "229",
+      "name": "D.Thara",
+      "page": 115,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0115_c0.jpg",
+          "area": 345016
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0115_c1.jpg",
+          "area": 391545
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "231",
+      "member_no": "231",
+      "name": "D.J.Pandyen",
+      "page": 116,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0116_c0.jpg",
+          "area": 347728
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0116_c1.jpg",
+          "area": 547668
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "239",
+      "member_no": "239",
+      "name": "D.G.Vanjara",
+      "page": 120,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0120_c0.jpg",
+          "area": 320372
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0120_c1.jpg",
+          "area": 530166
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "243",
+      "member_no": "243",
+      "name": "S.A.Golakiya",
+      "page": 122,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0122_c0.jpg",
+          "area": 472320
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0122_c1.jpg",
+          "area": 531360
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "245",
+      "member_no": "245",
+      "name": "I.R.Patel",
+      "page": 123,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0123_c0.jpg",
+          "area": 282722
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0123_c1.jpg",
+          "area": 433726
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "246",
+      "member_no": "246",
+      "name": "R.B.Jantigiya",
+      "page": 124,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0124_c0.jpg",
+          "area": 499320
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0124_c1.jpg",
+          "area": 376062
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "247",
+      "member_no": "247",
+      "name": "Sonal Misra",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "248",
+      "member_no": "248",
+      "name": "B.O.Shah",
+      "page": 125,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0125_c0.jpg",
+          "area": 459528
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0125_c1.jpg",
+          "area": 519354
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "250",
+      "member_no": "250",
+      "name": "Jaydeep .N.Singh",
+      "page": 126,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0126_c0.jpg",
+          "area": 403556
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0126_c1.jpg",
+          "area": 355918
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "253",
+      "member_no": "253",
+      "name": "R.P.Bhavsar",
+      "page": 127,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0127_c0.jpg",
+          "area": 344616
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0127_c1.jpg",
+          "area": 533628
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "254",
+      "member_no": "254",
+      "name": "S.K.Shah",
+      "page": 128,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0128_c0.jpg",
+          "area": 403641
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0128_c1.jpg",
+          "area": 325431
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "255",
+      "member_no": "255",
+      "name": "L.K.Waghela   X. Min.",
+      "page": 128,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0128_c0.jpg",
+          "area": 403641
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0128_c1.jpg",
+          "area": 325431
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "260",
+      "member_no": "260",
+      "name": "Umedsinh N. Rathod",
+      "page": 131,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0131_c0.jpg",
+          "area": 410130
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0131_c1.jpg",
+          "area": 737256
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "269",
+      "member_no": "269",
+      "name": "C.V.Som",
+      "page": 135,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0135_c0.jpg",
+          "area": 423936
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0135_c1.jpg",
+          "area": 545000
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "280",
+      "member_no": "280",
+      "name": "Brijeshkumar D.",
+      "page": 143,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0143_c0.jpg",
+          "area": 1866332
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0143_c1.jpg",
+          "area": 435638
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "284",
+      "member_no": "284",
+      "name": "Raju Bhargav",
+      "page": 145,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0145_c0.jpg",
+          "area": 1810666
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0145_c1.jpg",
+          "area": 507061
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "298",
+      "member_no": "298",
+      "name": "B.S.Thakker",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "301",
+      "member_no": "301",
+      "name": "Jekob Soni",
+      "page": 99,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0099_c0.jpg",
+          "area": 532174
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0099_c1.jpg",
+          "area": 471276
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "305",
+      "member_no": "305",
+      "name": "M.K.Abrol",
+      "page": 3,
+      "stickies": [
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0003_c1.jpg",
+          "area": 1683000
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "316",
+      "member_no": "316",
+      "name": "Dipak  V. Patel",
+      "page": 165,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0165_c0.jpg",
+          "area": 478740
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0165_c1.jpg",
+          "area": 471746
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "323",
+      "member_no": "323",
+      "name": "Avantika Singh",
+      "page": 168,
+      "stickies": [
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0168_c1.jpg",
+          "area": 426438
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "339",
+      "member_no": "339",
+      "name": "D.U. Kumar",
+      "page": 176,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0176_c0.jpg",
+          "area": 235431
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0176_c1.jpg",
+          "area": 477500
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "344",
+      "member_no": "344",
+      "name": "Sahgal Vashistha",
+      "page": 179,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0179_c0.jpg",
+          "area": 661440
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0179_c1.jpg",
+          "area": 503595
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "345",
+      "member_no": "345",
+      "name": "Rajat R. Tamane",
+      "page": 179,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0179_c0.jpg",
+          "area": 661440
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0179_c1.jpg",
+          "area": 503595
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "352",
+      "member_no": "352",
+      "name": "Dilip K. Vaishnav",
+      "page": 183,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0183_c0.jpg",
+          "area": 629160
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0183_c1.jpg",
+          "area": 461825
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "355",
+      "member_no": "355",
+      "name": "Mahapatra  G.",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "360",
+      "member_no": "360",
+      "name": "Nishit J.Vyas",
+      "page": 187,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0187_c0.jpg",
+          "area": 507454
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0187_c1.jpg",
+          "area": 416780
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "366",
+      "member_no": "366",
+      "name": "Kalavatibahen N.Patel",
+      "page": 191,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0191_c0.jpg",
+          "area": 274920
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0191_c1.jpg",
+          "area": 667964
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "370",
+      "member_no": "370",
+      "name": "J.I.Hindocha",
+      "page": 193,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0193_c0.jpg",
+          "area": 602730
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0193_c1.jpg",
+          "area": 476046
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "372",
+      "member_no": "372",
+      "name": "M.L.Brahmbhatt",
+      "page": 194,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0194_c0.jpg",
+          "area": 454916
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0194_c1.jpg",
+          "area": 619236
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "378",
+      "member_no": "378",
+      "name": "Amit Chorasiya",
+      "page": 197,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0197_c0.jpg",
+          "area": 545832
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0197_c1.jpg",
+          "area": 509070
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "383",
+      "member_no": "383",
+      "name": "V.J.Shah",
+      "page": 199,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0199_c0.jpg",
+          "area": 491568
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0199_c1.jpg",
+          "area": 537572
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "387",
+      "member_no": "387",
+      "name": "K.M. Patel",
+      "page": 201,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0201_c0.jpg",
+          "area": 479413
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0201_c1.jpg",
+          "area": 545600
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "395",
+      "member_no": "395",
+      "name": "M.J.Amin",
+      "page": 205,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0205_c0.jpg",
+          "area": 468480
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0205_c1.jpg",
+          "area": 516328
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "398",
+      "member_no": "398",
+      "name": "Dr. Subhash .H. Joshi",
+      "page": 207,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0207_c0.jpg",
+          "area": 450347
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0207_c1.jpg",
+          "area": 451360
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "399",
+      "member_no": "399",
+      "name": "Gr.C.Karunakaran Sudip",
+      "page": 207,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0207_c0.jpg",
+          "area": 450347
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0207_c1.jpg",
+          "area": 451360
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "402",
+      "member_no": "402",
+      "name": "Dr.Purvi K.Patel",
+      "page": 210,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0210_c0.jpg",
+          "area": 410688
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0210_c1.jpg",
+          "area": 618492
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "403",
+      "member_no": "403",
+      "name": "Dr.P.R.Modi",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "408",
+      "member_no": "408",
+      "name": "Dr.Umesh Kariya",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "409",
+      "member_no": "409",
+      "name": "Nirulla Bhagvantsingh",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "415",
+      "member_no": "415",
+      "name": "Dr.Goyal Koshal .T",
+      "page": 216,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0216_c0.jpg",
+          "area": 523746
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0216_c1.jpg",
+          "area": 541824
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "419",
+      "member_no": "419",
+      "name": "B.K.Pandya",
+      "page": 218,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0218_c0.jpg",
+          "area": 562065
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0218_c1.jpg",
+          "area": 477555
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "420",
+      "member_no": "420",
+      "name": "Ka. Sunilkumar",
+      "page": 219,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0219_c0.jpg",
+          "area": 604545
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0219_c1.jpg",
+          "area": 506100
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "432",
+      "member_no": "432",
+      "name": "Jagdishprashad Gupta",
+      "page": 225,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0225_c0.jpg",
+          "area": 496944
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0225_c1.jpg",
+          "area": 461611
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "434",
+      "member_no": "434",
+      "name": "Rg Venkteshwar",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "439",
+      "member_no": "439",
+      "name": "P.V.Shah",
+      "page": 228,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0228_c0.jpg",
+          "area": 515424
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0228_c1.jpg",
+          "area": 489528
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "442",
+      "member_no": "442",
+      "name": "Dinesh Misra",
+      "page": 230,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0230_c0.jpg",
+          "area": 477990
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0230_c1.jpg",
+          "area": 549080
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "446",
+      "member_no": "446",
+      "name": "Vallari Arun",
+      "page": 232,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0232_c0.jpg",
+          "area": 494560
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0232_c1.jpg",
+          "area": 452808
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "468",
+      "member_no": "468",
+      "name": "H.B.Shah",
+      "page": 244,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0244_c0.jpg",
+          "area": 500316
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0244_c1.jpg",
+          "area": 458896
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "476",
+      "member_no": "476",
+      "name": "K.V.Bhanujan",
+      "page": 248,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0248_c0.jpg",
+          "area": 484059
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0248_c1.jpg",
+          "area": 470532
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "479",
+      "member_no": "479",
+      "name": "Shirish K.Kapdiya",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "480",
+      "member_no": "480",
+      "name": "Rahul M.Mehata",
+      "page": 39,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0039_c0.jpg",
+          "area": 73715
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0039_c1.jpg",
+          "area": 466752
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "484",
+      "member_no": "484",
+      "name": "Hiren  Joshi",
+      "page": 252,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0252_c0.jpg",
+          "area": 421933
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0252_c1.jpg",
+          "area": 609000
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "488",
+      "member_no": "488",
+      "name": "Kimesh R.Shah",
+      "page": 254,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0254_c0.jpg",
+          "area": 572039
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0254_c1.jpg",
+          "area": 690013
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "493",
+      "member_no": "493",
+      "name": "Dinesh .B. Patel",
+      "page": 256,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0256_c0.jpg",
+          "area": 678392
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0256_c1.jpg",
+          "area": 535000
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "508",
+      "member_no": "508",
+      "name": "Manoj R.Gandhi",
+      "page": 264,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0264_c0.jpg",
+          "area": 499950
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0264_c1.jpg",
+          "area": 501600
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "509",
+      "member_no": "509",
+      "name": "Dr. C.N.Pandey",
+      "page": 264,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0264_c0.jpg",
+          "area": 499950
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0264_c1.jpg",
+          "area": 501600
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "510",
+      "member_no": "510",
+      "name": "V.K.Pujara",
+      "page": 265,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0265_c0.jpg",
+          "area": 642178
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0265_c1.jpg",
+          "area": 484096
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "517",
+      "member_no": "517",
+      "name": "R. N. Das",
+      "page": 268,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0268_c0.jpg",
+          "area": 1828752
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0268_c1.jpg",
+          "area": 539560
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "520",
+      "member_no": "520",
+      "name": "Jpitaram .K. Suthar",
+      "page": 270,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0270_c0.jpg",
+          "area": 849870
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0270_c1.jpg",
+          "area": 508101
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "522",
+      "member_no": "522",
+      "name": "Dalsukhram Parmar",
+      "page": 271,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0271_c0.jpg",
+          "area": 849456
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0271_c1.jpg",
+          "area": 487060
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "525",
+      "member_no": "525",
+      "name": "S. Jagdishan",
+      "page": 272,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0272_c0.jpg",
+          "area": 1192624
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0272_c1.jpg",
+          "area": 376870
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "534",
+      "member_no": "534",
+      "name": "Lochan Sahera",
+      "page": 277,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0277_c0.jpg",
+          "area": 168636
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0277_c1.jpg",
+          "area": 470635
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "535",
+      "member_no": "535",
+      "name": "Kingsukh Bishawash",
+      "page": 277,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0277_c0.jpg",
+          "area": 168636
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0277_c1.jpg",
+          "area": 470635
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "540",
+      "member_no": "540",
+      "name": "Min.Shri Dilip M. Sangani",
+      "page": 280,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0280_c0.jpg",
+          "area": 555015
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0280_c1.jpg",
+          "area": 673416
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "547",
+      "member_no": "547",
+      "name": "Kuldeep Goyal",
+      "page": 283,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0283_c0.jpg",
+          "area": 414040
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0283_c1.jpg",
+          "area": 596061
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "575",
+      "member_no": "575",
+      "name": "P. Swaroop",
+      "page": 297,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0297_c0.jpg",
+          "area": 536794
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0297_c1.jpg",
+          "area": 646551
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "579",
+      "member_no": "579",
+      "name": "Rameshkumar  L.Sadhu",
+      "page": 299,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0299_c0.jpg",
+          "area": 465466
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0299_c1.jpg",
+          "area": 623232
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "581",
+      "member_no": "581",
+      "name": "Nareshkumar P.Patel",
+      "page": 300,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0300_c0.jpg",
+          "area": 488512
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0300_c1.jpg",
+          "area": 646149
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "599",
+      "member_no": "599",
+      "name": "Sanjay Kaul",
+      "page": 309,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0309_c0.jpg",
+          "area": 525624
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0309_c1.jpg",
+          "area": 575552
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "601",
+      "member_no": "601",
+      "name": "U.D.Singh",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "603",
+      "member_no": "603",
+      "name": "Bharatsinh B. Mer",
+      "page": 312,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0312_c0.jpg",
+          "area": 568339
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "609",
+      "member_no": "609",
+      "name": "Rajesh Kantilal Pandya",
+      "page": 315,
+      "stickies": [
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0315_c1.jpg",
+          "area": 480861
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "614",
+      "member_no": "614",
+      "name": "Narottambhai Panachand Parmar",
+      "page": 318,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0318_c0.jpg",
+          "area": 484995
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0318_c1.jpg",
+          "area": 478676
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "617",
+      "member_no": "617",
+      "name": "Sanatkumar Thakorlal Shastri",
+      "page": 319,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0319_c0.jpg",
+          "area": 485784
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0319_c1.jpg",
+          "area": 525624
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "623",
+      "member_no": "623",
+      "name": "Dr. Subhashchandra Vashishtha",
+      "page": 322,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0322_c0.jpg",
+          "area": 426999
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0322_c1.jpg",
+          "area": 333504
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "647",
+      "member_no": "647",
+      "name": "Dr. Jalaj Sinha",
+      "page": 334,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0334_c0.jpg",
+          "area": 327832
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0334_c1.jpg",
+          "area": 480000
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "650",
+      "member_no": "650",
+      "name": "Shah Pious Fenil",
+      "page": 336,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0336_c0.jpg",
+          "area": 276624
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0336_c1.jpg",
+          "area": 424764
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "651",
+      "member_no": "651",
+      "name": "Jigar Parosattambhai Rupala",
+      "page": 336,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0336_c0.jpg",
+          "area": 276624
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0336_c1.jpg",
+          "area": 424764
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "656",
+      "member_no": "656",
+      "name": "Prakash G Soni",
+      "page": 339,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0339_c0.jpg",
+          "area": 214176
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0339_c1.jpg",
+          "area": 366540
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "677",
+      "member_no": "677",
+      "name": "Mandar Arvine Badhe",
+      "page": 348,
+      "stickies": [
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0348_c1.jpg",
+          "area": 216664
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "682",
+      "member_no": "682",
+      "name": "Ashokbhai Patel",
+      "page": 351,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0351_c0.jpg",
+          "area": 314592
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0351_c1.jpg",
+          "area": 375600
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "683",
+      "member_no": "683",
+      "name": "Bipin J. Bhatt",
+      "page": 351,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0351_c0.jpg",
+          "area": 314592
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0351_c1.jpg",
+          "area": 375600
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "686",
+      "member_no": "686",
+      "name": "Dwivedi Dhananjay",
+      "page": 354,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0354_c0.jpg",
+          "area": 480480
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0354_c1.jpg",
+          "area": 499275
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "700",
+      "member_no": "700",
+      "name": "Mukeshkumar",
+      "page": 361,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0361_c0.jpg",
+          "area": 392564
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0361_c1.jpg",
+          "area": 441702
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "703",
+      "member_no": "703",
+      "name": "Anil Chimanlal Shah",
+      "page": 362,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0362_c0.jpg",
+          "area": 229736
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0362_c1.jpg",
+          "area": 417117
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "716",
+      "member_no": "716",
+      "name": "Dr. Urmila Kashiram Patel",
+      "page": 369,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0369_c0.jpg",
+          "area": 145912
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0369_c1.jpg",
+          "area": 447408
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "735",
+      "member_no": "735",
+      "name": "Comdt(Jg) B.K.Singh",
+      "page": 363,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0363_c0.jpg",
+          "area": 183218
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0363_c1.jpg",
+          "area": 304635
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "736",
+      "member_no": "736",
+      "name": "Rameshbhai Karshanbhai Roziwala",
+      "page": 379,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0379_c0.jpg",
+          "area": 523320
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0379_c1.jpg",
+          "area": 729800
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "747",
+      "member_no": "747",
+      "name": "Saarthak Dhananjay Gautam",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "772",
+      "member_no": "772",
+      "name": "Janak J. Thakkar",
+      "page": 397,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0397_c0.jpg",
+          "area": 432567
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0397_c1.jpg",
+          "area": 481168
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "775",
+      "member_no": "775",
+      "name": "Nilay Chhotubhai Desai",
+      "page": 398,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0398_c0.jpg",
+          "area": 224360
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0398_c1.jpg",
+          "area": 512775
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "778",
+      "member_no": "778",
+      "name": "Naranbhai Lalludas Patel",
+      "page": 400,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0400_c0.jpg",
+          "area": 570080
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0400_c1.jpg",
+          "area": 521792
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "787",
+      "member_no": "787",
+      "name": "Piyush N.Shah",
+      "page": 384,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0384_c0.jpg",
+          "area": 72618
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0384_c1.jpg",
+          "area": 102580
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "805",
+      "member_no": "805",
+      "name": "Manjita K. Vanzara",
+      "page": 414,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0414_c0.jpg",
+          "area": 349296
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0414_c1.jpg",
+          "area": 606600
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "806",
+      "member_no": "806",
+      "name": "Himmat K. Vanzara",
+      "page": 415,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0415_c0.jpg",
+          "area": 499520
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0415_c1.jpg",
+          "area": 523908
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "807",
+      "member_no": "807",
+      "name": "Anurag K. Vanzara",
+      "page": 415,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0415_c0.jpg",
+          "area": 499520
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0415_c1.jpg",
+          "area": 523908
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "808",
+      "member_no": "808",
+      "name": "Jarin A. Joshi",
+      "page": 416,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0416_c0.jpg",
+          "area": 328680
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0416_c1.jpg",
+          "area": 455328
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "813",
+      "member_no": "813",
+      "name": "K.P.Parmar",
+      "page": 418,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0418_c0.jpg",
+          "area": 311980
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0418_c1.jpg",
+          "area": 471665
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "814",
+      "member_no": "814",
+      "name": "Harishkumar K. Khanna",
+      "page": 419,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0419_c0.jpg",
+          "area": 368232
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0419_c1.jpg",
+          "area": 547080
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "836",
+      "member_no": "836",
+      "name": "Chaitanya Thakordas Nimavat",
+      "page": 431,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0431_c0.jpg",
+          "area": 346632
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0431_c1.jpg",
+          "area": 447386
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "857",
+      "member_no": "857",
+      "name": "Diwanray Batukray Pandya",
+      "page": 441,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0441_c0.jpg",
+          "area": 448676
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0441_c1.jpg",
+          "area": 551456
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "860",
+      "member_no": "860",
+      "name": "Rajkumar Rameshchandra Yadav",
+      "page": 443,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0443_c0.jpg",
+          "area": 440100
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0443_c1.jpg",
+          "area": 540339
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "870",
+      "member_no": "870",
+      "name": "Arvindbhai Babubhai Datania",
+      "page": 448,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0448_c0.jpg",
+          "area": 205004
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0448_c1.jpg",
+          "area": 510024
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "878",
+      "member_no": "878",
+      "name": "Suryakant Shanabhai Parekh",
+      "page": 452,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0452_c0.jpg",
+          "area": 392480
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0452_c1.jpg",
+          "area": 428720
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "914",
+      "member_no": "914",
+      "name": "Patel Ravi Rambhai",
+      "page": 471,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0471_c0.jpg",
+          "area": 520168
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0471_c1.jpg",
+          "area": 505500
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "962",
+      "member_no": "962",
+      "name": "Ganatra Raj Maheshkumar",
+      "page": 497,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0497_c0.jpg",
+          "area": 610332
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0497_c1.jpg",
+          "area": 595116
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "988",
+      "member_no": "988",
+      "name": "Jhatakia Mohak Jaideepbhai",
+      "page": 510,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0510_c0.jpg",
+          "area": 656006
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0510_c1.jpg",
+          "area": 505724
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "990",
+      "member_no": "990",
+      "name": "Kasliwal Keyur Ashokkumar",
+      "page": 511,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0511_c0.jpg",
+          "area": 474903
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0511_c1.jpg",
+          "area": 483600
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "1003",
+      "member_no": "1003",
+      "name": "Chaudhary Haribhai Parthibhai",
+      "page": 517,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0517_c0.jpg",
+          "area": 521640
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0517_c1.jpg",
+          "area": 372996
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "1020",
+      "member_no": "1020",
+      "name": "Mehta Deepak Harshadrai",
+      "page": 526,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0526_c0.jpg",
+          "area": 406464
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0526_c1.jpg",
+          "area": 453264
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "1091",
+      "member_no": "1091",
+      "name": "Jajadia Nilesh Bhikhabhai",
+      "page": 562,
+      "stickies": [
+        {
+          "card_index": 0,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0562_c0.jpg",
+          "area": 963560
+        },
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0562_c1.jpg",
+          "area": 407396
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "1127",
+      "member_no": "1127",
+      "name": "Vasoya Lalitbhai Jasmatbhai",
+      "page": 580,
+      "stickies": [
+        {
+          "card_index": 1,
+          "path": "C:\\Users\\shaur\\gymk\\gymkhana-extractor\\output\\debug_phones\\stickies\\p0580_c1.jpg",
+          "area": 298050
+        }
+      ],
+      "status": "dumped"
+    },
+    {
+      "gr": "1358",
+      "member_no": "1358",
+      "name": "Patadia Nayna Pankaj",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "1457",
+      "member_no": "1457",
+      "name": "Pratyush Prabhatkumar Patelia",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "1458",
+      "member_no": "1458",
+      "name": "Dhaneshwar Dhaval Tushar",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "1459",
+      "member_no": "1459",
+      "name": "Suthar Rameshchandra Vitthaldas",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "1460",
+      "member_no": "1460",
+      "name": "Pillai Priya",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "1461",
+      "member_no": "1461",
+      "name": "Dr.Parmar Basil Daniel",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "1462",
+      "member_no": "1462",
+      "name": "Kalor Anjana Sohanbhai",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "1463",
+      "member_no": "1463",
+      "name": "Domadia Hitesh Vrajlal",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "1464",
+      "member_no": "1464",
+      "name": "Thakkar Jatin Natvarlal",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "1465",
+      "member_no": "1465",
+      "name": "Vaghela Ajay",
+      "page": null,
+      "status": "no_page"
+    },
+    {
+      "gr": "1466",
+      "member_no": "1466",
+      "name": "Sarvaiya Govindsinh Dilavarsinh  IFS",
+      "page": null,
+      "status": "no_page"
+    }
+  ]
+}
