@@ -148,3 +148,12 @@ export function deskLinkActive(to: string, pathname: string, end = false) {
   }
   return pathname.startsWith(to);
 }
+
+/** Resolve the communications sub-page from the current POS URL. */
+export function communicationsTabId(pathname: string) {
+  const match = pathname.match(/\/backend\/communications(?:\/([^/]+))?/);
+  const segment = match?.[1];
+  if (!segment) return 'overview';
+  if (segment === 'reports') return 'reports';
+  return segment;
+}
