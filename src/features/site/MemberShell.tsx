@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { api } from '../../lib/api';
-import { clearMemberPass } from '../../lib/memberPass';
+import { ApiError, api } from '../../lib/api';
+import { clearMemberPass, saveMemberPass } from '../../lib/memberPass';
 import { CheckInToast, type CheckInToastInfo } from './CheckInToast';
 import { SilkFilm } from './silk';
 import './done.css';
@@ -59,6 +59,7 @@ export function MemberShell() {
   const location = useLocation();
   const { pathname } = location;
   const [home, setHome] = useState<Home | null>(null);
+  const [loadError, setLoadError] = useState('');
   const [menu, setMenu] = useState(false);
   const [checkIn, setCheckIn] = useState<CheckInToastInfo | null>(null);
 
@@ -92,19 +93,36 @@ export function MemberShell() {
     return () => window.removeEventListener('keydown', onKey);
   }, [menu]);
 
-  function load() {
-    return api<Home>('/api/portal/home')
-      .then((data) => {
-        if (!data.member?.member) {
-          navigate('/login', { replace: true });
-          return;
+  async function load() {
+    setLoadError('');
+    try {
+      let data = await api<Home>('/api/portal/home');
+      if (!data.member?.member) {
+        // Re-issue the member cookie from the saved pass before treating this as a
+        // genuine sign-out. This also recovers after cookie loss on mobile browsers.
+        const session = await api<{ ok?: boolean; memberToken?: string | null }>('/api/portal/session');
+        if (session.memberToken) {
+          saveMemberPass(session.memberToken);
+          data = await api<Home>('/api/portal/home');
         }
-        setHome(data);
-      })
-      .catch((err: unknown) => {
+      }
+      if (!data.member?.member) {
         clearMemberPass();
-        navigate('/login', { replace: true, state: { error: err instanceof Error ? err.message : 'Sign in again.' } });
-      });
+        navigate('/login', { replace: true });
+        return;
+      }
+      setHome(data);
+      setLoadError('');
+    } catch (err: unknown) {
+      // Only an explicit authentication failure should destroy the saved member pass.
+      // Transient 5xx/network failures must not log members out.
+      if (err instanceof ApiError && err.status === 401) {
+        clearMemberPass();
+        navigate('/login', { replace: true, state: { error: err.message } });
+        return;
+      }
+      setLoadError(err instanceof Error ? err.message : 'Could not load your account. Try again.');
+    }
   }
 
   useEffect(() => {
@@ -117,6 +135,15 @@ export function MemberShell() {
       <main className={`gkm${checkIn ? ' is-cin' : ''}`}>
         <SilkFilm className="gkm-film" />
         {checkIn ? <CheckInToast info={checkIn} onDone={() => setCheckIn(null)} /> : null}
+        {loadError ? (
+          <section className="gkm-sheet" role="alert">
+            <div className="gkm-sheet__card">
+              <h1>ACCOUNT TEMPORARILY UNAVAILABLE</h1>
+              <p>{loadError}</p>
+              <button type="button" className="gkm-submit" onClick={() => void load()}>TRY AGAIN</button>
+            </div>
+          </section>
+        ) : null}
       </main>
     );
   }
