@@ -40,6 +40,7 @@ import {
 } from './gym/forms';
 import { SettingsPage } from './SettingsPage';
 import { MenuAdminPage } from './MenuAdminPage';
+import { CommunicationsPage } from './gym/comms';
 
 function RedirectRegister() {
   const { search } = useLocation();
@@ -101,7 +102,9 @@ export default function PosShell() {
           <Route path="backend/maintenance/:id" element={<MaintenanceRecordPage />} />
           <Route path="backend/maintenance" element={<MaintenancePage />} />
           <Route path="backend/notifications" element={<NotificationsPage />} />
-          <Route path="backend/communications/*" element={<Navigate to="/pos/backend/people" replace />} />
+          <Route path="backend/communications" element={<CommunicationsPage />} />
+          <Route path="backend/communications/reports/:id" element={<CommunicationsPage />} />
+          <Route path="backend/communications/:tab" element={<CommunicationsPage />} />
           <Route path="backend/products" element={<ProductsKanbanPage />} />
           <Route path="backend/inventory/new" element={<InventoryRecordPage />} />
           <Route path="backend/inventory/:id" element={<InventoryRecordPage />} />
