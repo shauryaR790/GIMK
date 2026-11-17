@@ -1,0 +1,1750 @@
+{
+  "count": 249,
+  "member_nos": [
+    "010",
+    "011",
+    "013",
+    "024",
+    "025",
+    "043",
+    "044",
+    "047",
+    "048",
+    "054",
+    "060",
+    "064",
+    "080",
+    "131",
+    "141",
+    "144",
+    "171",
+    "173",
+    "201",
+    "235",
+    "247",
+    "296",
+    "298",
+    "299",
+    "302",
+    "304",
+    "306",
+    "308",
+    "347",
+    "354",
+    "355",
+    "374",
+    "400",
+    "403",
+    "404",
+    "407",
+    "408",
+    "409",
+    "414",
+    "424",
+    "427",
+    "430",
+    "431",
+    "434",
+    "435",
+    "437",
+    "445",
+    "448",
+    "466",
+    "479",
+    "492",
+    "498",
+    "504",
+    "512",
+    "524",
+    "528",
+    "537",
+    "538",
+    "565",
+    "583",
+    "601",
+    "668",
+    "669",
+    "705",
+    "710",
+    "724",
+    "741",
+    "746",
+    "747",
+    "748",
+    "750",
+    "789",
+    "902",
+    "905",
+    "906",
+    "908",
+    "909",
+    "989",
+    "1002",
+    "1024",
+    "1034",
+    "1042",
+    "1044",
+    "1046",
+    "1053",
+    "1057",
+    "1066",
+    "1068",
+    "1071",
+    "1079",
+    "1080",
+    "1094",
+    "1101",
+    "1106",
+    "1121",
+    "1136",
+    "1158",
+    "1165",
+    "1169",
+    "1170",
+    "1173",
+    "1184",
+    "1190",
+    "1191",
+    "1192",
+    "1194",
+    "1204",
+    "1208",
+    "1214",
+    "1215",
+    "1221",
+    "1224",
+    "1225",
+    "1230",
+    "1232",
+    "1240",
+    "1242",
+    "1243",
+    "1244",
+    "1245",
+    "1246",
+    "1247",
+    "1248",
+    "1268",
+    "1273",
+    "1274",
+    "1280",
+    "1282",
+    "1294",
+    "1300",
+    "1302",
+    "1304",
+    "1306",
+    "1308",
+    "1314",
+    "1324",
+    "1325",
+    "1333",
+    "1334",
+    "1340",
+    "1341",
+    "1342",
+    "1344",
+    "1345",
+    "1346",
+    "1347",
+    "1348",
+    "1350",
+    "1352",
+    "1354",
+    "1358",
+    "1362",
+    "1363",
+    "1364",
+    "1366",
+    "1367",
+    "1368",
+    "1374",
+    "1376",
+    "1378",
+    "1384",
+    "1392",
+    "1393",
+    "1394",
+    "1400",
+    "1401",
+    "1402",
+    "1403",
+    "1404",
+    "1405",
+    "1406",
+    "1407",
+    "1408",
+    "1409",
+    "1410",
+    "1411",
+    "1412",
+    "1413",
+    "1414",
+    "1415",
+    "1416",
+    "1417",
+    "1418",
+    "1419",
+    "1420",
+    "1421",
+    "1422",
+    "1423",
+    "1424",
+    "1425",
+    "1426",
+    "1427",
+    "1428",
+    "1429",
+    "1430",
+    "1431",
+    "1432",
+    "1433",
+    "1434",
+    "1435",
+    "1436",
+    "1437",
+    "1438",
+    "1439",
+    "1440",
+    "1441",
+    "1442",
+    "1443",
+    "1444",
+    "1445",
+    "1446",
+    "1447",
+    "1448",
+    "1449",
+    "1450",
+    "1451",
+    "1452",
+    "1453",
+    "1454",
+    "1455",
+    "1456",
+    "1457",
+    "1458",
+    "1459",
+    "1460",
+    "1461",
+    "1462",
+    "1463",
+    "1464",
+    "1465",
+    "1466",
+    "010",
+    "011",
+    "013",
+    "024",
+    "025",
+    "043",
+    "044",
+    "047",
+    "048",
+    "054",
+    "060",
+    "064",
+    "080",
+    "010",
+    "011",
+    "013",
+    "010",
+    "011"
+  ],
+  "members": [
+    {
+      "member_no": "010",
+      "name": "K.B.Soni",
+      "mobile": "9825005927",
+      "address": "Plot No.373/1, Sector-22, Gandhinagar"
+    },
+    {
+      "member_no": "011",
+      "name": "Sharad P.Shah",
+      "mobile": "9825034532",
+      "address": "6,Shantinagar Society, Usmanpura, Ashram Road, Ahmedabad 380013"
+    },
+    {
+      "member_no": "013",
+      "name": "Dr.Anil M.Ved",
+      "mobile": "9428018284",
+      "address": "Abhinav Nursing Home, Sector-16, Gandhinagar"
+    },
+    {
+      "member_no": "024",
+      "name": "Dr. R.B.Shah",
+      "mobile": "9925008630",
+      "address": "Plot No.1045, Sector-2D, Gandhinagar"
+    },
+    {
+      "member_no": "025",
+      "name": "Dipakbhai A.Soni (OUT STATION)",
+      "mobile": "9825011347",
+      "address": "677/2, Goldenpark Sociery, Sector-30, Gandhinagar"
+    },
+    {
+      "member_no": "043",
+      "name": "R.L.Goplani",
+      "mobile": "9825250904",
+      "address": "C-703, Shukan heights near city plus Raysan Gandhinagar"
+    },
+    {
+      "member_no": "044",
+      "name": "V.V.Ramasubharao",
+      "mobile": "9879606880",
+      "address": "Plot No.143, Sector-8, Gandhinagar"
+    },
+    {
+      "member_no": "047",
+      "name": "B.A.Mandali",
+      "mobile": "9825297440",
+      "address": "Plot No.581, Ekta Society, Sector-27, Gandhinagar"
+    },
+    {
+      "member_no": "048",
+      "name": "V.H.Buch",
+      "mobile": "9909900650",
+      "address": "Plot no.290/1, Sector-7, Gandhinagar"
+    },
+    {
+      "member_no": "054",
+      "name": "Gaurang .N.Patel",
+      "mobile": "9879784900",
+      "address": "Plot No.480/1, Sector-22, Gandhinagar"
+    },
+    {
+      "member_no": "060",
+      "name": "Jaswant Thakkar",
+      "mobile": "9898007009",
+      "address": "1361/2, Sector-7D, Gandhinagar"
+    },
+    {
+      "member_no": "064",
+      "name": "Sunilbhai B.Patel",
+      "mobile": "9427961161",
+      "address": "Plot no. 667, Panchshilpark Soci. Sector-21, Gandhinagar"
+    },
+    {
+      "member_no": "080",
+      "name": "P.K.Gadhavi",
+      "mobile": "9979893990",
+      "address": "Plot no. 466/2, Sector-1, Gandhinagar"
+    },
+    {
+      "member_no": "131",
+      "name": "Kishore L.Bachani",
+      "mobile": "6900000031",
+      "address": "Out Station"
+    },
+    {
+      "member_no": "141",
+      "name": "M.M.Momin",
+      "mobile": "6900000035",
+      "address": "Plot No.899/2, Sector-13B, Gandhinagar"
+    },
+    {
+      "member_no": "144",
+      "name": "V.D. Poojara",
+      "mobile": "6900000037",
+      "address": "Plot No.491, Sector-23, Gandhinagar"
+    },
+    {
+      "member_no": "171",
+      "name": "Mahesh V. Ganatra",
+      "mobile": "9825190279",
+      "address": "Plot No. 543/1, Sector-8B, Gandhinagar"
+    },
+    {
+      "member_no": "173",
+      "name": "Dr. Dinkar .N.Goswami",
+      "mobile": "7365718232",
+      "address": "Plot no. 657/1, Sector-8, Gandhinagar"
+    },
+    {
+      "member_no": "201",
+      "name": "Pavan A. Bakeri",
+      "mobile": "7940001300",
+      "address": "20/2 \"Sanskrut'' 1st floor . Old High Court, Opp. Ashram Road, Ahmedabad-9"
+    },
+    {
+      "member_no": "235",
+      "name": "C.P.Thakor",
+      "mobile": "9824673998",
+      "address": "Plot No. 830/1, Sector-7C, Gandhinagar"
+    },
+    {
+      "member_no": "247",
+      "name": "Sonal Misra",
+      "mobile": "6900000075",
+      "address": "Block no. 289, Sector-19, Gandhinagar"
+    },
+    {
+      "member_no": "296",
+      "name": "Rajendra N. Pandya",
+      "mobile": "9909922451",
+      "address": "Plot no. 916/1, Sector-13B, Gandhinagar"
+    },
+    {
+      "member_no": "298",
+      "name": "B.S.Thakker",
+      "mobile": "6900000085",
+      "address": "Plot no.314, Sector-29, Gandhinagar"
+    },
+    {
+      "member_no": "299",
+      "name": "Ajay devidas",
+      "mobile": "9925811168",
+      "address": "Plot No.241, Sector-9, Gandhinagar"
+    },
+    {
+      "member_no": "302",
+      "name": "Dhaka Sanjiv",
+      "mobile": "9998385282",
+      "address": "Plot No.313/2, Sector-7A, Gandhinagar"
+    },
+    {
+      "member_no": "304",
+      "name": "Laishkumar G. Singh (L.G.Singh)",
+      "mobile": "8222011933",
+      "address": "Flat No.790/A, Sector-21, Gandhinagar"
+    },
+    {
+      "member_no": "306",
+      "name": "Dineshkumar Sharma",
+      "mobile": "9978405129",
+      "address": "Kh-228A, Sector-19, Gandhinagar"
+    },
+    {
+      "member_no": "308",
+      "name": "Ramanand Jhaha",
+      "mobile": "9727260722",
+      "address": "G-247, Sector-9, Gandhinagar"
+    },
+    {
+      "member_no": "347",
+      "name": "T.V.Krishnamurty",
+      "mobile": "9624044622",
+      "address": "Plot no.146, Sector-8, Gandhinagar"
+    },
+    {
+      "member_no": "354",
+      "name": "Nilesh V. Trivedi",
+      "mobile": "9879876958",
+      "address": "Plot No.1166/2, Sector-2A, Gandhinagar"
+    },
+    {
+      "member_no": "355",
+      "name": "Mahapatra  G.",
+      "mobile": "6900000094",
+      "address": "C2, Sundram Flats,L.D. Engi.College Ahmedabad"
+    },
+    {
+      "member_no": "374",
+      "name": "Cum.. FatehSingh Jasol",
+      "mobile": "9925234651",
+      "address": "Plot no.267, Sector-1C, Gandhinagar"
+    },
+    {
+      "member_no": "400",
+      "name": "Ranjit V.Chavda",
+      "mobile": "9978405033",
+      "address": "Plot No.599/2, Sector-7B, Gandhinagar"
+    },
+    {
+      "member_no": "403",
+      "name": "Dr.P.R.Modi",
+      "mobile": "6900000106",
+      "address": "464, Sector-8B, Gandhinagar"
+    },
+    {
+      "member_no": "404",
+      "name": "M.V.Patel",
+      "mobile": "9825134588",
+      "address": "Plot No.335, Sector-1C, Gandhinagar"
+    },
+    {
+      "member_no": "407",
+      "name": "P.S.Shah",
+      "mobile": "9978406151",
+      "address": "Plot No.114/1, Sector-2A, Gandhinagar"
+    },
+    {
+      "member_no": "408",
+      "name": "Dr.Umesh Kariya",
+      "mobile": "6900000107",
+      "address": "Plot No.255/A, Sector-20, Gandhinagar"
+    },
+    {
+      "member_no": "409",
+      "name": "Nirulla Bhagvantsingh",
+      "mobile": "6900000108",
+      "address": "Plot No.175, Sector-8C, Gandhinagar"
+    },
+    {
+      "member_no": "414",
+      "name": "Jayanti S.Ravi",
+      "mobile": "9978406018",
+      "address": "Plot no.562/1, Sector-1, Gandhinagar"
+    },
+    {
+      "member_no": "424",
+      "name": "Navnit Sharma",
+      "mobile": "8155001111",
+      "address": "Block no.12/1, Sector-20, Gandhinagar"
+    },
+    {
+      "member_no": "427",
+      "name": "Rajendra .J. Champavat",
+      "mobile": "9427601413",
+      "address": "Plot no.195/2, Sector-1B, Gandhinagar"
+    },
+    {
+      "member_no": "430",
+      "name": "Ashok Hiralal Manek",
+      "mobile": "9978405025",
+      "address": "Plot no.279/1, Sector-7A, Gandhinagar"
+    },
+    {
+      "member_no": "431",
+      "name": "Dr.Sanjaykumar Sumantlal Shah",
+      "mobile": "9428047489",
+      "address": "\"samarpan\" Plot No. 1255/1, sector-7D, Gandhinagar"
+    },
+    {
+      "member_no": "434",
+      "name": "Rg Venkteshwar",
+      "mobile": "6900000113",
+      "address": "Plot no.213/1, Sector-22, Gandhinagar"
+    },
+    {
+      "member_no": "435",
+      "name": "Shree S.B.Vyas",
+      "mobile": "9825332923",
+      "address": "Plot no.160, Sector-8, Gandhinagar"
+    },
+    {
+      "member_no": "437",
+      "name": "Pragnesh H.Patel",
+      "mobile": "9426001499",
+      "address": "Plot no.168/1, Sector-6B, Gandhinagar"
+    },
+    {
+      "member_no": "445",
+      "name": "Dr.Shethi Vani",
+      "mobile": "9727702517",
+      "address": "House No.26, Sector-16, Gandhinagar"
+    },
+    {
+      "member_no": "448",
+      "name": "Dr.Jayesh D.Shah",
+      "mobile": "9825291762",
+      "address": "Plot no.776/2, Sector-7B, Gandhinagar"
+    },
+    {
+      "member_no": "466",
+      "name": "K.G.Chavada",
+      "mobile": "9825027677",
+      "address": "Plot no.341A/2, Sector-12C, Gandhinagar"
+    },
+    {
+      "member_no": "479",
+      "name": "Shirish K.Kapdiya",
+      "mobile": "6900000119",
+      "address": "Plot no.167/2, Sector-6B, Gandhinagar"
+    },
+    {
+      "member_no": "492",
+      "name": "Rajesh G. Giya",
+      "mobile": "9825050419",
+      "address": "122-Urjanagar-1, Nr. City Palse Cinema, Gandhinagar 382019"
+    },
+    {
+      "member_no": "498",
+      "name": "K.S.Sugathan",
+      "mobile": "9409605999",
+      "address": "Plot no.149, Sector-8, Gandhinagar"
+    },
+    {
+      "member_no": "504",
+      "name": "R.K.Patel",
+      "mobile": "9825344882",
+      "address": "Plot no. 109/A, Sector-19, Gandhinagar"
+    },
+    {
+      "member_no": "512",
+      "name": "Pravinsinh T. Chavda",
+      "mobile": "9825317969",
+      "address": "24, Bansari Bungalows, Pethapur Gandhinagar Road, Pethapur"
+    },
+    {
+      "member_no": "524",
+      "name": "Bharat .S. Chaudhary",
+      "mobile": "9898065948",
+      "address": "Plot no.132/1, Sector-19, Gandhinagar"
+    },
+    {
+      "member_no": "528",
+      "name": "Sanjay Ashok Vyas",
+      "mobile": "9898299654",
+      "address": "Plot no 132 Sector-8, Gandhinagar"
+    },
+    {
+      "member_no": "537",
+      "name": "Deepak Giri",
+      "mobile": "9825068687",
+      "address": "B-402 swagat rein forest 1 near city plush Gandhinagar"
+    },
+    {
+      "member_no": "538",
+      "name": "Rajesh Sivadasan",
+      "mobile": "9879206522",
+      "address": "44 vrunadavan banglo near infocity kudasan road, Kudasan Gandhinagar"
+    },
+    {
+      "member_no": "565",
+      "name": "Dayalal .P. Modi",
+      "mobile": "9909931824",
+      "address": "Plot no.260/1, Sector-1C, Gandhinagar"
+    },
+    {
+      "member_no": "583",
+      "name": "Anil  Vrijlal Mevada",
+      "mobile": "9909913489",
+      "address": "Plot no.1019/1, Sector-2D, Gandhinagar"
+    },
+    {
+      "member_no": "601",
+      "name": "U.D.Singh",
+      "mobile": "6900000139",
+      "address": "Forest Research Ins.Campus"
+    },
+    {
+      "member_no": "668",
+      "name": "Tuljashanker P. Mehta",
+      "mobile": "9429601599",
+      "address": "1043/2. Sector-4D, Gandhinagar"
+    },
+    {
+      "member_no": "669",
+      "name": "Kishor V. Bhalodia",
+      "mobile": "9998966124",
+      "address": "Block No.177/2, Sector-17, Gandhinagar"
+    },
+    {
+      "member_no": "705",
+      "name": "Manisha N. Tripathi",
+      "mobile": "9825511203",
+      "address": "431A \u2018Karmyog\u2019 Sector-23, Gandhinagar"
+    },
+    {
+      "member_no": "710",
+      "name": "Parag Parsadray Vyas",
+      "mobile": "9898522413",
+      "address": "123, Devbhoomi Society, Bihand Swagat Rain Forest-4, Vasna Hadnatiya, Gandhinagr"
+    },
+    {
+      "member_no": "724",
+      "name": "Gaurang Hariharbhai Khambholja",
+      "mobile": "9825471484",
+      "address": "Bunglow No. 56, Sector-8, Gandhinagar"
+    },
+    {
+      "member_no": "741",
+      "name": "Rameshchandra Chandulal Yadav",
+      "mobile": "9824008960",
+      "address": "Plot No. 30B, Sector-19, Gandhinagar"
+    },
+    {
+      "member_no": "746",
+      "name": "Manish Nirmalkumar Verma",
+      "mobile": "9979882414",
+      "address": "Bonglow No.-39, Kh Type, Sector-9, Gandhinagar"
+    },
+    {
+      "member_no": "747",
+      "name": "Saarthak Dhananjay Gautam",
+      "mobile": "6900000158",
+      "address": "\"Aavo\" -794/A, Sector-21 Gandhinagar"
+    },
+    {
+      "member_no": "748",
+      "name": "Jitendrasinh N. Vaghela",
+      "mobile": "9427686622",
+      "address": "Plot No.-616/2, Sector-6B, Gandhinagar"
+    },
+    {
+      "member_no": "750",
+      "name": "Chandrakant Prabhubhai Patel",
+      "mobile": "9978405242",
+      "address": "Qtrs No. G1-287/4, Sector-19, Gandhinagar"
+    },
+    {
+      "member_no": "789",
+      "name": "Ajay Shamjibhai Gor",
+      "mobile": "9426766703",
+      "address": "Plot No. 1368/1, Sector-4D, Gandhinagar"
+    },
+    {
+      "member_no": "902",
+      "name": "Prataprai Jayantilal Trivedi",
+      "mobile": "7820055325",
+      "address": "Plot no.-554A/1, Satyam Society, Sector-22,Gandhinagar"
+    },
+    {
+      "member_no": "905",
+      "name": "Pannaben Mahesh Khatri",
+      "mobile": "9427051633",
+      "address": "Plot no.-251/1, Sector-4A, Gandhinagar 382004"
+    },
+    {
+      "member_no": "906",
+      "name": "Jayesh Babulal Upadhyay",
+      "mobile": "9925811369",
+      "address": "230/4, G-1, Sector-19, Gandhinagar"
+    },
+    {
+      "member_no": "908",
+      "name": "Jagruti Hemant Vyas",
+      "mobile": "9879507482",
+      "address": "919/1, Sector-4D, Gandhinagar"
+    },
+    {
+      "member_no": "909",
+      "name": "Kaushik Natvarlal Patel",
+      "mobile": "9427620806",
+      "address": "Plot No.-1076/1, Sector-13C, Gandhinagar"
+    },
+    {
+      "member_no": "989",
+      "name": "Mehta Naimil Mehulbhai",
+      "mobile": "9727002886",
+      "address": "Plot No.-108, Sector-19, Gandhinagar"
+    },
+    {
+      "member_no": "1002",
+      "name": "Patel Bharat Baldevbhai",
+      "mobile": "9825041982",
+      "address": "Plot No.-677, Sector-6B, Gandhinagar"
+    },
+    {
+      "member_no": "1024",
+      "name": "Dudhat Hareshbhai Maganlal",
+      "mobile": "9978400030",
+      "address": "258/1, G-1 Type, Sector-19, Gandhinagar"
+    },
+    {
+      "member_no": "1034",
+      "name": "Vyas Manish Jashvantbhai",
+      "mobile": "9825066404",
+      "address": "25/2, Gh Type, Sector-22, Gandhinagar"
+    },
+    {
+      "member_no": "1042",
+      "name": "Rathore Vishwanarayansinh S.",
+      "mobile": "9638107872",
+      "address": "Plot No. 54/2, Sector-2A, Gandhinagar"
+    },
+    {
+      "member_no": "1044",
+      "name": "Rathod K. H.",
+      "mobile": "9427032303",
+      "address": "Banglow No.-3, Polt no. 15/16, Rajpath-3, Opp. Srirang Park, Vasana Hadamatiya, Sargasan 382006"
+    },
+    {
+      "member_no": "1046",
+      "name": "Trivedi Pulak M.",
+      "mobile": "6533223971",
+      "address": "533/2, Saurabh Society Sector-23, Gandhinagar"
+    },
+    {
+      "member_no": "1053",
+      "name": "Vijay Nehra   IAS.",
+      "mobile": "9978405060",
+      "address": "Bungalow no.-20, E-2 Category, Dafnala, Shahibaug, Ahmedabad"
+    },
+    {
+      "member_no": "1057",
+      "name": "Vyas Sameer Jayanarayan",
+      "mobile": "9825325530",
+      "address": "280/B, Nr. Gayatri Mandir Road, Sector-1, Gandhinagar"
+    },
+    {
+      "member_no": "1066",
+      "name": "Dhameliya Anilbhai Tulshibhai",
+      "mobile": "8866451986",
+      "address": "4,Ddo Bunglow, Dafnara Cross Road, Shahibag, Ahmedabad"
+    },
+    {
+      "member_no": "1068",
+      "name": "Agarwal Ardra   IAS",
+      "mobile": "9978405268",
+      "address": "KH-228,KH Type, Sector-19, Gandhinagar"
+    },
+    {
+      "member_no": "1071",
+      "name": "Desai Emmanuel Purushottamdas",
+      "mobile": "6354227587",
+      "address": "815/1, Sector-8C, Gandhinagar"
+    },
+    {
+      "member_no": "1079",
+      "name": "Shankar Rakesh",
+      "mobile": "9978405828",
+      "address": "Kh-254, Sector-19, Gandhinagar"
+    },
+    {
+      "member_no": "1080",
+      "name": "Vijayan Arvind    IAS",
+      "mobile": "9978409535",
+      "address": "G-283/3, NR.Enquiry office, Sector-9, Gandhinagar"
+    },
+    {
+      "member_no": "1094",
+      "name": "Thakker Manishkumar T.",
+      "mobile": "9824536564",
+      "address": "A-102, Shukan Heights, Near City Pluse Theatear Gandhinagar"
+    },
+    {
+      "member_no": "1101",
+      "name": "Chaplot Atirag",
+      "mobile": "9967952200",
+      "address": "E-402 Revenue Colony, Off Tihal Road, Near Pencil School, Valsad"
+    },
+    {
+      "member_no": "1106",
+      "name": "Patel Shreyas",
+      "mobile": "9599876611",
+      "address": "H-104,Mple Tree Soc.Savdhava Circle Thaltej, Ahmedabad-54"
+    },
+    {
+      "member_no": "1121",
+      "name": "Zula Anita Prakashdan",
+      "mobile": "9909985160",
+      "address": "286/2, G1 Type, Sector-19, Gandhinagar"
+    },
+    {
+      "member_no": "1136",
+      "name": "Vyas Priteshkumar Dineshchandra",
+      "mobile": "9824236912",
+      "address": "Plot no. 1660/2, Sector-5C Gandhinagar"
+    },
+    {
+      "member_no": "1158",
+      "name": "Gandhi Priteshkumar Hariprasad",
+      "mobile": "8160910650",
+      "address": "Plot No. 999/1, Sector-13B, Gandhinagar"
+    },
+    {
+      "member_no": "1165",
+      "name": "Meena Mahavir Prasad",
+      "mobile": "9971883616",
+      "address": "D2, Type IV, Survey of India Colony, Sector-13, Gandhinagar"
+    },
+    {
+      "member_no": "1169",
+      "name": "Dr.Rajkumar C.Harinkhede",
+      "mobile": "7875999723",
+      "address": "317/A-2, Mangalmurti Park, Sec.-8, Gandhinagar"
+    },
+    {
+      "member_no": "1170",
+      "name": "Sutaria shirish Ramanlal",
+      "mobile": "9428219433",
+      "address": "Plot No. 598, Vastunirman Soc. Sector-22, Gandhinagar"
+    },
+    {
+      "member_no": "1173",
+      "name": "Sidharth Arjun",
+      "mobile": "9879347173",
+      "address": "Plot No. 87, Sector-8, Gandhinagar"
+    },
+    {
+      "member_no": "1184",
+      "name": "Dr. Nath Yogini",
+      "mobile": "9500023225",
+      "address": "Plot No. 8B, Sector-2A, Gandhinagar"
+    },
+    {
+      "member_no": "1190",
+      "name": "Dr. Chaudhary Sarojini Nathabhai",
+      "mobile": "9825705270",
+      "address": "Plot No. 236/2, Opp. Gayatri Shaktipith Sector-1C, Gandhinagar"
+    },
+    {
+      "member_no": "1191",
+      "name": "Gopal Raj",
+      "mobile": "9978406052",
+      "address": "231/A, Sector-7A, Gandhinagar"
+    },
+    {
+      "member_no": "1192",
+      "name": "Barot Dharmik V.",
+      "mobile": "9426707782",
+      "address": "832/2, MLA Soc.Sector-6C, Gandhinagar"
+    },
+    {
+      "member_no": "1194",
+      "name": "Thakar Hiren Kishorkumar",
+      "mobile": "9824648650",
+      "address": "287/4, G-1 Type, Sec.-19, Gandhinagar"
+    },
+    {
+      "member_no": "1204",
+      "name": "Kharsan Chelabhai Ramabhai",
+      "mobile": "9978406599",
+      "address": "531, Near Ayapan Temple, Sector-1, Gandhinagar"
+    },
+    {
+      "member_no": "1208",
+      "name": "Shah Nimishkumar Champaklal",
+      "mobile": "9824069974",
+      "address": "Plot No. 725/1, Vastunirman Soci. Sector-21, Gandhinagar"
+    },
+    {
+      "member_no": "1214",
+      "name": "Kamleshkumar Kanjibhai Patel",
+      "mobile": "9978406978",
+      "address": "Plot No. 637/1, Sector-26, Gandhinagar"
+    },
+    {
+      "member_no": "1215",
+      "name": "Dr.Shekhat Parth Kantilal",
+      "mobile": "9879443943",
+      "address": "70, Sector-19, Gandhinagar"
+    },
+    {
+      "member_no": "1221",
+      "name": "Renu Chirag Shah",
+      "mobile": "9586099999",
+      "address": "B.No.72, Sector-19, Gandhinagar"
+    },
+    {
+      "member_no": "1224",
+      "name": "Patel Arvind R",
+      "mobile": "9978406085",
+      "address": "Plot No. 443/2/A, Sector-6A, Gandhinagar"
+    },
+    {
+      "member_no": "1225",
+      "name": "Dr. Gohel Jayesh Bhupendra",
+      "mobile": "9825698778",
+      "address": "C-301,Ugati Heights, Kudasan, Gandhinagar"
+    },
+    {
+      "member_no": "1230",
+      "name": "Shri P.G.Garadi  I.F.S.",
+      "mobile": "7574950068",
+      "address": "Forest Research Building, Block no. 1/2, Ground Floor, Sec.-20, Gandhinagar"
+    },
+    {
+      "member_no": "1232",
+      "name": "Dodiya Mahipatsinh Navghanbhai",
+      "mobile": "9998975399",
+      "address": "P.No. 78, Sarvodaynagar, Sec.-30, Gandhinagar"
+    },
+    {
+      "member_no": "1240",
+      "name": "Utsav Niyati Hiralal",
+      "mobile": "9978613963",
+      "address": "A-801, Shree Ugati Heights"
+    },
+    {
+      "member_no": "1242",
+      "name": "Baraiya Pallavi SShambhubhai",
+      "mobile": "9099051466",
+      "address": "B.No.-283/4, \"GH Type\" Sector-19, Gandhinagar"
+    },
+    {
+      "member_no": "1243",
+      "name": "Akurati Syamasundar",
+      "mobile": "9560610911",
+      "address": "P.No.-79, Sector-19, Gandhinagar"
+    },
+    {
+      "member_no": "1244",
+      "name": "Patel Mehulkumar Nandlal",
+      "mobile": "7621048748",
+      "address": "672/1, Golden Park, Sector-30, Gandhinagar"
+    },
+    {
+      "member_no": "1245",
+      "name": "Patel Pranav Hareshbhai",
+      "mobile": "9898087181",
+      "address": "Plot No. 142/1, Sector-28, Gandhinagar"
+    },
+    {
+      "member_no": "1246",
+      "name": "Rathod Ashokkumar Kanaiyalal",
+      "mobile": "8155070213",
+      "address": "P.No. 57/1, Sector-4A, Gandhinagar"
+    },
+    {
+      "member_no": "1247",
+      "name": "Patel Sureshbhai Ganpatbhai",
+      "mobile": "9426001491",
+      "address": "P.No. 736/A/1, Sector-7B, Gandhinagar"
+    },
+    {
+      "member_no": "1248",
+      "name": "Dave Nimesh Laxminandan",
+      "mobile": "9978410315",
+      "address": "P.No. 383, T-1, Third Floor, Prayag-1, Sector-22, Gandhinagar"
+    },
+    {
+      "member_no": "1268",
+      "name": "Patel Kanubhai Kishorbhai",
+      "mobile": "7016841461",
+      "address": "P.No. 282, Sector-29, Gandhinagar"
+    },
+    {
+      "member_no": "1273",
+      "name": "Chudasama bhupendrasinh Manubha",
+      "mobile": "9909018303",
+      "address": "P.No. 30/C, Sector-19, Gandhinagar"
+    },
+    {
+      "member_no": "1274",
+      "name": "Tokas Dalbir",
+      "mobile": "9818051518",
+      "address": "12.Sunrise Bungalows, Opp. SMVS Hospital, Randesan, Gandhinagar"
+    },
+    {
+      "member_no": "1280",
+      "name": "Zala Kirtidevsinh M.",
+      "mobile": "9537101001",
+      "address": "Chetak Commando Campus B.No.-E2, Magodi, Gandhinagar"
+    },
+    {
+      "member_no": "1282",
+      "name": "Dwivedi Neeraj  Kumar",
+      "mobile": "9140403630",
+      "address": "Flat No.602, Texas Garden Home, Raysan Gandhinagar"
+    },
+    {
+      "member_no": "1294",
+      "name": "Thanki Gaurang Gunvantrai",
+      "mobile": "9825354579",
+      "address": "Kalpavriksha, Plot no. 122/1, Sector-1B, Gandhinagar"
+    },
+    {
+      "member_no": "1300",
+      "name": "Dr. Desai Ankur Baldevbhai",
+      "mobile": "8866102811",
+      "address": "Plot No. 1612/2, Sector-2C, Gandhinagar"
+    },
+    {
+      "member_no": "1302",
+      "name": "Nautiyal Avdhesh",
+      "mobile": "9411110180",
+      "address": "A-402, Radhe Helios, Nr.Relince Cross Road, Kudasan Gandhinagar"
+    },
+    {
+      "member_no": "1304",
+      "name": "Arjunsinh Dahyaji Vanzara",
+      "mobile": "9978404718",
+      "address": "20, Gaureekrupa, Sector-19, Gandhinagar"
+    },
+    {
+      "member_no": "1306",
+      "name": "Rao Sanjaykumar Bachubhai",
+      "mobile": "9427235760",
+      "address": "K-203, Sector-19, Gandhinagar"
+    },
+    {
+      "member_no": "1308",
+      "name": "Rohan Anand   IPS",
+      "mobile": "8510896148",
+      "address": "G-235, Sector-9, Gandhinagar"
+    },
+    {
+      "member_no": "1314",
+      "name": "Thakor Jayaben Bharatkumar",
+      "mobile": "9825048912",
+      "address": "820, Sector-8, Gandhinagar"
+    },
+    {
+      "member_no": "1324",
+      "name": "Upadhyay Brijesh Pravinchandra",
+      "mobile": "6352167197",
+      "address": "Block No. 230/2, G1 Type, Sector-19, Gandhinagar"
+    },
+    {
+      "member_no": "1325",
+      "name": "Prajapati Vimal Viththalbhai",
+      "mobile": "9925087015",
+      "address": "Plot No. 112/2, Kishannagar Sector-26, Gandhinagar"
+    },
+    {
+      "member_no": "1333",
+      "name": "Khem Dhawal Punamchand",
+      "mobile": "7069024283",
+      "address": "Plot No. 453, Sector-8, Gandhinagar"
+    },
+    {
+      "member_no": "1334",
+      "name": "Choudhary Shailendra",
+      "mobile": "7977072631",
+      "address": "CG Officer Mess, Sector-1, Gandhinagar"
+    },
+    {
+      "member_no": "1340",
+      "name": "Rabari Shivrambhai Lakhaji",
+      "mobile": "8469341182",
+      "address": "G-1, 3/4, Sector-20, Behind Akshardham Tempal, Nr. Hari Mandir, Gandhinagar"
+    },
+    {
+      "member_no": "1341",
+      "name": "Trivedi Hardik Bharatbhai",
+      "mobile": "9824993933",
+      "address": "G-1 Type Bunglow no. 288/1, Sector-19, Gandhinagar"
+    },
+    {
+      "member_no": "1342",
+      "name": "Dodia Rajendrasinh Bhikhubhai",
+      "mobile": "9898611024",
+      "address": "19, Hari Om Bunglows, Par-Kudasan Road, Kudasan Gandhinagar"
+    },
+    {
+      "member_no": "1344",
+      "name": "Dr. K.Sasikumar  IFS",
+      "mobile": "7574950036",
+      "address": "KH-220, Sector-19, Gandhinagar"
+    },
+    {
+      "member_no": "1345",
+      "name": "Col Babulal Laljibhai Chaudhari",
+      "mobile": "8200335589",
+      "address": "29, Pramukh Parisar Bunglow, Sargasan, Gandhinagar"
+    },
+    {
+      "member_no": "1346",
+      "name": "Dayani Vidit",
+      "mobile": "9740534265",
+      "address": "K-7, Sector-19, Gandhinagar"
+    },
+    {
+      "member_no": "1347",
+      "name": "Dayani Rachit",
+      "mobile": "9886445531",
+      "address": "K-7, Sector-19, Gandhinagar"
+    },
+    {
+      "member_no": "1348",
+      "name": "Thakkar Maulik Sevantilal",
+      "mobile": "9825509417",
+      "address": "Plot No. 232/A, Sector-28, Gandhinagar"
+    },
+    {
+      "member_no": "1350",
+      "name": "Unadkat Piyush Mahendrabhai",
+      "mobile": "9428076800",
+      "address": "Plot no. 572/1, Sector-8B, Gandhinagar"
+    },
+    {
+      "member_no": "1352",
+      "name": "Santosh Gangatharan",
+      "mobile": "8295300349",
+      "address": "Q.No. GB-3, Sector-9, Nr. Post Office, Gandhinagar"
+    },
+    {
+      "member_no": "1354",
+      "name": "Singh Jaipal",
+      "mobile": "9582784601",
+      "address": "113/1, Sector-1B, Gandhinagar"
+    },
+    {
+      "member_no": "1358",
+      "name": "Patadia Nayna Pankaj",
+      "mobile": "6900000182",
+      "address": "287/3, G-1 Type Sector-19, Gandhinagar"
+    },
+    {
+      "member_no": "1362",
+      "name": "Patel Alpeshbhai Kantibhai",
+      "mobile": "9925686800",
+      "address": "E-302, Radhe-111, Kudasan, Gandhinagar"
+    },
+    {
+      "member_no": "1363",
+      "name": "Tyagi Shradha Nand",
+      "mobile": "9978406174",
+      "address": "727B, Sector-8C, Gandhinagar"
+    },
+    {
+      "member_no": "1364",
+      "name": "Charkata Vishnubhai S.",
+      "mobile": "9408926516",
+      "address": "65/3, GH Type Govt.Quarters, Sector-23, Gandhinagar"
+    },
+    {
+      "member_no": "1366",
+      "name": "Prajapati Kantibhai Shankarbhai",
+      "mobile": "9978405517",
+      "address": "Plot No. 992/2, B/H. Primary School, Sector-2D, Gandhinagar"
+    },
+    {
+      "member_no": "1367",
+      "name": "Dhoundiyal Vijay",
+      "mobile": "9996609111",
+      "address": "GC CRPF Chiloda Road, Gandhinagar"
+    },
+    {
+      "member_no": "1368",
+      "name": "Patel Shreyaskumar Dineshbhai",
+      "mobile": "9574974902",
+      "address": "36, Vedika Exotica PDPU Road, Kudasan, Gandhinagar"
+    },
+    {
+      "member_no": "1374",
+      "name": "Abhishek Kumar",
+      "mobile": "7574450061",
+      "address": "98, Devbhumi Society, KH Road Gandhinagar"
+    },
+    {
+      "member_no": "1376",
+      "name": "Parekh Dinesh Gokaldas",
+      "mobile": "9426317007",
+      "address": "Plot no. 400/2, Sector-1C, Gandhinagar"
+    },
+    {
+      "member_no": "1378",
+      "name": "Nayak Lata Bhanushankar",
+      "mobile": "9825373424",
+      "address": "39, Anandnagar Society, Sector-27, Gandhinagar"
+    },
+    {
+      "member_no": "1384",
+      "name": "Bhavsar Tanhaben",
+      "mobile": "9427365002",
+      "address": "3, Tilak Bunglow, Vavol, Gandhinagar"
+    },
+    {
+      "member_no": "1392",
+      "name": "Dhadhal Narendrakumar Rambhai",
+      "mobile": "9825075925",
+      "address": "G-281/1, Sector-9, Gandhinagar"
+    },
+    {
+      "member_no": "1393",
+      "name": "Jethva Keyur Parshottambhai",
+      "mobile": "9978867777",
+      "address": "11, Swara Homes, Kudasan, Gandhinagar"
+    },
+    {
+      "member_no": "1394",
+      "name": "Jadeja Hardattsinh K.",
+      "mobile": "9925225873",
+      "address": "271/4, Sector-19, Gandhinagar"
+    },
+    {
+      "member_no": "1400",
+      "name": "Pandya Dhaval K.  IAS",
+      "mobile": "9428562172",
+      "address": "Block No. 244 G Type, Sector-19, Gandhinagar"
+    },
+    {
+      "member_no": "1401",
+      "name": "Joshi Vrajeshbhai Prakashbhai",
+      "mobile": "9429388494",
+      "address": "68, Sidhdhivinayak Park, Sargasan Cross Road, Gandhinagar"
+    },
+    {
+      "member_no": "1402",
+      "name": "Merja Ramesh Amarshi  IAS",
+      "mobile": "9909501501",
+      "address": "353, Sector-8, Gandhinagar"
+    },
+    {
+      "member_no": "1403",
+      "name": "Patel Amrutbhai Revabhai",
+      "mobile": "9924201999",
+      "address": "Plot No. 54/A-1, Sector-2A, Gandhinagar"
+    },
+    {
+      "member_no": "1404",
+      "name": "Garg Vipin Satyanarayan",
+      "mobile": "9773015945",
+      "address": "Block no. 282/6, G-Type, Sector-9, Gandhinagar"
+    },
+    {
+      "member_no": "1405",
+      "name": "Shaikh Firoz Abdulbhai",
+      "mobile": "9904488755",
+      "address": "Plot No. 1344/1, Sector-2B, Gandhinagar"
+    },
+    {
+      "member_no": "1406",
+      "name": "Yadav Vikash   IPS",
+      "mobile": "8700392003",
+      "address": "K-3,Aishwaryam, Rajbhavan Staff Quarters, Sector-19, Gandhinagar"
+    },
+    {
+      "member_no": "1407",
+      "name": "Gauswami anilkumar Kaileshpuri",
+      "mobile": "9099920291",
+      "address": "43,Shree Umiya Bunglows, Kudasan, Gandhinagar"
+    },
+    {
+      "member_no": "1408",
+      "name": "Patel Vithal Sadabhai",
+      "mobile": "9428415326",
+      "address": "G-402, Casa Rio, City Pluse Cinema Road, Randesan,Gandhinagar"
+    },
+    {
+      "member_no": "1409",
+      "name": "Patel Nandish Chetan",
+      "mobile": "9978581591",
+      "address": "B-501, Ayunam Greens Ayunam Road, Nr.SMVS Hospital, Kudasan, Gandhinagar"
+    },
+    {
+      "member_no": "1410",
+      "name": "Pareek Prashasti  IAS",
+      "mobile": "9978461503",
+      "address": "281/4, Sector-9, Gandhinagar"
+    },
+    {
+      "member_no": "1411",
+      "name": "Acharya Pratik Dinbandhu",
+      "mobile": "9687128585",
+      "address": "12, Vrundavan Villa, PDPU Road, Raysan, Gandhinagar"
+    },
+    {
+      "member_no": "1412",
+      "name": "Prajapati Rasikbhai Amarsibhai",
+      "mobile": "9979430988",
+      "address": "Plot No.1255, Sector-4C, Gandhinagar"
+    },
+    {
+      "member_no": "1413",
+      "name": "Vijaysinh Baluji Chavda",
+      "mobile": "9426048447",
+      "address": "11,Siddheshwari Villa, Pethapur Mahudi Road,Pethapur"
+    },
+    {
+      "member_no": "1414",
+      "name": "Gohil Indrajitsinh Ashoksinh",
+      "mobile": "7016854305",
+      "address": "1/81, Darbar Vas, Indroda, Gandhinagar"
+    },
+    {
+      "member_no": "1415",
+      "name": "Pandya Kaustubha Devang",
+      "mobile": "9427100983",
+      "address": "145, Urjanagar-1, Nr. City Plus Theater, Randesan, Gandhinagar"
+    },
+    {
+      "member_no": "1416",
+      "name": "Trivedi Kantilal Pitambardas",
+      "mobile": "9664587974",
+      "address": "Plot no. 1004, Swastik Society, Sector-27, Gandhinagar"
+    },
+    {
+      "member_no": "1417",
+      "name": "Dixit Anilkumar Govindsinh",
+      "mobile": "9898754666",
+      "address": "Plot no.-566/1, Sector-8B, Gandhinagar"
+    },
+    {
+      "member_no": "1418",
+      "name": "Yadav Amit Prakash",
+      "mobile": "9978408873",
+      "address": "KH-229, Sector-19, Gandhinagar"
+    },
+    {
+      "member_no": "1419",
+      "name": "Aloksingh Gautam",
+      "mobile": "9978466669",
+      "address": "G-1 Type 7/2, Sector-20, Gandhinagar"
+    },
+    {
+      "member_no": "1420",
+      "name": "Sarvaiya Daxaba Ghanshyamsinh",
+      "mobile": "9924191600",
+      "address": "D-201,Uma Greens, SMVS Road, Raysan, Gandhinagar"
+    },
+    {
+      "member_no": "1421",
+      "name": "Siddharth.A.Trivedi",
+      "mobile": "9099037600",
+      "address": "7- Laxmi, Swastik Society, Sector-21, Gandhinagar"
+    },
+    {
+      "member_no": "1422",
+      "name": "Patel Vishal Baldevbhai",
+      "mobile": "9687440583",
+      "address": "B-404, Vinayak Sapphire, Swagat Blossom Road, Sargasan Gandhinagar"
+    },
+    {
+      "member_no": "1423",
+      "name": "Vala Ashish Valkubhai",
+      "mobile": "9978408814",
+      "address": "G-Type, Block no.160/2, Sector-19, Gandhinagar"
+    },
+    {
+      "member_no": "1424",
+      "name": "Narendradan H. Gadhavi",
+      "mobile": "9978406952",
+      "address": "24, Siddhraj Greens, Pethapur, Gandhinagar"
+    },
+    {
+      "member_no": "1425",
+      "name": "Tomar Vijendra Singh",
+      "mobile": "9869005001",
+      "address": "Flat-B-504, Sanskruti Appartment, Randesan, Gandhinagar"
+    },
+    {
+      "member_no": "1426",
+      "name": "Thiam Newton",
+      "mobile": "9679582193",
+      "address": "Room No.-5 Coast Guard Officer Mess House No.-24, Sector-9, Gandhinagar"
+    },
+    {
+      "member_no": "1427",
+      "name": "Patel Harshdarshan Ramubhai",
+      "mobile": "9925677663",
+      "address": "1206/2, Sector-3A, Gandhinagar"
+    },
+    {
+      "member_no": "1428",
+      "name": "Sah Ghanshyamkumar Sajjan",
+      "mobile": "9033642079",
+      "address": "D-101, Karnavati Premier Living, Nr. H.P.Petrol Pump, Bhat, Gandhinagar"
+    },
+    {
+      "member_no": "1429",
+      "name": "Dhokia Hitendrakumar Kanjibhai",
+      "mobile": "9879138304",
+      "address": "A-903, Siddharth Skyline, Opp.Hotel Siddharth Inn.New Vavol, Gandhinagar"
+    },
+    {
+      "member_no": "1430",
+      "name": "Depankaj Manish",
+      "mobile": "9333333111",
+      "address": "473A, Sector-1C, Gandhinagar"
+    },
+    {
+      "member_no": "1431",
+      "name": "Zala Kishansinh L.",
+      "mobile": "9879431888",
+      "address": "123-A/2, Ch Type, Sector-21, Gandhinagar"
+    },
+    {
+      "member_no": "1432",
+      "name": "Gajendrasingh Rathore",
+      "mobile": "8469429308",
+      "address": "Maruti Amrakunj-3, Flat no.-1001, Sargasan"
+    },
+    {
+      "member_no": "1433",
+      "name": "Agnani Girish",
+      "mobile": "9833964848",
+      "address": "171, Sector-8, Gandhinagar"
+    },
+    {
+      "member_no": "1434",
+      "name": "Mohanty Ajit",
+      "mobile": "7042381937",
+      "address": "Plot no. 1080, Madhav Villa, Sector-8D, Gandhinagar"
+    },
+    {
+      "member_no": "1435",
+      "name": "Patel Hitesh Dasharathbhai",
+      "mobile": "9558324242",
+      "address": "Plot no.43/1, Sector-3A, Gandhinagar"
+    },
+    {
+      "member_no": "1436",
+      "name": "Rathod Anjana Ketankumar",
+      "mobile": "9879240152",
+      "address": "28, Anandnagar, Sector-27, Gandhinagar"
+    },
+    {
+      "member_no": "1437",
+      "name": "Dabhi Martin William",
+      "mobile": "9426572616",
+      "address": "1451/1, Sector-5B, Gandhinagar"
+    },
+    {
+      "member_no": "1438",
+      "name": "Sakhreliya Khyati R.",
+      "mobile": "6357150229",
+      "address": "A-601, Kunj Heights, New Vavol, Gandhinagar"
+    },
+    {
+      "member_no": "1439",
+      "name": "Chaudhari Shivangi Govindbhai",
+      "mobile": "8758600508",
+      "address": "GH-176/4, Sector-17, Gandhinagar"
+    },
+    {
+      "member_no": "1440",
+      "name": "Parmar Chandrakant Bhikhabhai",
+      "mobile": "8141551199",
+      "address": "Plot no.247/2, Shivshakti Society, Sector-14, Gandhinagar"
+    },
+    {
+      "member_no": "1441",
+      "name": "Jadeja Girrajsinh anopsinh",
+      "mobile": "9909685151",
+      "address": "G-1 Type. 12/4, Akshardham mandir nr. Sector-20, Gandhinagar"
+    },
+    {
+      "member_no": "1442",
+      "name": "Agre Kshipra S.   IAS",
+      "mobile": "9823446683",
+      "address": "G-21, Sector-9, Gandhinagar"
+    },
+    {
+      "member_no": "1443",
+      "name": "Rupani Rushabh Vijaybhai",
+      "mobile": "9624009399",
+      "address": "Bunglow K-9, Opp.Circuit House, Sector-19, Gandhinagar"
+    },
+    {
+      "member_no": "1444",
+      "name": "Kumar Dushyant",
+      "mobile": "9408497954",
+      "address": "G-1 Type, 11/1, Sector-20, Gandhinagar"
+    },
+    {
+      "member_no": "1445",
+      "name": "Dr.Pandey Vikant  IAS",
+      "mobile": "8000840000",
+      "address": "K-503,Sector-20, Gandhinagar"
+    },
+    {
+      "member_no": "1446",
+      "name": "Kumar Anil",
+      "mobile": "9013825020",
+      "address": "G Type, 111/1, Sector-20, Gandhinagar"
+    },
+    {
+      "member_no": "1447",
+      "name": "Chaudhari Ishwarbhai Dahyabhai",
+      "mobile": "9979257358",
+      "address": "50/1, G1 Type, Sector-23, Gandhinagar"
+    },
+    {
+      "member_no": "1448",
+      "name": "Vaghela Jaydevsinh Kiritsinh",
+      "mobile": "7990526433",
+      "address": "272/1,GH Type, Sector-19, Gandhinagar"
+    },
+    {
+      "member_no": "1449",
+      "name": "Jebaliya Jayendrabhai Ramkubhai",
+      "mobile": "9723673444",
+      "address": "A-601, SH-7,Royal Streat,P.D.E.V. Road, Koba-Raysan, Gandhinagar"
+    },
+    {
+      "member_no": "1450",
+      "name": "Patel Mayurkumar Sankabhai",
+      "mobile": "9824112206",
+      "address": "303, Block-6, SKVP, Sector-7, Gandhinagar"
+    },
+    {
+      "member_no": "1451",
+      "name": "Shah Asha Rajeev",
+      "mobile": "9428304829",
+      "address": "K-52, Sector-9, Gandhinagar"
+    },
+    {
+      "member_no": "1452",
+      "name": "Gadhvi Yashpaldan Prakashdan",
+      "mobile": "8401011211",
+      "address": "758/2, Sector-5B, Gandhinagar"
+    },
+    {
+      "member_no": "1453",
+      "name": "Bheda Vivek Pravinkumar",
+      "mobile": "9726759548",
+      "address": "526-2,\"G-Type\" Sector-20, Opp. Children University, Gandhinagar"
+    },
+    {
+      "member_no": "1454",
+      "name": "Sangadiya Vijaykumar Girdharlal",
+      "mobile": "9586304960",
+      "address": "283/1, GH Type, Sector-19, Gandhinagar"
+    },
+    {
+      "member_no": "1455",
+      "name": "Patel Alpeshkumar Manilal",
+      "mobile": "9428730662",
+      "address": "E-501,Atishay Shivalay, TP 44, Chandkheda, Ahmedabad"
+    },
+    {
+      "member_no": "1456",
+      "name": "Patel Kiritkumar Vishnubhai",
+      "mobile": "9428050898",
+      "address": "B-103,SAMPAD Residency, Bhat Koteshwar Road, Motera"
+    },
+    {
+      "member_no": "1457",
+      "name": "Pratyush Prabhatkumar Patelia",
+      "mobile": "6900000183",
+      "address": null
+    },
+    {
+      "member_no": "1458",
+      "name": "Dhaneshwar Dhaval Tushar",
+      "mobile": "6900000184",
+      "address": null
+    },
+    {
+      "member_no": "1459",
+      "name": "Suthar Rameshchandra Vitthaldas",
+      "mobile": "6900000185",
+      "address": null
+    },
+    {
+      "member_no": "1460",
+      "name": "Pillai Priya",
+      "mobile": "6900000186",
+      "address": null
+    },
+    {
+      "member_no": "1461",
+      "name": "Dr.Parmar Basil Daniel",
+      "mobile": "6900000187",
+      "address": null
+    },
+    {
+      "member_no": "1462",
+      "name": "Kalor Anjana Sohanbhai",
+      "mobile": "6900000188",
+      "address": null
+    },
+    {
+      "member_no": "1463",
+      "name": "Domadia Hitesh Vrajlal",
+      "mobile": "6900000189",
+      "address": null
+    },
+    {
+      "member_no": "1464",
+      "name": "Thakkar Jatin Natvarlal",
+      "mobile": "6900000190",
+      "address": null
+    },
+    {
+      "member_no": "1465",
+      "name": "Vaghela Ajay",
+      "mobile": "6900000191",
+      "address": null
+    },
+    {
+      "member_no": "1466",
+      "name": "Sarvaiya Govindsinh Dilavarsinh  IFS",
+      "mobile": "6900000192",
+      "address": null
+    },
+    {
+      "member_no": "010",
+      "name": "Shri R.C.Mehta",
+      "mobile": "6900000200",
+      "address": "27, Sumadhur Socy. B.H. Ocean Park, Sattellite Road, Ahmedabad-15"
+    },
+    {
+      "member_no": "011",
+      "name": "Dr. Indubhai M.Dave",
+      "mobile": "8460800563",
+      "address": "98, Shivsajni Socy., Sattellite Road, Ahmedabad- 15"
+    },
+    {
+      "member_no": "013",
+      "name": "Shri Apurva J. Parekh",
+      "mobile": "6900000201",
+      "address": "Plot No.52, Sector-19, Gandhinagar"
+    },
+    {
+      "member_no": "024",
+      "name": "Shri Firej Shapuraji Parekh",
+      "mobile": "9324021048",
+      "address": "Dalal Bulding, Mirzapur Road, Ahmedabad-1"
+    },
+    {
+      "member_no": "025",
+      "name": "Shri B.D.Sharma",
+      "mobile": "6900000206",
+      "address": "Plot no.173, Sector-22, Gandhinagar"
+    },
+    {
+      "member_no": "043",
+      "name": "Shri Sameer S.Parekh",
+      "mobile": "6900000217",
+      "address": "52, Gulmohar, Sector-19, Gandhinagar"
+    },
+    {
+      "member_no": "044",
+      "name": "Shri Jagadish S. Zaveri",
+      "mobile": "6900000218",
+      "address": "Plot No.68, Sector-19, Gandhinagar"
+    },
+    {
+      "member_no": "047",
+      "name": "Shri Nehal R. Zaveri",
+      "mobile": "6900000221",
+      "address": "Plot No.68, Sector-19, Gandhinagar"
+    },
+    {
+      "member_no": "048",
+      "name": "Shri Lalchand Goplani",
+      "mobile": "6900000222",
+      "address": "C-703, Shukan heights near city plus Raysan Gandhinagar"
+    },
+    {
+      "member_no": "054",
+      "name": "Shri Prakash K. Shah",
+      "mobile": "6900000225",
+      "address": "Plot no.60, Sector-19, Gandhinagar"
+    },
+    {
+      "member_no": "060",
+      "name": "Dr. D. K. Mehta",
+      "mobile": "6021192322",
+      "address": "Plot No.21, Sector-19, Gandhinagar"
+    },
+    {
+      "member_no": "064",
+      "name": "Dr. A.B. Vyasa",
+      "mobile": "6900000228",
+      "address": "Plot No.300, Sector-22, Gandhinagar"
+    },
+    {
+      "member_no": "080",
+      "name": "Shri J. J. Sanghadia",
+      "mobile": "8043313232",
+      "address": "Plot no.433/1, Sector-3C, Gandhinagar"
+    },
+    {
+      "member_no": "010",
+      "name": "Uttar Gujarat ViJ. Company  Ltd. (1)",
+      "mobile": "6900000273",
+      "address": null
+    },
+    {
+      "member_no": "011",
+      "name": "Managins Dirction , Guj. Maritime Board (1)",
+      "mobile": "6900000277",
+      "address": null
+    },
+    {
+      "member_no": "013",
+      "name": "Sardar Sarovar Nigam Limited. (1)",
+      "mobile": "6900000285",
+      "address": null
+    },
+    {
+      "member_no": "010",
+      "name": "The Managershri Gujart State petroliyam Corporation Ltd.",
+      "mobile": "6900000298",
+      "address": "GSPC Bhavan"
+    },
+    {
+      "member_no": "011",
+      "name": "Gujarat State Pretonet Ltd.",
+      "mobile": "6900000299",
+      "address": "Sector-11, Gandhinagar"
+    }
+  ]
+}

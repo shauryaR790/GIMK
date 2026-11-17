@@ -4,16 +4,6 @@
   },
   "rewrites": [
     { "source": "/api/:path*", "destination": "/api/index" },
-    { "source": "/", "destination": "/index.html" },
-    { "source": "/menu", "destination": "/index.html" },
-    { "source": "/cart", "destination": "/index.html" },
-    { "source": "/checkout", "destination": "/index.html" },
-    { "source": "/order/:path*", "destination": "/index.html" },
-    { "source": "/qr/:path*", "destination": "/index.html" },
-    { "source": "/register", "destination": "/index.html" },
-    { "source": "/login", "destination": "/index.html" },
-    { "source": "/in/:path*", "destination": "/index.html" },
-    { "source": "/pos", "destination": "/index.html" },
-    { "source": "/pos/:path*", "destination": "/index.html" }
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]
 }

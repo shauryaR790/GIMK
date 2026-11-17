@@ -11,7 +11,7 @@ import {
   isPeopleListPath,
   trainerPathAllowed,
 } from '../staffSession';
-import { ActiveUserSubnav, CommunicationsSubnav } from '../gym/userNav';
+import { ActiveUserSubnav } from '../gym/userNav';
 import { usePos } from '../PosContext';
 
 export type ChromeView = 'list' | 'kanban' | 'activity';
@@ -200,6 +200,7 @@ function controlTitle(pathname: string) {
   if (pathname.includes('/backend/payments')) return 'Payments';
   if (pathname.includes('/backend/preparation')) return 'Activity Schedule';
   if (pathname.includes('/backend/membership-requests')) return 'Active users';
+  if (pathname.includes('/backend/quickplans')) return 'Quick plans';
   if (pathname.includes('/backend/memberships') || pathname.includes('/backend/plans')) return 'Active users';
   if (pathname.includes('/backend/people') || pathname.includes('/backend/visitors') || pathname.includes('/backend/members')) return 'Active users';
   if (pathname.includes('/backend/trainer-requests')) return 'Trainer requests';
@@ -241,7 +242,6 @@ export function OdooBackendLayout() {
   const titleRef = useRef<HTMLDivElement>(null);
   const title = controlTitle(pathname);
   const peopleOn = !trainerDesk && deskLinkActive('/pos/backend/people', pathname);
-  const commsOn = !trainerDesk && deskLinkActive('/pos/backend/communications', pathname);
   const peopleList = isPeopleListPath(pathname);
 
   useEffect(() => {
@@ -357,9 +357,6 @@ export function OdooBackendLayout() {
                     <button type="button" role="menuitem" className="o-be-dropdown__item" onClick={() => { setMenuOpen(false); navigate('/pos/backend/people'); }}>
                       Active users
                     </button>
-                    <button type="button" role="menuitem" className="o-be-dropdown__item" onClick={() => { setMenuOpen(false); navigate('/pos/backend/communications'); }}>
-                      Communications
-                    </button>
                     <button type="button" role="menuitem" className="o-be-dropdown__item" onClick={() => { setMenuOpen(false); navigate('/pos/backend/notifications'); }}>
                       Notifications
                     </button>
@@ -387,7 +384,7 @@ export function OdooBackendLayout() {
           {pathname.includes('/backend/preparation') ? (
             <button type="button" className="o-prep-new" onClick={() => navigate('/pos/prep')}>New</button>
           ) : null}
-          {peopleOn ? <ActiveUserSubnav /> : commsOn ? <CommunicationsSubnav /> : <div className="o-be-control__title">{title}</div>}
+          {peopleOn ? <ActiveUserSubnav /> : <div className="o-be-control__title">{title}</div>}
           <div className="o-be-title-menu" ref={titleRef}>
             <button
               type="button"

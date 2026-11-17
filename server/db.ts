@@ -340,6 +340,8 @@ CREATE TABLE IF NOT EXISTS table_geometry (
   addColumn(database, 'customers', 'membership_status', "TEXT NOT NULL DEFAULT 'PENDING'");
   addColumn(database, 'customers', 'plan_id', 'TEXT');
   addColumn(database, 'customers', 'membership_expires_at', 'TEXT');
+  addColumn(database, 'membership_plans', 'admission_fee', 'INTEGER NOT NULL DEFAULT 0');
+  addColumn(database, 'membership_plans', 'deposit_fee', 'INTEGER NOT NULL DEFAULT 0');
   addColumn(database, 'customers', 'photo_url', "TEXT NOT NULL DEFAULT ''");
   addColumn(database, 'customers', 'emergency_contact', "TEXT NOT NULL DEFAULT ''");
   addColumn(database, 'customers', 'notify_prefs', "TEXT NOT NULL DEFAULT 'sms,email'");
@@ -379,6 +381,8 @@ CREATE TABLE IF NOT EXISTS membership_plans (
   name TEXT NOT NULL,
   duration_days INTEGER NOT NULL,
   price INTEGER NOT NULL,
+  admission_fee INTEGER NOT NULL DEFAULT 0,
+  deposit_fee INTEGER NOT NULL DEFAULT 0,
   description TEXT NOT NULL DEFAULT '',
   facility_access TEXT NOT NULL DEFAULT 'ALL',
   booking_privileges TEXT NOT NULL DEFAULT '',
@@ -767,6 +771,35 @@ CREATE UNIQUE INDEX IF NOT EXISTS idx_wa_webhook_dedupe ON whatsapp_webhook_even
   addColumn(database, 'whatsapp_templates', 'meta_id', "TEXT NOT NULL DEFAULT ''");
   addColumn(database, 'whatsapp_webhook_events', 'field', "TEXT NOT NULL DEFAULT ''");
   addColumn(database, 'whatsapp_webhook_events', 'event_key', "TEXT NOT NULL DEFAULT ''");
+  database.exec(`
+CREATE TABLE IF NOT EXISTS member_register_meta (
+  customer_id TEXT PRIMARY KEY,
+  cafe_id TEXT NOT NULL,
+  member_no TEXT NOT NULL,
+  due_month INTEGER,
+  start_year INTEGER,
+  next_due_year INTEGER,
+  source_page INTEGER,
+  scan_status TEXT NOT NULL DEFAULT '',
+  updated_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_register_meta_no ON member_register_meta(member_no);
+CREATE TABLE IF NOT EXISTS member_register_payments (
+  id TEXT PRIMARY KEY,
+  cafe_id TEXT NOT NULL,
+  customer_id TEXT NOT NULL,
+  member_no TEXT NOT NULL,
+  year INTEGER NOT NULL,
+  due_month INTEGER,
+  paid_month INTEGER,
+  amount INTEGER,
+  paid INTEGER NOT NULL DEFAULT 0,
+  payment_date TEXT NOT NULL DEFAULT '',
+  source_page INTEGER,
+  UNIQUE(customer_id, year)
+);
+CREATE INDEX IF NOT EXISTS idx_register_pay_customer ON member_register_payments(customer_id);
+`);
   const userVersion = (database.prepare('PRAGMA user_version').get() as { user_version: number }).user_version;
   if (userVersion < 2) {
     database.exec('UPDATE orders SET customer_id = NULL');

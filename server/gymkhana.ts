@@ -14,6 +14,7 @@ import { normalizeSlots, slotLabel, slotsBetween, summarizeSlots } from '../shar
 import { TASK_CATEGORIES, TASK_PRIORITIES } from '../shared/maintenance';
 import * as comms from './comms';
 import officialRoster from './roster/members-roster-2013.json';
+import registerLedger from './roster/register-ledger.json';
 
 export const STAFF_ROLES = [
   'SUPER_ADMIN',
@@ -146,6 +147,8 @@ type PlanRow = {
   name: string;
   duration_days: number;
   price: number;
+  admission_fee: number;
+  deposit_fee: number;
   description: string;
   facility_access: string;
   booking_privileges: string;
@@ -162,6 +165,8 @@ function mapPlan(row: PlanRow) {
     name: row.name,
     durationDays: row.duration_days,
     price: row.price,
+    admissionFee: row.admission_fee ?? 0,
+    depositFee: row.deposit_fee ?? 0,
     description: row.description,
     facilityAccess: row.facility_access,
     bookingPrivileges: row.booking_privileges,
@@ -290,7 +295,7 @@ export function listMembers(filter = 'all', query = '', extra: { sport?: string;
      LEFT JOIN membership_plans p ON p.id = c.plan_id
      LEFT JOIN trainers t ON t.id = c.coach_id
      WHERE c.cafe_id = ? AND (c.member_code != '' OR IFNULL(c.access_interest, '') != '')
-     ORDER BY c.name`,
+     ORDER BY CAST(REPLACE(REPLACE(c.member_code, 'GK', ''), 'VK', '') AS INTEGER), c.name`,
     [CAFE_ID],
   );
   const needle = query.trim().toLowerCase();
@@ -450,15 +455,62 @@ export function memberProfile(customerId: string) {
   const bookingMinutes = (bookings as { start_at: string; end_at: string; status: string }[])
     .filter((row) => row.status !== 'CANCELLED' && row.status !== 'NO_SHOW')
     .reduce((sum, row) => sum + Math.max(0, Math.round((new Date(row.end_at).getTime() - new Date(row.start_at).getTime()) / 60000)), 0);
+  const registerMeta = get<{
+    member_no: string;
+    due_month: number | null;
+    start_year: number | null;
+    next_due_year: number | null;
+    source_page: number | null;
+    scan_status: string;
+  }>(
+    `SELECT member_no, due_month, start_year, next_due_year, source_page, scan_status
+     FROM member_register_meta WHERE customer_id = ?`,
+    [customerId],
+  );
+  const registerPayments = all<{
+    year: number;
+    due_month: number | null;
+    paid_month: number | null;
+    amount: number | null;
+    paid: number;
+    payment_date: string;
+    source_page: number | null;
+  }>(
+    `SELECT year, due_month, paid_month, amount, paid, payment_date, source_page
+     FROM member_register_payments WHERE customer_id = ? ORDER BY year ASC`,
+    [customerId],
+  );
+  const monthLabel = (value: number | null | undefined) => {
+    if (!value || value < 1 || value > 12) return '';
+    return ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][value - 1];
+  };
   return {
     member: {
       ...member,
       startsAt,
       expiresAt,
       activities,
+      registerNo: registerMeta?.member_no || '',
+      registerDueMonth: registerMeta?.due_month ?? null,
+      registerDueMonthLabel: monthLabel(registerMeta?.due_month),
+      registerStartYear: registerMeta?.start_year ?? null,
+      registerNextDueYear: registerMeta?.next_due_year ?? null,
+      registerPage: registerMeta?.source_page ?? null,
+      registerStatus: registerMeta?.scan_status || '',
     },
     bookings,
     payments,
+    registerPayments: registerPayments.map((row) => ({
+      year: row.year,
+      dueMonth: row.due_month,
+      dueMonthLabel: monthLabel(row.due_month),
+      paidMonth: row.paid_month,
+      paidMonthLabel: monthLabel(row.paid_month),
+      amount: row.amount,
+      paid: Boolean(row.paid),
+      paymentDate: row.payment_date || '',
+      sourcePage: row.source_page,
+    })),
     checkIns,
     upcoming,
     outstanding: dues,
@@ -850,6 +902,113 @@ function importOfficialRoster() {
   });
   audit('Roster import', 'IMPORT_ROSTER', 'member', CAFE_ID, `${created} created · ${updated} refreshed · ${rows.length} total`);
   return { created, updated, total: rows.length };
+}
+
+type RegisterLedgerYear = {
+  year: number;
+  due_month?: number | null;
+  paid_month?: number | null;
+  amount?: number | null;
+  paid?: boolean;
+  payment_date?: string;
+};
+
+type RegisterLedgerMember = {
+  member_no: string;
+  gr: string;
+  name?: string;
+  mobile?: string;
+  source?: string;
+  member_type?: string;
+  due_month?: number | null;
+  start_year?: number | null;
+  next_due_year?: number | null;
+  source_page?: number | null;
+  status: string;
+  years: RegisterLedgerYear[];
+};
+
+function importRegisterLedger() {
+  const ledger = registerLedger as { members?: RegisterLedgerMember[] };
+  const rows = ledger.members ?? [];
+  if (!rows.length) return { linked: 0, years: 0, pending: 0, missing: 0 };
+  let linked = 0;
+  let years = 0;
+  let pending = 0;
+  let missing = 0;
+  const stamp = nowIso();
+  tx(() => {
+    run('DELETE FROM member_register_payments WHERE cafe_id = ?', [CAFE_ID]);
+    run('DELETE FROM member_register_meta WHERE cafe_id = ?', [CAFE_ID]);
+    for (const row of rows) {
+      const gr = String(row.gr || '').replace(/^0+/, '') || '0';
+      if (gr === '0') continue;
+      const mobile = digits(row.mobile || '');
+      const customer = mobile
+        ? get<{ id: string; tags: string }>('SELECT id, tags FROM customers WHERE cafe_id = ? AND mobile = ?', [CAFE_ID, mobile])
+        : get<{ id: string; tags: string }>(
+          `SELECT id, tags FROM customers WHERE cafe_id = ? AND govt_id_label = ? AND name = ?`,
+          [CAFE_ID, `Roster Gr.${gr}`, String(row.name || '').trim()],
+        );
+      if (!customer) {
+        missing += 1;
+        continue;
+      }
+      linked += 1;
+      const status = String(row.status || '').trim() || 'missing';
+      if (status === 'review_pending') pending += 1;
+      run(
+        `INSERT INTO member_register_meta (customer_id, cafe_id, member_no, due_month, start_year, next_due_year, source_page, scan_status, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [
+          customer.id,
+          CAFE_ID,
+          String(row.member_no || gr).padStart(3, '0'),
+          row.due_month ?? null,
+          row.start_year ?? null,
+          row.next_due_year ?? null,
+          row.source_page ?? null,
+          status,
+          stamp,
+        ],
+      );
+      const tags = String(customer.tags || '');
+      const nextTags = status === 'review_pending'
+        ? (tags.includes('review_pending') ? tags : [tags, 'review_pending'].filter(Boolean).join(','))
+        : tags
+          .split(',')
+          .map((part) => part.trim())
+          .filter((part) => part && part !== 'review_pending')
+          .join(',');
+      if (nextTags !== tags) {
+        run('UPDATE customers SET tags = ? WHERE id = ?', [nextTags, customer.id]);
+      }
+      for (const yearRow of row.years || []) {
+        if (!yearRow?.year) continue;
+        years += 1;
+        run(
+          `INSERT OR REPLACE INTO member_register_payments
+           (id, cafe_id, customer_id, member_no, year, due_month, paid_month, amount, paid, payment_date, source_page)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          [
+            `regpay_${customer.id}_${yearRow.year}`,
+            CAFE_ID,
+            customer.id,
+            String(row.member_no || gr).padStart(3, '0'),
+            yearRow.year,
+            yearRow.due_month ?? row.due_month ?? null,
+            yearRow.paid_month ?? null,
+            yearRow.amount ?? null,
+            yearRow.paid ? 1 : 0,
+            String(yearRow.payment_date || ''),
+            row.source_page ?? null,
+          ],
+        );
+      }
+    }
+  });
+  audit('Register ledger', 'IMPORT_REGISTER', 'member', CAFE_ID, `${linked} linked · ${years} years · ${pending} pending`);
+  return { linked, years, pending, missing };
 }
 
 export function setMembershipStatus(customerId: string, status: 'ACTIVE' | 'SUSPENDED' | 'FROZEN' | 'PENDING', actor: string, freezeDays = 0) {
@@ -1260,6 +1419,8 @@ export function savePlan(input: {
   name: string;
   durationDays: number;
   price: number;
+  admissionFee?: number;
+  depositFee?: number;
   description?: string;
   facilityAccess?: string;
   bookingPrivileges?: string;
@@ -1273,10 +1434,14 @@ export function savePlan(input: {
   const current = input.id ? get('SELECT id FROM membership_plans WHERE id = ? AND cafe_id = ?', [input.id, CAFE_ID]) : null;
   if (input.id && !current) throw new AppError(404, 'PLAN', 'Plan not found.');
   if (!input.name.trim() || input.durationDays < 1 || input.price < 0) throw new AppError(400, 'PLAN', 'Name, duration, and price are required.');
+  const admissionFee = Math.max(0, Math.round(Number(input.admissionFee ?? 0) || 0));
+  const depositFee = Math.max(0, Math.round(Number(input.depositFee ?? 0) || 0));
   const values = [
     input.name.trim(),
     input.durationDays,
     input.price,
+    admissionFee,
+    depositFee,
     input.description?.trim() ?? '',
     input.facilityAccess?.trim() || 'ALL',
     input.bookingPrivileges?.trim() ?? '',
@@ -1289,13 +1454,13 @@ export function savePlan(input: {
   ];
   if (!current) {
     run(
-      `INSERT INTO membership_plans (id, cafe_id, name, duration_days, price, description, facility_access, booking_privileges, discount_bps, guest_passes, renewal_days, freeze_days, is_active, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO membership_plans (id, cafe_id, name, duration_days, price, admission_fee, deposit_fee, description, facility_access, booking_privileges, discount_bps, guest_passes, renewal_days, freeze_days, is_active, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [id, CAFE_ID, ...values],
     );
   } else {
     run(
-      `UPDATE membership_plans SET name = ?, duration_days = ?, price = ?, description = ?, facility_access = ?, booking_privileges = ?, discount_bps = ?, guest_passes = ?, renewal_days = ?, freeze_days = ?, is_active = ?, updated_at = ? WHERE id = ?`,
+      `UPDATE membership_plans SET name = ?, duration_days = ?, price = ?, admission_fee = ?, deposit_fee = ?, description = ?, facility_access = ?, booking_privileges = ?, discount_bps = ?, guest_passes = ?, renewal_days = ?, freeze_days = ?, is_active = ?, updated_at = ? WHERE id = ?`,
       [...values, id],
     );
   }
@@ -1672,7 +1837,7 @@ function seedDemoPeople() {
   const last = ['Sharma', 'Patel', 'Nair', 'Khan', 'Iyer', 'Reddy', 'Mehta', 'Singh', 'Joshi', 'Kapoor', 'Desai', 'Banerjee', 'Malhotra', 'Pillai', 'Chowdhury', 'Bose', 'Gill', 'Kulkarni', 'Menon', 'Das'];
   const cities = ['Ahmedabad', 'Bengaluru', 'Chennai', 'Delhi', 'Hyderabad', 'Jaipur', 'Kolkata', 'Mumbai', 'Pune', 'Surat'];
   const sports = [...SIGNUP_ACTIVITIES];
-  const planIds = ['plan_monthly', 'plan_quarterly', 'plan_annual', 'plan_student', 'plan_family', 'plan_premium'] as const;
+  const planIds = ['plan_annual', 'plan_private', 'plan_staff_family', 'plan_life'] as const;
   const courts: Record<string, string> = {
     Badminton: 'Badminton Court 1',
     Basketball: 'Basketball C1',
@@ -2681,7 +2846,7 @@ export function approveJoinRequest(id: string, method: string | undefined, actor
   if (!row.plan_id) {
     if (trainerSimple) {
       const fallback = get<{ id: string; price: number }>('SELECT id, price FROM membership_plans WHERE cafe_id = ? AND is_active = 1 ORDER BY duration_days ASC, price ASC LIMIT 1', [CAFE_ID])
-        ?? get<{ id: string; price: number }>('SELECT id, price FROM membership_plans WHERE id = ?', ['plan_monthly']);
+        ?? get<{ id: string; price: number }>('SELECT id, price FROM membership_plans WHERE id = ?', ['plan_annual']);
       if (!fallback) throw new AppError(400, 'PLAN', 'No membership plan is set up yet.');
       run(`UPDATE join_requests SET plan_id = ?, amount = ?, updated_at = ? WHERE id = ?`, [fallback.id, fallback.price, nowIso(), id]);
       row = joinRow(id);
@@ -2847,19 +3012,16 @@ export function seedGymkhana() {
   run(`UPDATE check_ins SET facility_name = 'Football C1' WHERE facility_name = 'Football Ground'`);
   run(`UPDATE check_ins SET facility_name = 'Swimming C1' WHERE facility_name = 'Swimming Pool'`);
   const plans = [
-    ['plan_monthly', 'Monthly', 30, 2500, 'Court and gym access for 30 days.', 500, 1, 0],
-    ['plan_quarterly', 'Quarterly', 90, 6500, 'Three months of member pricing.', 800, 2, 7],
-    ['plan_annual', 'Annual', 365, 18000, 'Full-year access and guest passes.', 1000, 6, 30],
-    ['plan_student', 'Student', 30, 1500, 'Student rate with a valid ID check at the desk.', 500, 0, 0],
-    ['plan_family', 'Family', 365, 32000, 'Two adults and two children on one plan.', 1000, 4, 14],
-    ['plan_premium', 'Premium', 365, 42000, 'Priority booking and coaching discount.', 1500, 8, 30],
-    ['plan_life', 'Life', 36500, 0, 'Life membership from the club member roll.', 1500, 8, 60],
+    ['plan_annual', 'Government employee', 365, 2000, 5000, 5000, 'Govt employees: ₹5,000 admission + ₹5,000 deposit + ₹2,000 yearly.', 1000, 6, 30],
+    ['plan_private', 'Private member', 365, 15000, 100000, 100000, 'Private members: ₹1,00,000 admission + ₹1,00,000 deposit + ₹15,000 yearly.', 1000, 6, 30],
+    ['plan_staff_family', 'Staff family', 365, 5000, 10000, 10000, 'Family members of staff: ₹10,000 admission + ₹10,000 deposit + ₹5,000 yearly.', 1000, 4, 14],
+    ['plan_life', 'Life', 36500, 0, 0, 0, 'Life membership from the club member roll.', 1500, 8, 60],
   ] as const;
-  for (const [id, name, days, price, description, discount, guests, freeze] of plans) {
+  for (const [id, name, days, price, admission, deposit, description, discount, guests, freeze] of plans) {
     run(
-      `INSERT OR IGNORE INTO membership_plans (id, cafe_id, name, duration_days, price, description, facility_access, booking_privileges, discount_bps, guest_passes, renewal_days, freeze_days, is_active, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, 'ALL', 'Member pricing on facilities', ?, ?, 7, ?, 1, ?)`,
-      [id, CAFE_ID, name, days, price, description, discount, guests, freeze, nowIso()],
+      `INSERT OR IGNORE INTO membership_plans (id, cafe_id, name, duration_days, price, admission_fee, deposit_fee, description, facility_access, booking_privileges, discount_bps, guest_passes, renewal_days, freeze_days, is_active, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'ALL', 'Member pricing on facilities', ?, ?, 7, ?, 1, ?)`,
+      [id, CAFE_ID, name, days, price, admission, deposit, description, discount, guests, freeze, nowIso()],
     );
   }
   const categories: [string, string, number][] = [
@@ -2954,6 +3116,47 @@ export function seedGymkhana() {
     importOfficialRoster();
     run('INSERT OR IGNORE INTO seed_marks (id, created_at) VALUES (?, ?)', ['roster_import_2013_v4', nowIso()]);
   }
+  if (!get<{ id: string }>('SELECT id FROM seed_marks WHERE id = ?', ['register_ledger_v2'])) {
+    importRegisterLedger();
+    run('INSERT OR IGNORE INTO seed_marks (id, created_at) VALUES (?, ?)', ['register_ledger_v2', nowIso()]);
+  }
+  seedOnce('gymkhana_fee_plans_v3', () => {
+    const keep = new Set(['plan_annual', 'plan_private', 'plan_staff_family', 'plan_life']);
+    const feePlans: Array<[string, string, number, number, number, number, string, number, number, number, number]> = [
+      ['plan_annual', 'Government employee', 365, 2000, 5000, 5000, 'Govt employees: ₹5,000 admission + ₹5,000 deposit + ₹2,000 yearly.', 1000, 6, 30, 1],
+      ['plan_private', 'Private member', 365, 15000, 100000, 100000, 'Private members: ₹1,00,000 admission + ₹1,00,000 deposit + ₹15,000 yearly.', 1000, 6, 30, 1],
+      ['plan_staff_family', 'Staff family', 365, 5000, 10000, 10000, 'Family members of staff: ₹10,000 admission + ₹10,000 deposit + ₹5,000 yearly.', 1000, 4, 14, 1],
+      ['plan_life', 'Life', 36500, 0, 0, 0, 'Life membership from the club member roll.', 1500, 8, 60, 1],
+    ];
+    for (const [id, name, days, price, admission, deposit, description, discount, guests, freeze, active] of feePlans) {
+      run(
+        `INSERT INTO membership_plans (id, cafe_id, name, duration_days, price, admission_fee, deposit_fee, description, facility_access, booking_privileges, discount_bps, guest_passes, renewal_days, freeze_days, is_active, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'ALL', 'Member pricing on facilities', ?, ?, 7, ?, ?, ?)
+         ON CONFLICT(id) DO UPDATE SET
+           name = excluded.name,
+           duration_days = excluded.duration_days,
+           price = excluded.price,
+           admission_fee = excluded.admission_fee,
+           deposit_fee = excluded.deposit_fee,
+           description = excluded.description,
+           discount_bps = excluded.discount_bps,
+           guest_passes = excluded.guest_passes,
+           freeze_days = excluded.freeze_days,
+           is_active = excluded.is_active,
+           updated_at = excluded.updated_at`,
+        [id, CAFE_ID, name, days, price, admission, deposit, description, discount, guests, freeze, active, nowIso()],
+      );
+    }
+    const extras = all<{ id: string }>('SELECT id FROM membership_plans WHERE cafe_id = ?', [CAFE_ID])
+      .map((row) => row.id)
+      .filter((id) => !keep.has(id));
+    for (const id of extras) {
+      run(`UPDATE customers SET plan_id = 'plan_annual' WHERE cafe_id = ? AND plan_id = ?`, [CAFE_ID, id]);
+      run(`UPDATE memberships SET plan_id = 'plan_annual' WHERE cafe_id = ? AND plan_id = ?`, [CAFE_ID, id]);
+      run(`DELETE FROM menu_items WHERE id = ?`, [`gym_item_plan_${id}`]);
+      run(`DELETE FROM membership_plans WHERE id = ? AND cafe_id = ?`, [id, CAFE_ID]);
+    }
+  });
   if (!wantDemoSeed()) return;
   const demo = get<{ id: string }>('SELECT id FROM customers WHERE cafe_id = ? AND mobile = ?', [CAFE_ID, '9811111111']);
   if (!demo) {
@@ -2979,10 +3182,10 @@ export function seedGymkhana() {
       [id, CAFE_ID, name, mobile, nowIso(), email, code, access, govt, coach],
     );
   }
-  if (get("SELECT id FROM customers WHERE id = 'visitor_rahul' AND membership_status != 'ACTIVE'")) assignPlan('visitor_rahul', 'plan_monthly', 'seed');
-  if (get("SELECT id FROM customers WHERE id = 'visitor_meera' AND membership_status != 'ACTIVE'")) assignPlan('visitor_meera', 'plan_monthly', 'seed');
-  if (get("SELECT id FROM customers WHERE id = 'visitor_kabir' AND membership_status != 'ACTIVE'")) assignPlan('visitor_kabir', 'plan_quarterly', 'seed');
-  if (get("SELECT id FROM customers WHERE id = 'visitor_leela' AND membership_status != 'ACTIVE'")) assignPlan('visitor_leela', 'plan_student', 'seed');
+  if (get("SELECT id FROM customers WHERE id = 'visitor_rahul' AND membership_status != 'ACTIVE'")) assignPlan('visitor_rahul', 'plan_annual', 'seed');
+  if (get("SELECT id FROM customers WHERE id = 'visitor_meera' AND membership_status != 'ACTIVE'")) assignPlan('visitor_meera', 'plan_staff_family', 'seed');
+  if (get("SELECT id FROM customers WHERE id = 'visitor_kabir' AND membership_status != 'ACTIVE'")) assignPlan('visitor_kabir', 'plan_private', 'seed');
+  if (get("SELECT id FROM customers WHERE id = 'visitor_leela' AND membership_status != 'ACTIVE'")) assignPlan('visitor_leela', 'plan_annual', 'seed');
   const day = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
   const evening = new Date(`${day}T18:00:00+05:30`).toISOString();
   const eveningEnd = new Date(`${day}T19:00:00+05:30`).toISOString();
@@ -3232,7 +3435,7 @@ export function clearOperationalData() {
 
 function repairMemberAccess() {
   if (!wantDemoSeed()) return;
-  const planIds = ['plan_monthly', 'plan_quarterly', 'plan_annual', 'plan_student', 'plan_family', 'plan_premium'] as const;
+  const planIds = ['plan_annual', 'plan_private', 'plan_staff_family', 'plan_life'] as const;
   const pendingDemo = all<{ id: string }>(
     `SELECT id FROM customers WHERE cafe_id = ? AND id LIKE 'demo_mem_%' AND (membership_status = 'PENDING' OR IFNULL(plan_id, '') = '')`,
     [CAFE_ID],
@@ -3252,10 +3455,10 @@ function repairMemberAccess() {
     );
   });
   const named: [string, string][] = [
-    ['visitor_rahul', 'plan_monthly'],
-    ['visitor_kabir', 'plan_quarterly'],
-    ['visitor_meera', 'plan_monthly'],
-    ['visitor_leela', 'plan_student'],
+    ['visitor_rahul', 'plan_annual'],
+    ['visitor_kabir', 'plan_private'],
+    ['visitor_meera', 'plan_staff_family'],
+    ['visitor_leela', 'plan_annual'],
     ['member_demo', 'plan_annual'],
   ];
   for (const [id, planId] of named) {
@@ -3263,7 +3466,7 @@ function repairMemberAccess() {
     if (row && row.membership_status !== 'ACTIVE') assignPlan(id, planId, 'seed');
   }
   const gate = get<{ id: string; membership_status: string }>("SELECT id, membership_status FROM customers WHERE cafe_id = ? AND name = 'Gate Scan'", [CAFE_ID]);
-  if (gate && gate.membership_status !== 'ACTIVE') assignPlan(gate.id, 'plan_monthly', 'seed');
+  if (gate && gate.membership_status !== 'ACTIVE') assignPlan(gate.id, 'plan_annual', 'seed');
   const open = all<{ id: string; customer_id: string }>(
     'SELECT id, customer_id FROM check_ins WHERE cafe_id = ? AND checked_out_at IS NULL AND customer_id IS NOT NULL',
     [CAFE_ID],
@@ -3305,7 +3508,7 @@ function seedClubDeskSales() {
     ['sale_demo_t08', 0, 11, 5, 'Leela Nair', '9811111115', 'gym_item_fac_pool', 'CASH', 'BOOKING:book_demo_pool'],
     ['sale_demo_t09', 0, 12, 15, 'Walk-in', '9820000101', 'gym_item_fac_basketball', '', ''],
     ['sale_demo_t10', 0, 16, 10, 'Kabir Das', '9811111114', 'gym_item_fac_football', 'CARD', 'BOOKING:book_demo_football'],
-    ['sale_demo_t11', 0, 16, 42, 'Meera Shah', '9811111113', 'gym_item_plan_plan_monthly', 'UPI', 'MEMBERSHIP:plan_monthly'],
+    ['sale_demo_t11', 0, 16, 42, 'Meera Shah', '9811111113', 'gym_item_plan_plan_staff_family', 'UPI', 'MEMBERSHIP:plan_staff_family'],
     ['sale_demo_t12', 0, 17, 20, 'Rahul Iyer', '9811111112', 'gym_item_shirt', 'CASH', ''],
     ['sale_demo_t13', 0, 18, 5, 'Asha Menon', '9811111111', 'gym_item_fac_badminton', 'UPI', 'BOOKING:book_demo_badminton'],
     ['sale_demo_d1a', 1, 7, 20, 'Meera Shah', '9811111113', 'gym_item_fac_tennis', 'UPI', 'BOOKING:book_demo_yday_tennis'],
@@ -3314,7 +3517,7 @@ function seedClubDeskSales() {
     ['sale_demo_d2a', 2, 8, 0, 'Leela Nair', '9811111115', 'gym_item_fac_pool', 'UPI', ''],
     ['sale_demo_d2b', 2, 17, 30, 'Kabir Das', '9811111114', 'gym_item_coaching', 'UPI', ''],
     ['sale_demo_d2c', 2, 18, 45, 'Rahul Iyer', '9811111112', 'gym_item_racket', 'CASH', ''],
-    ['sale_demo_d3a', 3, 7, 30, 'Asha Menon', '9811111111', 'gym_item_plan_plan_quarterly', 'CARD', 'MEMBERSHIP:plan_quarterly'],
+    ['sale_demo_d3a', 3, 7, 30, 'Asha Menon', '9811111111', 'gym_item_plan_plan_private', 'CARD', 'MEMBERSHIP:plan_private'],
     ['sale_demo_d3b', 3, 9, 15, 'Meera Shah', '9811111113', 'gym_item_fac_tennis', 'UPI', ''],
     ['sale_demo_d3c', 3, 16, 0, 'Walk-in', '9820000102', 'gym_item_day_pass', 'CASH', ''],
     ['sale_demo_d4a', 4, 8, 10, 'Leela Nair', '9811111115', 'gym_item_class', 'UPI', ''],
@@ -3326,7 +3529,7 @@ function seedClubDeskSales() {
     ['sale_demo_d8a', 8, 10, 0, 'Kabir Das', '9811111114', 'gym_item_plan_plan_annual', 'UPI', 'MEMBERSHIP:plan_annual'],
     ['sale_demo_d10a', 10, 8, 30, 'Asha Menon', '9811111111', 'gym_item_fac_badminton', 'CASH', ''],
     ['sale_demo_d12a', 12, 16, 15, 'Rahul Iyer', '9811111112', 'gym_item_racket', 'UPI', ''],
-    ['sale_demo_d14a', 14, 7, 0, 'Meera Shah', '9811111113', 'gym_item_plan_plan_monthly', 'CARD', 'MEMBERSHIP:plan_monthly'],
+    ['sale_demo_d14a', 14, 7, 0, 'Meera Shah', '9811111113', 'gym_item_plan_plan_staff_family', 'CARD', 'MEMBERSHIP:plan_staff_family'],
     ['sale_demo_d18a', 18, 9, 40, 'Leela Nair', '9811111115', 'gym_item_class', 'UPI', ''],
     ['sale_demo_d21a', 21, 11, 10, 'Kabir Das', '9811111114', 'gym_item_fac_basketball', 'CASH', ''],
     ['sale_demo_d24a', 24, 18, 0, 'Asha Menon', '9811111111', 'gym_item_shirt', 'UPI', ''],

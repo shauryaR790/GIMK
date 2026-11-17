@@ -4,7 +4,7 @@ import { api } from '../../../lib/api';
 import { pushToast } from '../../../components/Toast';
 import { CashInOutModal } from './CashInOutModal';
 import { ClosingControlModal } from './ClosingControlModal';
-import { FoHBurgerMenu, readFoHDark } from './FoHBurgerMenu';
+import { FoHBurgerMenu } from './FoHBurgerMenu';
 import { usePos } from '../PosContext';
 
 function SearchIcon() {
@@ -45,7 +45,7 @@ export function OdooFoHLayout() {
   const initial = (pos.user?.name ?? 'S').trim().charAt(0).toUpperCase() || 'S';
 
   useEffect(() => {
-    document.documentElement.classList.toggle('o-foh-dark', readFoHDark());
+    document.documentElement.classList.remove('o-foh-dark');
     return () => document.documentElement.classList.remove('o-foh-dark');
   }, []);
 

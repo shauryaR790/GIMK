@@ -13,7 +13,7 @@ export const EMPLOYEE_LINKS = [
   { to: '/pos', label: 'Dashboard', end: true },
   { to: '/pos/backend/bookings', label: 'Bookings' },
   { to: '/pos/backend/people', label: 'Active users' },
-  { to: '/pos/backend/communications', label: 'Communications' },
+  { to: '/pos/backend/quickplans', label: 'Quick plans' },
   { to: '/pos/backend/shift', label: 'Shift' },
   { to: '/pos/backend/facilities', label: 'Activities' },
   { to: '/pos/backend/maintenance', label: 'Maintenance' },
@@ -48,31 +48,8 @@ export const ACTIVE_USER_TABS = [
 export function peopleTabId(pathname: string, tab: string | null) {
   if (pathname.includes('/membership-requests')) return 'requests';
   if (pathname.includes('/plans') && !pathname.includes('/people')) return 'plans';
+  if (tab === 'review') return 'all';
   return tab || 'all';
-}
-
-export const COMMUNICATIONS_TABS = [
-  { id: 'overview', label: 'Overview', to: '/pos/backend/communications' },
-  { id: 'demo', label: 'App Review demo', to: '/pos/backend/communications/demo' },
-  { id: 'compose', label: 'Compose', to: '/pos/backend/communications/compose' },
-  { id: 'audience', label: 'Active members', to: '/pos/backend/communications/audience' },
-  { id: 'automations', label: 'Automations', to: '/pos/backend/communications/automations' },
-  { id: 'templates', label: 'Templates', to: '/pos/backend/communications/templates' },
-  { id: 'history', label: 'History', to: '/pos/backend/communications/history' },
-  { id: 'reports', label: 'Reports', to: '/pos/backend/communications/reports' },
-  { id: 'settings', label: 'Settings', to: '/pos/backend/communications/settings' },
-] as const;
-
-export function communicationsTabId(pathname: string) {
-  if (pathname.includes('/communications/demo')) return 'demo';
-  if (pathname.includes('/communications/compose')) return 'compose';
-  if (pathname.includes('/communications/audience')) return 'audience';
-  if (pathname.includes('/communications/automations')) return 'automations';
-  if (pathname.includes('/communications/templates')) return 'templates';
-  if (pathname.includes('/communications/history')) return 'history';
-  if (pathname.includes('/communications/reports')) return 'reports';
-  if (pathname.includes('/communications/settings')) return 'settings';
-  return 'overview';
 }
 
 export function deskModeFromRole(role: string | null | undefined): DeskMode {
@@ -162,9 +139,6 @@ export function deskLinkActive(to: string, pathname: string, end = false) {
     return pathname.startsWith('/pos/backend/classes')
       || pathname.startsWith('/pos/backend/trainers')
       || pathname.startsWith('/pos/backend/participants');
-  }
-  if (to === '/pos/backend/communications') {
-    return pathname.startsWith('/pos/backend/communications');
   }
   if (to === '/pos/backend/trainer-requests') {
     return pathname.startsWith('/pos/backend/trainer-requests');

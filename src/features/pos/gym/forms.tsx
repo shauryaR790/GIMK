@@ -26,7 +26,7 @@ import {
 } from './record';
 
 type Trainer = { id: string; name: string; phone: string; email: string; specialization: string; availability: string; isActive?: boolean; freeSlots?: string[] };
-type Plan = { id: string; name: string; durationDays: number; price: number; description: string; facilityAccess: string; bookingPrivileges: string; discountBps: number; guestPasses: number; renewalDays: number; freezeDays: number; isActive: boolean };
+type Plan = { id: string; name: string; durationDays: number; price: number; admissionFee?: number; depositFee?: number; description: string; facilityAccess: string; bookingPrivileges: string; discountBps: number; guestPasses: number; renewalDays: number; freezeDays: number; isActive: boolean };
 type Facility = {
   id: string;
   name: string;
@@ -187,9 +187,28 @@ export function VisitorRecordPage() {
   const [waConsent, setWaConsent] = useState('UNKNOWN');
   const [waMarketing, setWaMarketing] = useState('UNKNOWN');
   const [profile, setProfile] = useState<{
-    member: Member;
+    member: Member & {
+      registerNo?: string;
+      registerDueMonth?: number | null;
+      registerDueMonthLabel?: string;
+      registerStartYear?: number | null;
+      registerNextDueYear?: number | null;
+      registerPage?: number | null;
+      registerStatus?: string;
+    };
     bookings: { id: string; facility: string; start_at: string; status: string; payment_status: string; amount: number }[];
     payments: { id: string; order_number: number; total: number; payment_status: string; created_at: string }[];
+    registerPayments?: {
+      year: number;
+      dueMonth: number | null;
+      dueMonthLabel: string;
+      paidMonth: number | null;
+      paidMonthLabel: string;
+      amount: number | null;
+      paid: boolean;
+      paymentDate: string;
+      sourcePage: number | null;
+    }[];
     checkIns: { id: string; facility_name: string; kind: string; checked_in_at: string; checked_out_at: string | null }[];
     outstanding: number;
     timeUsedMinutes: number;
@@ -205,7 +224,7 @@ export function VisitorRecordPage() {
     const data = await api<NonNullable<typeof profile>>(`/api/gym/members/${id}`);
     setProfile(data);
     setName(data.member.name);
-    setMobile(data.member.mobile);
+    setMobile(/^6900000/.test(String(data.member.mobile || '').replace(/\D/g, '')) ? '' : data.member.mobile);
     setEmail(data.member.email);
     setStreet(data.member.street ?? '');
     setStreet2(data.member.street2 ?? '');
@@ -309,6 +328,9 @@ export function VisitorRecordPage() {
           <Field label="City"><input value={city} aria-label="City" onChange={(event) => setCity(event.target.value)} /></Field>
           <Field label="State"><input value={state} aria-label="State" onChange={(event) => setState(event.target.value)} /></Field>
           <Field label="Member type"><strong>{member?.memberTypeLabel || access || '—'}</strong></Field>
+          <Field label="Register No."><strong>{member?.registerNo || (govt.startsWith('Roster Gr.') ? govt.replace('Roster Gr.', '').padStart(3, '0') : '—')}</strong></Field>
+          <Field label="Due month"><strong>{member?.registerDueMonthLabel || '—'}</strong></Field>
+          <Field label="Register page"><strong>{member?.registerPage ? `Page ${member.registerPage}` : '—'}</strong></Field>
           <Field label="Wants to use"><input value={access} aria-label="Wants to use" placeholder="Badminton courts" onChange={(event) => setAccess(event.target.value)} /></Field>
           <Field label="Trainer"><Dropdown variant="field" label="Trainer" value={coachId} options={trainerOptions(trainers)} onChange={setCoachId} /></Field>
         </>
@@ -333,6 +355,7 @@ export function VisitorRecordPage() {
             />
           </Field>
           <Field label="Membership"><Dropdown variant="field" label="Membership" value={planId} options={planChoices} onChange={setPlanId} /></Field>
+          <Field label="Register scan"><strong>{member?.registerStatus === 'scanned' ? 'From register' : member?.registerStatus === 'review_pending' ? 'Review pending' : member?.registerStatus || '—'}</strong></Field>
           <Field label="Status"><strong>{member ? `${member.isMember ? 'Member' : 'Pending'} · ${member.memberCode}${member.isMember && member.expiresAt ? ` · until ${member.expiresAt.slice(0, 10)}` : ''}` : 'New member'}</strong></Field>
           <Field label="Where now">
             <strong>
@@ -401,7 +424,27 @@ export function VisitorRecordPage() {
         {
           id: 'payments',
           label: 'Payments',
-          content: <TabTable head={['Bill', 'Date', 'Status', 'Total']} empty="No payments yet" rows={(profile?.payments ?? []).map((row) => [`#${row.order_number}`, stamp(row.created_at), row.payment_status, formatINR(row.total)])} />,
+          content: (
+            <>
+              <TabTable
+                head={['Year', 'Due', 'Paid month', 'Date on register', 'Amount', 'Status']}
+                empty={member?.registerStatus === 'review_pending' ? 'Register card marked review pending — no year marks yet' : 'No register payment years yet'}
+                rows={(profile?.registerPayments ?? []).map((row) => [
+                  String(row.year),
+                  row.dueMonthLabel || '—',
+                  row.paid ? (row.paidMonthLabel || 'Paid') : '—',
+                  row.paymentDate || '—',
+                  row.amount != null ? formatINR(row.amount) : '—',
+                  row.paid ? 'Paid' : 'Unpaid',
+                ])}
+              />
+              <TabTable
+                head={['Bill', 'Date', 'Status', 'Total']}
+                empty="No POS bills yet"
+                rows={(profile?.payments ?? []).map((row) => [`#${row.order_number}`, stamp(row.created_at), row.payment_status, formatINR(row.total)])}
+              />
+            </>
+          ),
         },
         {
           id: 'checkins',
@@ -431,8 +474,10 @@ export function PlanRecordPage() {
   const { busy, error, save } = useSaver();
   const [refreshKey, setRefreshKey] = useState(0);
   const [name, setName] = useState('');
-  const [days, setDays] = useState('30');
+  const [days, setDays] = useState('365');
   const [price, setPrice] = useState('0');
+  const [admission, setAdmission] = useState('0');
+  const [deposit, setDeposit] = useState('0');
   const [discount, setDiscount] = useState('0');
   const [guests, setGuests] = useState('0');
   const [freeze, setFreeze] = useState('0');
@@ -454,6 +499,8 @@ export function PlanRecordPage() {
     setName(plan.name);
     setDays(String(plan.durationDays));
     setPrice(String(plan.price));
+    setAdmission(String(plan.admissionFee ?? 0));
+    setDeposit(String(plan.depositFee ?? 0));
     setDiscount(String(plan.discountBps / 100));
     setGuests(String(plan.guestPasses));
     setFreeze(String(plan.freezeDays));
@@ -477,6 +524,8 @@ export function PlanRecordPage() {
         name,
         durationDays: toNumber(days),
         price: Math.round(toNumber(price)),
+        admissionFee: Math.round(toNumber(admission)),
+        depositFee: Math.round(toNumber(deposit)),
         description,
         facilityAccess: access,
         bookingPrivileges: memberPricing ? 'Member pricing' : 'Guest pricing',
@@ -486,8 +535,8 @@ export function PlanRecordPage() {
         freezeDays: Math.round(toNumber(freeze)),
         isActive: active,
       };
-      if ([body.durationDays, body.price, body.discountBps, body.guestPasses, body.freezeDays, body.renewalDays].some((value) => !Number.isFinite(value))) {
-        throw new Error('Use numbers for days, price, discount, guest passes, and freeze days.');
+      if ([body.durationDays, body.price, body.admissionFee, body.depositFee, body.discountBps, body.guestPasses, body.freezeDays, body.renewalDays].some((value) => !Number.isFinite(value))) {
+        throw new Error('Use numbers for days, fees, discount, guest passes, and freeze days.');
       }
       if (isNew) {
         const created = await api<{ plan: Plan }>('/api/gym/plans', { method: 'POST', body: JSON.stringify(body) });
@@ -510,7 +559,7 @@ export function PlanRecordPage() {
       crumb={{ label: 'Active users', to: '/pos/backend/people?tab=plans' }}
       name={name}
       onName={setName}
-      namePlaceholder="e.g. Monthly"
+      namePlaceholder="e.g. Government employee"
       flags={[
         { label: 'Active', checked: active, onChange: setActive },
         { label: 'Member pricing on bookings', checked: memberPricing, onChange: setMemberPricing },
@@ -524,14 +573,16 @@ export function PlanRecordPage() {
             <Grid
               left={(
                 <>
+                  <Field label="Admission" required><Money value={admission} label="Admission" onChange={setAdmission} /></Field>
+                  <Field label="Deposit" required><Money value={deposit} label="Deposit" onChange={setDeposit} /></Field>
+                  <Field label="Yearly" required suffix="per year"><Money value={price} label="Yearly" onChange={setPrice} /></Field>
                   <Field label="Duration" required suffix="days"><input value={days} inputMode="numeric" aria-label="Duration in days" onChange={(event) => setDays(event.target.value)} /></Field>
-                  <Field label="Price" required suffix="per plan"><Money value={price} label="Price" onChange={setPrice} /></Field>
-                  <Field label="Booking discount" suffix="%"><input value={discount} inputMode="decimal" aria-label="Booking discount" onChange={(event) => setDiscount(event.target.value)} /></Field>
-                  <Field label="Facility access"><Dropdown variant="field" label="Facility access" value={access} options={accessOptions} onChange={setAccess} /></Field>
                 </>
               )}
               right={(
                 <>
+                  <Field label="Facility access"><Dropdown variant="field" label="Facility access" value={access} options={accessOptions} onChange={setAccess} /></Field>
+                  <Field label="Booking discount" suffix="%"><input value={discount} inputMode="decimal" aria-label="Booking discount" onChange={(event) => setDiscount(event.target.value)} /></Field>
                   <Field label="Guest passes"><input value={guests} inputMode="numeric" aria-label="Guest passes" onChange={(event) => setGuests(event.target.value)} /></Field>
                   <Field label="Freeze allowed" suffix="days"><input value={freeze} inputMode="numeric" aria-label="Freeze days" onChange={(event) => setFreeze(event.target.value)} /></Field>
                   <Field label="Renewal reminder" suffix="days before"><input value={renewal} inputMode="numeric" aria-label="Renewal reminder" onChange={(event) => setRenewal(event.target.value)} /></Field>

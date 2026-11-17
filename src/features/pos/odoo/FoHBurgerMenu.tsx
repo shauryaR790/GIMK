@@ -19,14 +19,6 @@ function MonitorIcon() {
   );
 }
 
-function MoonIcon() {
-  return (
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden>
-      <path d="M15.5 3.5A8.5 8.5 0 1019.5 14.2 7 7 0 0115.5 3.5z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
 function InstallIcon() {
   return (
     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden>
@@ -118,12 +110,9 @@ type Tile = {
 const DARK_KEY = 'habsos.foh.dark';
 const FLOOR_VIEW_KEY = 'habsos.foh.floorView';
 
+/** Dark mode disabled — POS stays white (gov-style). */
 export function readFoHDark() {
-  try {
-    return localStorage.getItem(DARK_KEY) === '1';
-  } catch {
-    return false;
-  }
+  return false;
 }
 
 export function readFloorView(): 'boxes' | 'compact' {
@@ -137,7 +126,6 @@ export function readFloorView(): 'boxes' | 'compact' {
 export function FoHBurgerMenu({ open, onClose, onCashInOut, onCloseRegister }: Props) {
   const navigate = useNavigate();
   const pos = usePos();
-  const [dark, setDark] = useState(readFoHDark);
   const [installEvt, setInstallEvt] = useState<{ prompt: () => Promise<void> } | null>(null);
 
   useEffect(() => {
@@ -160,13 +148,13 @@ export function FoHBurgerMenu({ open, onClose, onCashInOut, onCloseRegister }: P
   }, []);
 
   useEffect(() => {
-    document.documentElement.classList.toggle('o-foh-dark', dark);
+    document.documentElement.classList.remove('o-foh-dark');
     try {
-      localStorage.setItem(DARK_KEY, dark ? '1' : '0');
+      localStorage.setItem(DARK_KEY, '0');
     } catch {
       /* ignore */
     }
-  }, [dark]);
+  }, []);
 
   if (!open) return null;
 
@@ -214,15 +202,6 @@ export function FoHBurgerMenu({ open, onClose, onCashInOut, onCloseRegister }: P
     onClose();
   }
 
-  function toggleDark() {
-    setDark((v) => {
-      const next = !v;
-      pushToast(next ? 'Dark mode on' : 'Dark mode off');
-      return next;
-    });
-    onClose();
-  }
-
   async function reloadData() {
     try {
       await pos.refresh();
@@ -247,7 +226,6 @@ export function FoHBurgerMenu({ open, onClose, onCashInOut, onCloseRegister }: P
 
   const tiles: Tile[] = [
     { id: 'display', label: 'Member Display', icon: <MonitorIcon />, onClick: openCustomerDisplay },
-    { id: 'dark', label: dark ? 'Switch to Light Mode' : 'Switch to Dark Mode', icon: <MoonIcon />, onClick: toggleDark },
     { id: 'install', label: 'Install App', icon: <InstallIcon />, onClick: () => void installApp() },
     { id: 'cash', label: 'Cash In/Out', icon: <CashIcon />, onClick: () => { onClose(); onCashInOut(); } },
     { id: 'reload', label: 'Reload Data', icon: <ReloadIcon />, onClick: () => void reloadData() },

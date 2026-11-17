@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent, type MouseEvent, type ReactNode } from 'react';
-import { useNavigate, useOutletContext, useSearchParams } from 'react-router-dom';
+import { Navigate, useNavigate, useOutletContext, useSearchParams } from 'react-router-dom';
 import QRCode from 'qrcode';
 import { formatINR } from '../../../../shared/domain';
 import { ARENA_SLOTS, arenaSlug } from '../../../../shared/activities';
@@ -14,8 +14,6 @@ import { ChromeRecords, type BoardItem } from '../odoo/chrome';
 import { BOOKING_STAGES, BOOKING_STATUS, BookingStages, bookingStageClass, Dropdown, describeAction, whenText } from './record';
 import { JOIN_STATUS, joinPayment, type JoinRequest } from './forms';
 import { SlotGrid, type HeldSlot } from './slots';
-import { stashSelectedMembers } from './comms';
-
 type Member = {
   id: string;
   name: string;
@@ -74,6 +72,8 @@ type Plan = {
   name: string;
   durationDays: number;
   price: number;
+  admissionFee?: number;
+  depositFee?: number;
   description: string;
   facilityAccess: string;
   bookingPrivileges: string;
@@ -250,6 +250,14 @@ function PeopleActions({
   );
 }
 
+/** Excel blanks were filled with 6900000xxx placeholders so DB rows stay unique. */
+function phoneLabel(mobile?: string) {
+  const digits = (mobile || '').replace(/\D/g, '');
+  if (!digits) return '—';
+  if (/^6900{4}\d+$/.test(digits) || digits.startsWith('6900000')) return '—';
+  return mobile || '—';
+}
+
 function when(iso: string) {
   return new Date(iso).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', day: '2-digit', month: 'short' });
 }
@@ -286,7 +294,7 @@ async function act(work: () => Promise<unknown>, done: string, reload: () => Pro
   }
 }
 
-const MEMBER_WA_FILTERS = [
+const MEMBER_FILTERS = [
   { value: '', label: 'This tab' },
   { value: 'expired', label: 'Expired memberships' },
   { value: 'expiring7', label: 'Expiring in 7 days' },
@@ -298,10 +306,6 @@ const MEMBER_WA_FILTERS = [
   { value: 'no_upcoming', label: 'No upcoming bookings' },
   { value: 'with_trainer', label: 'Assigned to a trainer' },
   { value: 'no_trainer', label: 'No trainer' },
-  { value: 'wa_opted_in', label: 'WhatsApp opted in' },
-  { value: 'wa_unknown', label: 'Unknown consent' },
-  { value: 'wa_opted_out', label: 'Opted out' },
-  { value: 'invalid_phone', label: 'Invalid phone' },
 ];
 
 const MEMBER_TYPE_FILTERS = [
@@ -313,10 +317,13 @@ const MEMBER_TYPE_FILTERS = [
   { value: 'institutional', label: 'Institutional' },
 ];
 
-function waLabel(status?: string) {
-  if (status === 'OPT_IN') return 'Opted in';
-  if (status === 'OPT_OUT') return 'Opted out';
-  return 'Unknown';
+function memberSeq(code?: string | null) {
+  const digits = String(code || '').replace(/\D/g, '');
+  return digits ? Number(digits) : Number.POSITIVE_INFINITY;
+}
+
+function sortMembersByCode(list: Member[]) {
+  return [...list].sort((a, b) => memberSeq(a.memberCode) - memberSeq(b.memberCode) || a.name.localeCompare(b.name));
 }
 
 export function MembersPage() {
@@ -339,14 +346,17 @@ export function MembersPage() {
   const people = useLoad<{ members: Member[] }>(`/api/gym/members?${query.toString()}`);
   const plansLoad = useLoad<{ plans: Plan[] }>('/api/gym/plans');
   const facs = useLoad<{ facilities: Facility[] }>('/api/gym/facilities');
-  const members = people.data?.members ?? [];
-  const sports = Array.from(new Set((facs.data?.facilities ?? []).map((row) => row.sport).filter(Boolean))).sort();
+  const members = sortMembersByCode(people.data?.members ?? []);
   const plans = plansLoad.data?.plans ?? [];
+  const sports = Array.from(new Set((facs.data?.facilities ?? []).map((row) => row.sport).filter(Boolean))).sort();
   useEffect(() => {
-    if (tab === 'requests' || tab === 'plans') return;
+    if (tab === 'requests' || tab === 'review' || tab === 'plans') return;
     const timer = window.setInterval(() => { void people.reload(); }, 8000);
     return () => window.clearInterval(timer);
   }, [tab, people.reload]);
+  if (tab === 'review') {
+    return <Navigate to="/pos/backend/people" replace />;
+  }
   if (tab === 'requests') {
     return (
       <Shell title="Active users">
@@ -380,22 +390,13 @@ export function MembersPage() {
           </button>
         </div>
       ) : null}
-      {tab !== 'plans' && tab !== 'in' ? (
+      {tab !== 'in' && tab !== 'plans' ? (
         <div className="gk-comms-filters">
           <Dropdown label="Type" value={memberType} options={MEMBER_TYPE_FILTERS} onChange={(value) => { setMemberType(value); setPicked([]); }} />
-          <Dropdown label="Audience" value={extraFilter} options={MEMBER_WA_FILTERS} onChange={(value) => { setExtraFilter(value); setPicked([]); }} />
+          <Dropdown label="Filter" value={extraFilter} options={MEMBER_FILTERS} onChange={(value) => { setExtraFilter(value); setPicked([]); }} />
           <Dropdown label="Sport" value={sport} options={[{ value: '', label: 'Any sport' }, ...sports.map((row) => ({ value: row, label: row }))]} onChange={setSport} />
           <label>Registered from <input type="date" value={from} onChange={(event) => setFrom(event.target.value)} /></label>
           <label>to <input type="date" value={to} onChange={(event) => setTo(event.target.value)} /></label>
-          <button type="button" className="gk-btn gk-btn--sm" onClick={() => setPicked(members.filter((row) => row.consentStatus === 'OPT_IN').map((row) => row.id))}>Select eligible</button>
-          <button
-            type="button"
-            className="gk-btn gk-btn--sm"
-            disabled={!picked.length}
-            onClick={() => { stashSelectedMembers(picked); navigate('/pos/backend/communications/compose'); }}
-          >
-            Send WhatsApp
-          </button>
         </div>
       ) : null}
       {tab === 'plans' ? (
@@ -403,7 +404,7 @@ export function MembersPage() {
           items={plans.map((plan) => ({
             id: plan.id,
             title: plan.name,
-            subtitle: `${plan.durationDays} days`,
+            subtitle: `Admission ${formatINR(plan.admissionFee ?? 0)} · Deposit ${formatINR(plan.depositFee ?? 0)} · Yearly ${formatINR(plan.price)}`,
             meta: plan.isActive ? 'Active plan' : 'Off',
             href: `/pos/backend/plans/${plan.id}`,
           }))}
@@ -411,17 +412,28 @@ export function MembersPage() {
         >
           {(page) => (
             <table className="o-be-table gk-table">
-              <thead><tr><th>Plan</th><th>Days</th><th>Price</th><th>Discount</th><th>Guest passes</th><th>Freeze</th><th>Access</th><th>Status</th><th /></tr></thead>
+              <thead>
+                <tr>
+                  <th>Plan</th>
+                  <th>Admission</th>
+                  <th>Deposit</th>
+                  <th>Yearly</th>
+                  <th>Days</th>
+                  <th>Status</th>
+                  <th />
+                </tr>
+              </thead>
               <tbody>
                 {take(plans, page).map((plan) => (
                   <tr key={plan.id} className="is-link" onClick={() => navigate(`/pos/backend/plans/${plan.id}`)}>
-                    <td><strong>{plan.name}</strong><div className="gk-muted">{plan.description || '—'}</div></td>
-                    <td>{plan.durationDays}</td>
+                    <td>
+                      <strong>{plan.name}</strong>
+                      <div className="gk-muted">{plan.description || '—'}</div>
+                    </td>
+                    <td>{formatINR(plan.admissionFee ?? 0)}</td>
+                    <td>{formatINR(plan.depositFee ?? 0)}</td>
                     <td>{formatINR(plan.price)}</td>
-                    <td>{plan.discountBps / 100}%</td>
-                    <td>{plan.guestPasses}</td>
-                    <td>{plan.freezeDays} days</td>
-                    <td>{plan.facilityAccess === 'ALL' ? 'All facilities' : plan.facilityAccess}</td>
+                    <td>{plan.durationDays}</td>
                     <td>{plan.isActive ? 'Active' : 'Off'}</td>
                     <td className="gk-actions" onClick={stop}>
                       <button
@@ -434,7 +446,7 @@ export function MembersPage() {
                     </td>
                   </tr>
                 ))}
-                {!plans.length ? <tr><td colSpan={9} className="o-be-table__empty">No plans yet — create one from this page</td></tr> : null}
+                {!plans.length ? <tr><td colSpan={7} className="o-be-table__empty">No plans yet — create one from this page</td></tr> : null}
               </tbody>
             </table>
           )}
@@ -478,8 +490,6 @@ export function MembersPage() {
                       <th>Member ID</th>
                       <th>Plan</th>
                       <th>Expires</th>
-                      <th>WhatsApp</th>
-                      <th>Last message</th>
                       <th />
                     </>
                   )}
@@ -496,10 +506,12 @@ export function MembersPage() {
                         </td>
                         <td>{member.hereSport || member.accessInterest || '—'}</td>
                         <td><strong>{member.hereNow || '—'}</strong></td>
-                        <td>{member.mobile || '—'}</td>
+                        <td>{phoneLabel(member.mobile)}</td>
                         <td>{member.lastInAt ? when(member.lastInAt) : '—'}</td>
                         <td className="gk-actions" onClick={stop}>
-                          <a className="gk-btn gk-btn--sm" href={`tel:+91${(member.mobile || '').replace(/\D/g, '').slice(-10)}`}>Call</a>
+                          {phoneLabel(member.mobile) !== '—' ? (
+                            <a className="gk-btn gk-btn--sm" href={`tel:+91${(member.mobile || '').replace(/\D/g, '').slice(-10)}`}>Call</a>
+                          ) : null}
                           <button type="button" className="gk-btn gk-btn--sm" onClick={() => navigate(`/pos/backend/people/${member.id}`)}>Profile</button>
                         </td>
                       </>
@@ -518,18 +530,15 @@ export function MembersPage() {
                           <div className="gk-muted">{member.hereNow ? `${member.hereSport || member.accessInterest || 'In'} · ${member.hereNow}` : member.memberCode}{member.isMember ? ' · Member' : ''}</div>
                         </td>
                         <td>{member.memberTypeLabel || member.accessInterest || '—'}</td>
-                        <td>{member.mobile}</td>
+                        <td>{phoneLabel(member.mobile)}</td>
                         <td>{member.email || '—'}</td>
                         <td className="gk-wrap">{member.address || member.street || member.city || '—'}</td>
                         <td>{member.dob || '—'}</td>
                         <td>{member.memberCode || '—'}</td>
                         <td>{member.planName || member.membershipStatus || '—'}</td>
                         <td>{member.expiresAt ? member.expiresAt.slice(0, 10) : '—'}</td>
-                        <td>{waLabel(member.consentStatus)}</td>
-                        <td>{member.lastWhatsAppAt ? `${member.lastWhatsAppStatus || ''} · ${when(member.lastWhatsAppAt)}` : '—'}</td>
                         <td className="gk-actions" onClick={stop}>
                           <button type="button" className="gk-btn gk-btn--sm" onClick={() => navigate(`/pos/backend/people/${member.id}`)}>Profile</button>
-                          <button type="button" className="gk-btn gk-btn--sm" onClick={() => { stashSelectedMembers([member.id]); navigate('/pos/backend/communications/compose'); }}>WhatsApp</button>
                         </td>
                       </>
                     )}
@@ -537,8 +546,10 @@ export function MembersPage() {
                 ))}
                 {!members.length ? (
                   <tr>
-                    <td colSpan={tab === 'in' ? 6 : 13} className="o-be-table__empty">
-                      {tab === 'in' ? 'No one is in yet — they appear here after they scan the door QR' : 'No members yet — add one from this page'}
+                    <td colSpan={tab === 'in' ? 6 : 11} className="o-be-table__empty">
+                      {tab === 'in'
+                        ? 'No one is in yet — they appear here after they scan the door QR'
+                        : 'No members yet — add one from this page'}
                     </td>
                   </tr>
                 ) : null}
@@ -689,6 +700,44 @@ export function FacilitiesPage() {
           </table>
         )}
       </ChromeRecords>
+    </Shell>
+  );
+}
+
+export function QuickPlansPage() {
+  const navigate = useNavigate();
+  const { data, error, reload } = useLoad<{ plans: Plan[] }>('/api/gym/plans');
+  const plans = (data?.plans ?? []).filter((plan) => plan.isActive);
+  useEffect(() => {
+    const timer = window.setInterval(() => { void reload(); }, 15000);
+    return () => window.clearInterval(timer);
+  }, [reload]);
+  return (
+    <Shell title="Quick plans" error={error}>
+      <Head title="Quick plans">
+        <button type="button" className="gk-btn" onClick={() => navigate('/pos/backend/people?tab=plans')}>Manage plans</button>
+        <button type="button" className="gk-btn gk-btn--primary" onClick={() => navigate('/pos/backend/plans/new')}>Create plan</button>
+      </Head>
+      <div className="gk-quickplans">
+        {plans.map((plan) => (
+          <button
+            key={plan.id}
+            type="button"
+            className="gk-plan-card"
+            onClick={() => navigate(`/pos/backend/plans/${plan.id}`)}
+          >
+            <h3>{plan.name}</h3>
+            <p>{plan.description || 'Membership plan'}</p>
+            <dl>
+              <div><dt>Admission</dt><dd>{formatINR(plan.admissionFee ?? 0)}</dd></div>
+              <div><dt>Deposit</dt><dd>{formatINR(plan.depositFee ?? 0)}</dd></div>
+              <div><dt>Yearly</dt><dd>{formatINR(plan.price)}</dd></div>
+            </dl>
+            <span className="gk-plan-card__meta">{plan.durationDays} days</span>
+          </button>
+        ))}
+        {!plans.length ? <p className="o-be-table__empty gk-empty-line">No active plans yet — create one from Manage plans</p> : null}
+      </div>
     </Shell>
   );
 }

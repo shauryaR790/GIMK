@@ -19,13 +19,13 @@ import {
   FacilitiesPage,
   MaintenancePage,
   MembersPage,
+  QuickPlansPage,
   ShiftPage,
   NotificationsPage,
   SessionsPage,
   MySlotsPage,
   TrainerRequestsPage,
 } from './gym/centre';
-import { CommunicationsPage } from './gym/comms';
 import {
   BookingRecordPage,
   FacilityRecordPage,
@@ -76,6 +76,8 @@ export default function PosShell() {
           <Route path="backend/memberships" element={<Navigate to="/pos/backend/people?tab=members" replace />} />
           <Route path="backend/plans/new" element={<PlanRecordPage />} />
           <Route path="backend/plans/:id" element={<PlanRecordPage />} />
+          <Route path="backend/plans" element={<Navigate to="/pos/backend/people?tab=plans" replace />} />
+          <Route path="backend/quickplans" element={<QuickPlansPage />} />
           <Route path="backend/trainers/new" element={<TrainerRecordPage />} />
           <Route path="backend/trainers/:id" element={<TrainerRecordPage />} />
           <Route path="backend/trainers" element={<Navigate to="/pos/backend/classes" replace />} />
@@ -99,9 +101,7 @@ export default function PosShell() {
           <Route path="backend/maintenance/:id" element={<MaintenanceRecordPage />} />
           <Route path="backend/maintenance" element={<MaintenancePage />} />
           <Route path="backend/notifications" element={<NotificationsPage />} />
-          <Route path="backend/communications/reports/:id" element={<CommunicationsPage />} />
-          <Route path="backend/communications/:tab" element={<CommunicationsPage />} />
-          <Route path="backend/communications" element={<CommunicationsPage />} />
+          <Route path="backend/communications/*" element={<Navigate to="/pos/backend/people" replace />} />
           <Route path="backend/products" element={<ProductsKanbanPage />} />
           <Route path="backend/inventory/new" element={<InventoryRecordPage />} />
           <Route path="backend/inventory/:id" element={<InventoryRecordPage />} />
