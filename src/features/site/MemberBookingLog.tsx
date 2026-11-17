@@ -1,4 +1,4 @@
-import { useOutletContext } from 'react-router-dom';
+import { Link, useOutletContext } from 'react-router-dom';
 import { clubDay } from './club';
 import type { MemberCtx } from './MemberShell';
 
@@ -23,6 +23,9 @@ export function MemberBookingLog() {
       <p className="gkm-brand">GYMKHANA<br /><span>SECTOR 19</span></p>
       <div className="gkm-sheet__card">
         <h1>MY BOOKINGS</h1>
+        <nav className="gkm-quick" aria-label="Booking actions">
+          <Link to="/member/bookings">Book a slot</Link>
+        </nav>
         {sessions.length ? (
           <ol className="gkm-log">
             {sessions.map((row) => (
