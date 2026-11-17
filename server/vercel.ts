@@ -69,7 +69,7 @@ function appResponse(req: IncomingMessage, res: ServerResponse, persist: boolean
         ending = true;
         const dest = process.env.DB_PATH || '/tmp/habsos.db';
         void pushDatabase(dest).then(
-          () => finish(...args),
+          () => finish.apply(res, args),
           (error: unknown) => {
             console.error('Database mutation could not be persisted.', error);
             if (!res.headersSent) {
