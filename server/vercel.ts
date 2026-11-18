@@ -44,9 +44,12 @@ async function refresh() {
   if (!booted) {
     if (status === 'written') renameSync(`${dest}.incoming`, dest);
     await seed();
-    // Do not serve requests until the initial database snapshot is durable.
-    await pushDatabase(dest);
     booted = true;
+    try {
+      await pushDatabase(dest);
+    } catch (error) {
+      console.error('Initial database push failed — continuing with local SQLite.', error);
+    }
     return;
   }
   if (status === 'written') adoptIncoming();
@@ -54,49 +57,6 @@ async function refresh() {
 
 function isLive(req: IncomingMessage) {
   return (req.url || '').includes('/events');
-}
-
-function appResponse(req: IncomingMessage, res: ServerResponse, persist: boolean) {
-  return new Promise<void>((resolve, reject) => {
-    res.once('finish', () => resolve());
-    res.once('error', reject);
-
-    if (persist) {
-      const finish = res.end.bind(res);
-      let ending = false;
-      res.end = ((...args: any[]) => {
-        if (ending) return res;
-        ending = true;
-        const dest = process.env.DB_PATH || '/tmp/habsos.db';
-        void pushDatabase(dest).then(
-          () => finish.apply(res, args),
-          (error: unknown) => {
-            console.error('Database mutation could not be persisted.', error);
-            if (!res.headersSent) {
-              res.statusCode = 503;
-              res.removeHeader('Content-Length');
-              res.removeHeader('ETag');
-              res.removeHeader('Set-Cookie');
-              res.setHeader('Content-Type', 'application/json; charset=utf-8');
-              finish(JSON.stringify({
-                error: error instanceof Error ? error.message : 'The shared database could not be saved.',
-                code: 'DATABASE_PERSISTENCE',
-              }));
-            } else {
-              finish(...args);
-            }
-          },
-        );
-        return res;
-      }) as typeof res.end;
-    }
-
-    try {
-      app(req, res);
-    } catch (error) {
-      reject(error);
-    }
-  });
 }
 
 export const maxDuration = 60;
@@ -110,18 +70,23 @@ export default function handler(req: IncomingMessage, res: ServerResponse) {
         app(req, res);
         return;
       }
+      await new Promise<void>((resolve, reject) => {
+        res.once('finish', () => resolve());
+        res.once('error', reject);
+        try {
+          app(req, res);
+        } catch (error) {
+          reject(error);
+        }
+      });
       const method = req.method || 'GET';
-      await appResponse(req, res, method !== 'GET' && method !== 'HEAD');
+      if (method !== 'GET' && method !== 'HEAD') await pushDatabase(process.env.DB_PATH || '/tmp/habsos.db');
     } catch (error) {
       console.error(error);
       if (!res.headersSent) {
-        const message = error instanceof Error ? error.message : 'The API could not load the database.';
-        res.statusCode = /database|blob|persistent storage/i.test(message) ? 503 : 500;
-        res.setHeader('Content-Type', 'application/json; charset=utf-8');
-        res.end(JSON.stringify({
-          error: message,
-          code: res.statusCode === 503 ? 'DATABASE_PERSISTENCE' : 'SERVER',
-        }));
+        res.statusCode = 500;
+        res.setHeader('Content-Type', 'application/json');
+        res.end(JSON.stringify({ error: 'Menu could not be loaded.', code: 'SERVER' }));
       }
     }
   });
