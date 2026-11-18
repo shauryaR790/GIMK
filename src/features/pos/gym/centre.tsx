@@ -818,6 +818,16 @@ export function BookingsPage() {
                       className="gk-btn gk-btn--sm gk-btn--primary"
                       onClick={(event) => {
                         stop(event);
+                        void api(`/api/gym/join-requests/${row.id}/approve`, { method: 'POST', body: '{}' }).then(() => window.location.reload());
+                      }}
+                    >
+                      Confirm booking
+                    </button>
+                    <button
+                      type="button"
+                      className="gk-btn gk-btn--sm gk-btn--primary"
+                      onClick={(event) => {
+                        stop(event);
                         navigate(`/pos/backend/membership-requests/${row.id}`);
                       }}
                     >
@@ -1710,6 +1720,18 @@ function JoinRequestsList({
                   <td><span className={`gk-pill is-join-${row.status.toLowerCase()}`}>{JOIN_STATUS[row.status] ?? row.status}</span></td>
                   <td className="gk-actions">
                     <a className="gk-btn gk-btn--sm" href={`tel:+91${row.mobile}`} onClick={stop}>Call</a>
+                    {row.kind === 'SESSION' && (row.status === 'NEW' || row.status === 'CONTACTED') ? (
+                      <button
+                        type="button"
+                        className="gk-btn gk-btn--sm gk-btn--primary"
+                        onClick={(event) => {
+                          stop(event);
+                          void act(() => api(`/api/gym/join-requests/${row.id}/approve`, { method: 'POST', body: '{}' }), 'Booking confirmed', reload);
+                        }}
+                      >
+                        Confirm booking
+                      </button>
+                    ) : null}
                     {row.status === 'NEW' ? (
                       <button
                         type="button"

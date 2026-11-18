@@ -6057,7 +6057,7 @@ html:has(.odoo-pos--backend)::-webkit-scrollbar-corner,
 }
 
 .gk-muted {
-  color: #6c757d;
+  color: #000;
   font-size: 12px;
   margin-top: 2px;
 }
@@ -7330,6 +7330,10 @@ html:has(.odoo-pos--backend) body:has(.odoo-pos--backend) {
   background: #fff8e8;
 }
 
+.odoo-pos--backend .gk-book-pending {
+  color: #111111;
+}
+
 .gk-book-pending .gk-section-row {
   margin-top: 0;
 }
@@ -7392,8 +7396,8 @@ html:has(.odoo-pos--backend) body:has(.odoo-pos--backend) {
 
 .gk-pill.is-confirmed,
 .gk-pill.is-booked {
-  background: #e3f2fd;
-  color: #1565c0;
+  background: #b42318;
+  color: #ffffff;
 }
 
 .gk-pill.is-checked_in,
@@ -8364,8 +8368,8 @@ html.o-foh-dark .gk-slots__bar strong {
 
 .odoo-pos--backend .gk-pill.is-confirmed,
 .odoo-pos--backend .gk-pill.is-booked {
-  background: #3a1214;
-  color: #e8a0a4;
+  background: #b42318;
+  color: #ffffff;
 }
 
 .odoo-pos--backend .gk-pill.is-checked_in,
@@ -10017,6 +10021,7 @@ html:has(.odoo-pos--backend) #root,
 .odoo-pos--backend .o-prod__field strong,
 .odoo-pos--backend .o-prod__field input,
 .odoo-pos--backend .o-prod__field select,
+.odoo-pos--backend .gk-muted,
 .odoo-pos--backend .o-prod__field input[type="date"],
 .odoo-pos--backend .o-prod__field input[type="time"],
 .odoo-pos--backend .o-prod__field input[type="email"],
