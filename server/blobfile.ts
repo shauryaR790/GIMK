@@ -7,7 +7,9 @@ let seen = '';
 let blobWritable: boolean | null = null;
 
 export function blobEnabled() {
-  return Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+  // Vercel Blob uses platform OIDC in newly connected projects; that does not
+  // require exposing a long-lived BLOB_READ_WRITE_TOKEN in process.env.
+  return Boolean(process.env.VERCEL || process.env.BLOB_READ_WRITE_TOKEN);
 }
 
 function isBlobUnavailable(error: unknown) {
