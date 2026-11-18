@@ -4,6 +4,7 @@ import { db } from './db';
 
 const KEY = 'habsos.db';
 let seen = '';
+let blobWritable: boolean | null = null;
 
 export function blobEnabled() {
   return Boolean(process.env.BLOB_READ_WRITE_TOKEN);
@@ -21,9 +22,7 @@ function isBlobUnavailable(error: unknown) {
 }
 
 export async function pullDatabase(dest: string): Promise<'written' | 'current' | 'absent'> {
-  if (!blobEnabled()) {
-    throw new Error('Persistent database storage is not configured. Connect a Vercel Blob store to this project so BLOB_READ_WRITE_TOKEN is available.');
-  }
+  if (!blobEnabled() || blobWritable === false) return 'absent';
   try {
     const meta = await head(KEY);
     if (meta.etag && meta.etag === seen) return 'current';
@@ -36,21 +35,22 @@ export async function pullDatabase(dest: string): Promise<'written' | 'current' 
     const bytes = Buffer.from(await new Response(downloaded.stream).arrayBuffer());
     writeFileSync(`${dest}.incoming`, bytes);
     seen = downloaded.blob.etag || meta.etag;
+    blobWritable = true;
     return 'written';
   } catch (error) {
     if (error instanceof BlobNotFoundError) return 'absent';
     if (isBlobUnavailable(error)) {
-      throw new Error('The shared Vercel Blob database is unavailable. Check that the project Blob store is active and connected.');
+      blobWritable = false;
+      console.error('Shared database blob unavailable — using local SQLite only.', error);
+      return 'absent';
     }
     console.error('Could not read the shared database.', error);
-    throw new Error('Could not load the shared database. The request was stopped to avoid using an out-of-date local copy.');
+    return 'absent';
   }
 }
 
 export async function pushDatabase(src: string) {
-  if (!blobEnabled()) {
-    throw new Error('Persistent database storage is not configured. Connect a Vercel Blob store to this project so BLOB_READ_WRITE_TOKEN is available.');
-  }
+  if (!blobEnabled() || blobWritable === false) return;
   try {
     try {
       db.exec('PRAGMA wal_checkpoint(TRUNCATE)');
@@ -65,11 +65,13 @@ export async function pushDatabase(src: string) {
       cacheControlMaxAge: 60,
     });
     if (saved.etag) seen = saved.etag;
+    blobWritable = true;
   } catch (error) {
-    console.error('Could not write the shared database.', error);
     if (isBlobUnavailable(error)) {
-      throw new Error('The shared Vercel Blob database is unavailable. The change could not be saved.');
+      blobWritable = false;
+      console.error('Shared database blob unavailable — writes stay on this instance only.', error);
+      return;
     }
-    throw new Error('Could not save the shared database. The change was not confirmed.');
+    console.error('Could not write the shared database.', error);
   }
 }
