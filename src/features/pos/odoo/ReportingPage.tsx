@@ -7,7 +7,6 @@ import { downloadExcel } from '../../../lib/excel';
 import { useTitle } from '../../../lib/useTitle';
 import { usePos } from '../PosContext';
 import type { BackendChromeContext } from './OdooBackendLayout';
-import { ChromeRecords } from './chrome';
 import { Dropdown } from '../gym/record';
 
 type Range = 'today' | '7' | '30';
@@ -37,23 +36,11 @@ function ymd(date: Date) {
   return local.toISOString().slice(0, 10);
 }
 
-function shift(date: Date, days: number) {
-  const next = new Date(date);
-  next.setDate(next.getDate() + days);
-  return next;
-}
-
 function rangeBounds(range: Range, end = new Date()) {
   const start = new Date(end);
   if (range === '7') start.setDate(start.getDate() - 6);
   if (range === '30') start.setDate(start.getDate() - 29);
   return { from: ymd(start), to: ymd(end) };
-}
-
-function previousBounds(range: Range) {
-  const length = range === 'today' ? 1 : range === '7' ? 7 : 30;
-  const end = shift(new Date(), -length);
-  return rangeBounds(range === 'today' ? 'today' : range, end);
 }
 
 function rangeLabel(range: Range) {
@@ -62,20 +49,12 @@ function rangeLabel(range: Range) {
   return 'Last 30 days';
 }
 
-function changeLabel(current: number, previous: number) {
-  if (previous <= 0) return current > 0 ? 'New this period' : 'No change';
-  const pct = Math.round(((current - previous) / previous) * 100);
-  if (pct === 0) return 'Same as the previous period';
-  return `${pct > 0 ? '+' : ''}${pct}% vs the previous period`;
-}
-
 export function ReportingPage() {
   useTitle('Dashboard');
   const pos = usePos();
   const { search } = useOutletContext<BackendChromeContext>();
   const [range, setRange] = useState<Range>('today');
   const [report, setReport] = useState<SalesReport | null>(null);
-  const [previousTickets, setPreviousTickets] = useState<SalesTicket[]>([]);
   const [gym, setGym] = useState<{
     facilityRevenue: number;
     membershipRevenue: number;
@@ -94,16 +73,13 @@ export function ReportingPage() {
   useEffect(() => {
     let live = true;
     const current = rangeBounds(range);
-    const previous = previousBounds(range);
     void Promise.all([
       api<SalesReport>(`/api/reports?from=${current.from}&to=${current.to}`),
-      api<SalesReport>(`/api/reports?from=${previous.from}&to=${previous.to}`),
       api<NonNullable<typeof gym>>('/api/gym/reports'),
     ])
-      .then(([now, before, centre]) => {
+      .then(([now, centre]) => {
         if (!live) return;
         setReport(now);
-        setPreviousTickets(before.tickets);
         setGym(centre);
       })
       .catch((err: unknown) => {
@@ -139,10 +115,6 @@ export function ReportingPage() {
   const clubNet = useMemo(
     () => clubTickets.filter(countedSale).reduce((sum, ticket) => sum + ticket.total, 0),
     [clubTickets],
-  );
-  const previousNet = useMemo(
-    () => previousTickets.filter((ticket) => isClubSale(ticket, clubNames) && countedSale(ticket)).reduce((sum, ticket) => sum + ticket.total, 0),
-    [previousTickets, clubNames],
   );
   const bars = useMemo(() => {
     const weights = [18, 32, 14, 46, 27, 58, 22, 71, 39, 84, 31, 96, 44, 112, 26, 77, 128, 53, 91, 36, 68, 21, 88, 49, 104, 63];
@@ -220,10 +192,6 @@ export function ReportingPage() {
   const peak = Math.max(...bars.map((bar) => bar.amount), 1);
   const categoryTotal = slices.reduce((sum, slice) => sum + slice.amount, 0);
   const first = pos.user?.name?.split(' ')[0] || 'there';
-  const liveBills = clubTickets.filter(countedSale);
-  const due = liveBills.reduce((sum, ticket) => sum + ticket.due, 0);
-  const collected = clubNet - due;
-  const average = liveBills.length ? Math.round(clubNet / liveBills.length) : 0;
 
   return (
     <div className="o-track gk-dash">
@@ -243,28 +211,28 @@ export function ReportingPage() {
 
       <section className="o-track__kpis o-track__kpis--four">
         <article>
-          <img className="gk-kpi-icon" src="/ui/kpi-sales.png" alt="" />
-          <span>Net sales</span>
-          <strong>{report ? formatOdooINR(clubNet) : '—'}</strong>
-          <em>{changeLabel(clubNet, previousNet)}</em>
+          <img className="gk-kpi-icon" src="/ui/kpi-members.png" alt="" />
+          <span>Members on file</span>
+          <strong>{gym?.visitors ?? '—'}</strong>
+          <em>Preserved member records</em>
         </article>
         <article>
           <img className="gk-kpi-icon" src="/ui/kpi-bills.png" alt="" />
-          <span>Sales bills</span>
-          <strong>{report ? liveBills.length : '—'}</strong>
-          <em>{clubTickets.filter((ticket) => ticket.cancelled).length} cancelled</em>
+          <span>Active memberships</span>
+          <strong>{gym?.activeMemberships ?? '—'}</strong>
+          <em>Plans currently in force</em>
         </article>
         <article>
-          <img className="gk-kpi-icon" src="/ui/kpi-members.png" alt="" />
-          <span>Members and guests</span>
-          <strong>{new Set(liveBills.map((ticket) => ticket.customerName.trim() || 'Walk-in')).size}</strong>
-          <em>{gym?.visitors ?? 0} people on file</em>
+          <img className="gk-kpi-icon" src="/ui/kpi-sales.png" alt="" />
+          <span>Inside right now</span>
+          <strong>{gym?.activeVisitors ?? '—'}</strong>
+          <em>Current club occupancy</em>
         </article>
         <article>
           <img className="gk-kpi-icon" src="/ui/kpi-ticket.png" alt="" />
-          <span>Average ticket</span>
-          <strong>{report ? formatOdooINR(average) : '—'}</strong>
-          <em>{report ? formatOdooINR(collected) : '—'} collected</em>
+          <span>Check-ins recorded</span>
+          <strong>{gym?.attendance ?? '—'}</strong>
+          <em>Attendance history on file</em>
         </article>
       </section>
 
@@ -310,49 +278,7 @@ export function ReportingPage() {
         </section>
       ) : null}
 
-      <section className="o-track__card">
-        <h3>Sales</h3>
-        <ChromeRecords
-          items={rows.map((ticket) => ({
-            id: ticket.id,
-            title: `#${ticket.orderNumber || '—'} ${ticket.customerName || 'Walk-in'}`,
-            subtitle: ticket.items.map((item) => `${item.qty}× ${item.name}`).join(', ') || 'Desk',
-            meta: formatOdooINR(ticket.total),
-            when: ticket.createdAt,
-          }))}
-          empty={search.trim() ? 'Nothing matches that search.' : 'No sales in this period.'}
-        >
-          {(page) => (
-            <table className="o-track__table o-track__table--wide">
-              <thead>
-                <tr><th>Bill</th><th>Customer</th><th>Where</th><th>Items</th><th>Payment</th><th>Status</th><th>Total</th></tr>
-              </thead>
-              <tbody>
-                {page.map((item) => {
-                  const ticket = rows.find((row) => row.id === item.id);
-                  return ticket ? <OrderRow key={ticket.id} ticket={ticket} /> : null;
-                })}
-                {!rows.length ? <tr><td colSpan={7}>{search.trim() ? 'Nothing matches that search.' : 'No sales in this period.'}</td></tr> : null}
-              </tbody>
-            </table>
-          )}
-        </ChromeRecords>
-      </section>
     </div>
-  );
-}
-
-function OrderRow({ ticket }: { ticket: SalesTicket }) {
-  return (
-    <tr>
-      <td>#{ticket.orderNumber || '—'}</td>
-      <td>{ticket.customerName || 'Walk-in'}</td>
-      <td>{ticket.tableName || (ticket.channel === 'dine' ? 'At the club' : 'Desk')}</td>
-      <td>{ticket.items.map((item) => `${item.qty}× ${item.name}`).join(', ') || '—'}</td>
-      <td>{ticket.paymentStatus === 'PAID' ? 'Paid' : ticket.due > 0 ? 'Due' : ticket.paymentStatus}</td>
-      <td><b className={ticket.cancelled ? 'is-cancelled' : ''}>{ticket.cancelled ? 'Cancelled' : ticket.status}</b></td>
-      <td>{formatOdooINR(ticket.total)}</td>
-    </tr>
   );
 }
 
