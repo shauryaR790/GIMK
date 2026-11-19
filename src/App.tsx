@@ -17,6 +17,17 @@ import { SoftRoute } from './features/site/SoftRoute';
 import { resetScrollLock } from './lib/scrollLock';
 
 const PosShell = lazy(() => import('./features/pos/PosShell'));
+const PRODUCTION_HOST = 'gimk.vercel.app';
+
+function CanonicalHost() {
+  useLayoutEffect(() => {
+    const { hostname, pathname, search, hash } = window.location;
+    if (hostname !== PRODUCTION_HOST && hostname.endsWith('-shauryar790s-projects.vercel.app')) {
+      window.location.replace(`https://${PRODUCTION_HOST}${pathname}${search}${hash}`);
+    }
+  }, []);
+  return null;
+}
 
 function clearDocumentScrollLock() {
   resetScrollLock();
@@ -41,6 +52,7 @@ export function App() {
   return (
     <ErrorBoundary>
       <BrowserRouter>
+        <CanonicalHost />
         <ScrollUnlock />
         <ToastHost />
         <Routes>
