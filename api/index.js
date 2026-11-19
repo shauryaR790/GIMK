@@ -445,8 +445,6 @@ CREATE TABLE IF NOT EXISTS table_geometry (
   addColumn(database, "customers", "membership_status", "TEXT NOT NULL DEFAULT 'PENDING'");
   addColumn(database, "customers", "plan_id", "TEXT");
   addColumn(database, "customers", "membership_expires_at", "TEXT");
-  addColumn(database, "membership_plans", "admission_fee", "INTEGER NOT NULL DEFAULT 0");
-  addColumn(database, "membership_plans", "deposit_fee", "INTEGER NOT NULL DEFAULT 0");
   addColumn(database, "customers", "photo_url", "TEXT NOT NULL DEFAULT ''");
   addColumn(database, "customers", "emergency_contact", "TEXT NOT NULL DEFAULT ''");
   addColumn(database, "customers", "notify_prefs", "TEXT NOT NULL DEFAULT 'sms,email'");
@@ -703,6 +701,8 @@ CREATE TABLE IF NOT EXISTS seed_marks (
   created_at TEXT NOT NULL
 );
 `);
+  addColumn(database, "membership_plans", "admission_fee", "INTEGER NOT NULL DEFAULT 0");
+  addColumn(database, "membership_plans", "deposit_fee", "INTEGER NOT NULL DEFAULT 0");
   addColumn(database, "trainers", "email", "TEXT NOT NULL DEFAULT ''");
   addColumn(database, "trainers", "govt_id_label", "TEXT NOT NULL DEFAULT ''");
   addColumn(database, "trainers", "govt_id_url", "TEXT NOT NULL DEFAULT ''");
@@ -112013,7 +112013,7 @@ function updateJoinRequest(id, input, actor) {
   const current2 = joinRow(id);
   if (current2.status === "APPROVED") {
     run("UPDATE join_requests SET notes = ?, updated_at = ? WHERE id = ?", [text(input.notes ?? current2.notes).slice(0, 2e3), nowIso2(), id]);
-    return getJoinRequest(id);
+    return { request: getJoinRequest(id), booking: null };
   }
   const clean = cleanJoin(input, current2);
   run(
@@ -112048,7 +112048,7 @@ function approveJoinRequest(id, method, actor, notes, assignTrainerId) {
       [actor, notes === void 0 ? null : notes.slice(0, 2e3), nowIso2(), id]
     );
     audit(actor, "REPORT_SEEN", "join", id, row.name);
-    return getJoinRequest(id);
+    return { request: getJoinRequest(id), booking: null };
   }
   if (row.kind === "SESSION") {
     if (!row.customer_id) throw new AppError(400, "MEMBER", "This session is not tied to a member.");
@@ -112057,21 +112057,26 @@ function approveJoinRequest(id, method, actor, notes, assignTrainerId) {
     if (!facility) throw new AppError(400, "FACILITY", "No court is set up for that sport.");
     const customer = get("SELECT name, mobile FROM customers WHERE id = ?", [row.customer_id]);
     const trainerName = row.trainer_id ? get("SELECT name FROM trainers WHERE id = ?", [row.trainer_id])?.name : "";
-    if (row.trainer_id) run("UPDATE customers SET coach_id = ? WHERE id = ?", [row.trainer_id, row.customer_id]);
-    createBooking({
-      facilityId: facility.id,
-      customerId: row.customer_id,
-      memberName: customer?.name || row.name,
-      memberMobile: customer?.mobile || row.mobile,
-      startAt: row.preferred_slot,
-      notes: [row.notes || "Member session request", trainerName ? `Trainer: ${trainerName}` : ""].filter(Boolean).join("\n")
-    }, actor);
-    run(
-      `UPDATE join_requests SET status = 'APPROVED', handled_by = ?, notes = COALESCE(?, notes), updated_at = ? WHERE id = ?`,
-      [actor, notes === void 0 ? null : notes.slice(0, 2e3), nowIso2(), id]
-    );
+    let booking = null;
+    tx(() => {
+      const fresh = joinRow(id);
+      if (!JOIN_OPEN.includes(fresh.status)) throw new AppError(409, "REQUEST", "This request is already closed.");
+      if (fresh.trainer_id) run("UPDATE customers SET coach_id = ? WHERE id = ?", [fresh.trainer_id, fresh.customer_id]);
+      booking = createBooking({
+        facilityId: facility.id,
+        customerId: fresh.customer_id,
+        memberName: customer?.name || fresh.name,
+        memberMobile: customer?.mobile || fresh.mobile,
+        startAt: fresh.preferred_slot,
+        notes: [fresh.notes || "Member session request", trainerName ? `Trainer: ${trainerName}` : ""].filter(Boolean).join("\n")
+      }, actor);
+      run(
+        `UPDATE join_requests SET status = 'APPROVED', handled_by = ?, notes = COALESCE(?, notes), updated_at = ? WHERE id = ?`,
+        [actor, notes === void 0 ? null : notes.slice(0, 2e3), nowIso2(), id]
+      );
+    });
     audit(actor, "SESSION_APPROVED", "join", id, `${row.sport} \xB7 ${requestSlotLabel(row.preferred_slot)}${trainerName ? ` \xB7 ${trainerName}` : ""}`);
-    return getJoinRequest(id);
+    return { request: getJoinRequest(id), booking };
   }
   if (row.wants_trainer === 1 && !row.trainer_id) throw new AppError(400, "TRAINER", "Choose a trainer before approving.");
   const trainerSimple = Boolean(assignTrainerId) && row.wants_trainer === 1;
@@ -112141,7 +112146,7 @@ function approveJoinRequest(id, method, actor, notes, assignTrainerId) {
       });
     }
   }
-  return approved;
+  return { request: approved, booking: null };
 }
 function declineJoinRequest(id, reason, actor, notes) {
   const row = joinRow(id);
@@ -113107,15 +113112,13 @@ function registerGymRoutes(app2, deps) {
       assignTrainerId = linked?.trainer?.id || assignTrainerId;
       if (!assignTrainerId) throw new AppError(400, "TRAINER", "Pick who you are on the trainer login first.");
     }
-    res.json({
-      request: approveJoinRequest(
-        String(req.params.id),
-        req.body?.method ? String(req.body.method) : void 0,
-        actor(req).name,
-        notes,
-        assignTrainerId
-      )
-    });
+    res.json(approveJoinRequest(
+      String(req.params.id),
+      req.body?.method ? String(req.body.method) : void 0,
+      actor(req).name,
+      notes,
+      assignTrainerId
+    ));
   }));
   app2.post("/api/gym/join-requests/:id/decline", allow("COACH", "RECEPTIONIST", "CASHIER"), wrap2((req, res) => {
     const request = getJoinRequest(String(req.params.id));
@@ -113272,7 +113275,7 @@ function registerGymRoutes(app2, deps) {
         throw new AppError(400, "PASSWORD", "Enter a password of at least 4 characters.");
       }
       const row = get(
-        `SELECT id, password_hash, customer_id, mobile FROM join_requests WHERE cafe_id = ? AND kind = 'JOIN' AND lower(email) = ? ORDER BY updated_at DESC LIMIT 1`,
+        `SELECT id, password_hash, customer_id, mobile FROM join_requests WHERE cafe_id = ? AND kind = 'JOIN' AND lower(email) = ? AND password_hash != '' ORDER BY updated_at DESC LIMIT 1`,
         [CAFE_ID, email]
       );
       if (!row?.password_hash || !await verifyPassword(password, row.password_hash)) {
@@ -113515,7 +113518,7 @@ var KEY = "habsos.db";
 var seen = "";
 var blobWritable = null;
 function blobEnabled() {
-  return Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+  return Boolean(process.env.VERCEL || process.env.BLOB_READ_WRITE_TOKEN);
 }
 function isBlobUnavailable(error) {
   const name = error && typeof error === "object" && "name" in error ? String(error.name) : "";

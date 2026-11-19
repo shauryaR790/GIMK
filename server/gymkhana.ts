@@ -2777,7 +2777,7 @@ export function updateJoinRequest(id: string, input: JoinInput, actor: string) {
   const current = joinRow(id);
   if (current.status === 'APPROVED') {
     run('UPDATE join_requests SET notes = ?, updated_at = ? WHERE id = ?', [text(input.notes ?? current.notes).slice(0, 2000), nowIso(), id]);
-    return getJoinRequest(id);
+    return { request: getJoinRequest(id), booking: null };
   }
   const clean = cleanJoin(input, current);
   run(
@@ -2814,7 +2814,7 @@ export function approveJoinRequest(id: string, method: string | undefined, actor
       [actor, notes === undefined ? null : notes.slice(0, 2000), nowIso(), id],
     );
     audit(actor, 'REPORT_SEEN', 'join', id, row.name);
-    return getJoinRequest(id);
+    return { request: getJoinRequest(id), booking: null };
   }
   if (row.kind === 'SESSION') {
     if (!row.customer_id) throw new AppError(400, 'MEMBER', 'This session is not tied to a member.');
@@ -2825,21 +2825,26 @@ export function approveJoinRequest(id: string, method: string | undefined, actor
     const trainerName = row.trainer_id
       ? get<{ name: string }>('SELECT name FROM trainers WHERE id = ?', [row.trainer_id])?.name
       : '';
-    if (row.trainer_id) run('UPDATE customers SET coach_id = ? WHERE id = ?', [row.trainer_id, row.customer_id]);
-    createBooking({
-      facilityId: facility.id,
-      customerId: row.customer_id,
-      memberName: customer?.name || row.name,
-      memberMobile: customer?.mobile || row.mobile,
-      startAt: row.preferred_slot,
-      notes: [row.notes || 'Member session request', trainerName ? `Trainer: ${trainerName}` : ''].filter(Boolean).join('\n'),
-    }, actor);
-    run(
-      `UPDATE join_requests SET status = 'APPROVED', handled_by = ?, notes = COALESCE(?, notes), updated_at = ? WHERE id = ?`,
-      [actor, notes === undefined ? null : notes.slice(0, 2000), nowIso(), id],
-    );
+    let booking: ReturnType<typeof createBooking> | null = null;
+    tx(() => {
+      const fresh = joinRow(id);
+      if (!JOIN_OPEN.includes(fresh.status)) throw new AppError(409, 'REQUEST', 'This request is already closed.');
+      if (fresh.trainer_id) run('UPDATE customers SET coach_id = ? WHERE id = ?', [fresh.trainer_id, fresh.customer_id]);
+      booking = createBooking({
+        facilityId: facility.id,
+        customerId: fresh.customer_id,
+        memberName: customer?.name || fresh.name,
+        memberMobile: customer?.mobile || fresh.mobile,
+        startAt: fresh.preferred_slot,
+        notes: [fresh.notes || 'Member session request', trainerName ? `Trainer: ${trainerName}` : ''].filter(Boolean).join('\n'),
+      }, actor);
+      run(
+        `UPDATE join_requests SET status = 'APPROVED', handled_by = ?, notes = COALESCE(?, notes), updated_at = ? WHERE id = ?`,
+        [actor, notes === undefined ? null : notes.slice(0, 2000), nowIso(), id],
+      );
+    });
     audit(actor, 'SESSION_APPROVED', 'join', id, `${row.sport} · ${requestSlotLabel(row.preferred_slot)}${trainerName ? ` · ${trainerName}` : ''}`);
-    return getJoinRequest(id);
+    return { request: getJoinRequest(id), booking };
   }
   if (row.wants_trainer === 1 && !row.trainer_id) throw new AppError(400, 'TRAINER', 'Choose a trainer before approving.');
   const trainerSimple = Boolean(assignTrainerId) && row.wants_trainer === 1;
@@ -2914,7 +2919,7 @@ export function approveJoinRequest(id: string, method: string | undefined, actor
       });
     }
   }
-  return approved;
+  return { request: approved, booking: null };
 }
 
 export function declineJoinRequest(id: string, reason: string, actor: string, notes?: string) {
@@ -3911,15 +3916,13 @@ export function registerGymRoutes(
       assignTrainerId = linked?.trainer?.id || assignTrainerId;
       if (!assignTrainerId) throw new AppError(400, 'TRAINER', 'Pick who you are on the trainer login first.');
     }
-    res.json({
-      request: approveJoinRequest(
-        String(req.params.id),
-        req.body?.method ? String(req.body.method) : undefined,
-        actor(req).name,
-        notes,
-        assignTrainerId,
-      ),
-    });
+    res.json(approveJoinRequest(
+      String(req.params.id),
+      req.body?.method ? String(req.body.method) : undefined,
+      actor(req).name,
+      notes,
+      assignTrainerId,
+    ));
   }));
   app.post('/api/gym/join-requests/:id/decline', allow('COACH', 'RECEPTIONIST', 'CASHIER'), wrap((req, res) => {
     const request = getJoinRequest(String(req.params.id));

@@ -61,6 +61,7 @@ export function MemberShell() {
   const { pathname } = location;
   const [home, setHome] = useState<Home | null>(null);
   const [loadError, setLoadError] = useState('');
+  const [loading, setLoading] = useState(true);
   const [menu, setMenu] = useState(false);
   const [checkIn, setCheckIn] = useState<CheckInToastInfo | null>(null);
 
@@ -95,6 +96,7 @@ export function MemberShell() {
   }, [menu]);
 
   async function load() {
+    setLoading(true);
     setLoadError('');
     try {
       let data = await api<Home>('/api/portal/home');
@@ -123,6 +125,8 @@ export function MemberShell() {
         return;
       }
       setLoadError(err instanceof Error ? err.message : 'Could not load your account. Try again.');
+    } finally {
+      setLoading(false);
     }
   }
 
@@ -131,6 +135,21 @@ export function MemberShell() {
   }, [navigate]);
 
   const member = home?.member?.member;
+  if (loading && !member) {
+    return (
+      <main className={`gkm${checkIn ? ' is-cin' : ''}`}>
+        <SilkFilm className="gkm-film" />
+        {checkIn ? <CheckInToast info={checkIn} onDone={() => setCheckIn(null)} /> : null}
+        <section className="gkm-sheet" aria-live="polite">
+          <div className="gkm-sheet__card">
+            <h1>CHECKING SESSION</h1>
+            <p>Restoring your member session…</p>
+          </div>
+        </section>
+      </main>
+    );
+  }
+
   if (!member) {
     return (
       <main className={`gkm${checkIn ? ' is-cin' : ''}`}>

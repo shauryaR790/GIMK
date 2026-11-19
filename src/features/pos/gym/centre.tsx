@@ -749,13 +749,14 @@ export function BookingsPage() {
   const [facilityId, setFacilityId] = useState('');
   const [view, setView] = useState<'day' | 'week'>('day');
   const [stage, setStage] = useState('all');
+  const [confirmingId, setConfirmingId] = useState('');
   const facilities = useLoad<{ facilities: Facility[] }>('/api/gym/facilities');
   const path = `/api/gym/bookings?date=${view === 'day' ? date : ''}&facilityId=${facilityId}`;
-  const { data, error } = useLoad<{ bookings: Booking[] }>(path);
-  const pending = useLoad<{ requests: JoinRequest[] }>('/api/gym/join-requests?route=STAFF');
+  const { data, error, reload: reloadBookings } = useLoad<{ bookings: Booking[] }>(path);
+  const { data: pendingData, error: pendingError, reload: reloadPending } = useLoad<{ requests: JoinRequest[] }>('/api/gym/join-requests?route=STAFF');
   const pendingSessions = useMemo(
-    () => (pending.data?.requests ?? []).filter((row) => row.kind === 'SESSION' && (row.status === 'NEW' || row.status === 'CONTACTED')),
-    [pending.data],
+    () => (pendingData?.requests ?? []).filter((row) => row.kind === 'SESSION' && (row.status === 'NEW' || row.status === 'CONTACTED')),
+    [pendingData],
   );
   const rows = useMemo(() => {
     const list = data?.bookings ?? [];
@@ -773,7 +774,28 @@ export function BookingsPage() {
     if (stage === 'CANCELLED') return rows.filter((row) => row.status === 'CANCELLED' || row.status === 'NO_SHOW');
     return rows.filter((row) => row.status === stage);
   }, [rows, stage]);
-  const pageError = error || pending.error;
+  const pageError = error || pendingError;
+
+  async function confirmSession(row: JoinRequest) {
+    if (confirmingId) return;
+    setConfirmingId(row.id);
+    try {
+      const result = await api<{ request: JoinRequest; booking?: Booking }>(`/api/gym/join-requests/${row.id}/approve`, { method: 'POST', body: '{}' });
+      pushToast('Booking confirmed');
+      if (result.booking?.startAt) {
+        const confirmedDate = new Date(result.booking.startAt).toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+        setDate(confirmedDate);
+        setView('day');
+        setStage('all');
+      }
+      await reloadPending();
+      await reloadBookings();
+    } catch (err) {
+      pushToast(err instanceof Error ? err.message : 'Could not confirm booking.', 'err');
+    } finally {
+      setConfirmingId('');
+    }
+  }
 
   return (
     <Shell title="Bookings" error={pageError}>
@@ -816,12 +838,13 @@ export function BookingsPage() {
                     <button
                       type="button"
                       className="gk-btn gk-btn--sm gk-btn--primary"
+                      disabled={confirmingId === row.id}
                       onClick={(event) => {
                         stop(event);
-                        void api(`/api/gym/join-requests/${row.id}/approve`, { method: 'POST', body: '{}' }).then(() => window.location.reload());
+                        void confirmSession(row);
                       }}
                     >
-                      Confirm booking
+                      {confirmingId === row.id ? 'Confirming…' : 'Confirm booking'}
                     </button>
                     <button
                       type="button"
