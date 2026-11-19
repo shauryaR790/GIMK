@@ -10598,7 +10598,7 @@ html.o-foh-dark *::-webkit-scrollbar {
   }
 
   .odoo-pos--trainer .gk-trainer-roster tr {
-    grid-template-columns: minmax(0, 1fr) auto minmax(108px, auto);
+    grid-template-columns: minmax(0, 1fr) auto 84px;
     grid-template-rows: auto auto;
     column-gap: 10px;
     align-items: center;
@@ -10642,7 +10642,7 @@ html.o-foh-dark *::-webkit-scrollbar {
     display: block;
     grid-column: 3;
     grid-row: 1 / 3;
-    min-width: 108px !important;
+    min-width: 84px !important;
   }
 
   .odoo-pos--trainer .gk-trainer-roster td.gk-actions > * {

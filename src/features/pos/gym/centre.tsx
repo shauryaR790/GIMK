@@ -1982,7 +1982,7 @@ export function TrainerActivitiesPage() {
                         </>
                       ) : (
                         <button type="button" className="gk-btn gk-btn--sm gk-btn--primary" disabled={Boolean(busyId)} onClick={() => void setInside(member, true)}>
-                          {busyId === member.id ? 'Saving…' : `Mark in · ${sport}`}
+                          {busyId === member.id ? 'Saving…' : 'Mark in'}
                         </button>
                       )}
                     </td>
