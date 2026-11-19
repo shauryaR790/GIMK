@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { ApiError, api, isNetworkError } from '../../lib/api';
+import { ApiError, api } from '../../lib/api';
 import { clearMemberPass } from '../../lib/memberPass';
 import { saveMemberPass } from '../../lib/memberPass';
 import { CheckInToast, type CheckInToastInfo } from './CheckInToast';
@@ -63,7 +63,6 @@ export function MemberShell() {
   const [loadError, setLoadError] = useState('');
   const [menu, setMenu] = useState(false);
   const [checkIn, setCheckIn] = useState<CheckInToastInfo | null>(null);
-  const [retryError, setRetryError] = useState('');
 
   useEffect(() => {
     document.title = 'Gymkhana';
@@ -161,7 +160,6 @@ export function MemberShell() {
     <main className={`gkm${menu ? ' is-menu' : ''}${checkIn ? ' is-cin' : ''}`}>
       <SilkFilm className="gkm-film" />
       {checkIn ? <CheckInToast info={checkIn} onDone={() => setCheckIn(null)} /> : null}
-      {retryError ? <p className="gkm-error gkm-error--floating" role="alert">{retryError}</p> : null}
       <button
         type="button"
         className="gkm-burger"
