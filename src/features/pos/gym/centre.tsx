@@ -748,12 +748,19 @@ export function BookingsPage() {
   const [confirmingId, setConfirmingId] = useState('');
   const facilities = useLoad<{ facilities: Facility[] }>('/api/gym/facilities');
   const path = `/api/gym/bookings?date=${view === 'day' ? date : ''}&facilityId=${facilityId}`;
-  const { data, error } = useLoad<{ bookings: Booking[] }>(path);
-  const { data: pendingData, error: pendingError } = useLoad<{ requests: JoinRequest[] }>('/api/gym/join-requests?route=STAFF');
+  const { data, error, reload: reloadBookings } = useLoad<{ bookings: Booking[] }>(path);
+  const { data: pendingData, error: pendingError, reload: reloadPending } = useLoad<{ requests: JoinRequest[] }>('/api/gym/join-requests?route=STAFF');
   const pendingSessions = useMemo(
     () => (pendingData?.requests ?? []).filter((row) => row.kind === 'SESSION' && (row.status === 'NEW' || row.status === 'CONTACTED')),
     [pendingData],
   );
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      void reloadPending();
+      void reloadBookings();
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [reloadBookings, reloadPending]);
   const rows = useMemo(() => {
     const list = data?.bookings ?? [];
     const byFacility = (left: Booking, right: Booking) => left.facility.localeCompare(right.facility) || left.startAt.localeCompare(right.startAt);
@@ -776,8 +783,14 @@ export function BookingsPage() {
     if (confirmingId) return;
     setConfirmingId(row.id);
     try {
-      await api<{ request: JoinRequest; booking?: Booking }>(`/api/gym/join-requests/${row.id}/approve`, { method: 'POST', body: '{}' });
+      const result = await api<{ request: JoinRequest; booking?: Booking }>(`/api/gym/join-requests/${row.id}/approve`, { method: 'POST', body: '{}' });
       pushToast('Booking confirmed');
+      if (result.booking?.startAt) {
+        setDate(new Date(result.booking.startAt).toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }));
+        setView('day');
+        setStage('all');
+      }
+      await Promise.all([reloadPending(), reloadBookings()]);
     } catch (err) {
       pushToast(err instanceof Error ? err.message : 'Could not confirm booking.', 'err');
     } finally {
@@ -795,13 +808,6 @@ export function BookingsPage() {
         <section className="gk-book-pending" aria-label="Pending member booking requests">
           <div className="gk-section-row">
             <h3 className="gk-section">Pending from member site ({pendingSessions.length})</h3>
-            <button
-              type="button"
-              className="gk-btn gk-btn--sm"
-              onClick={() => navigate('/pos/backend/people?tab=requests&kind=SESSION')}
-            >
-              Open desk queue
-            </button>
           </div>
           <table className="o-be-table gk-table">
             <thead>
