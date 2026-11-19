@@ -295,7 +295,7 @@ export function OdooBackendLayout() {
   }, [pathname]);
 
   return (
-    <div className="odoo-pos odoo-pos--backend">
+    <div className={`odoo-pos odoo-pos--backend${trainerDesk ? ' odoo-pos--trainer' : ''}`}>
       <header className="o-be-nav o-be-nav--light">
         <div className="o-be-nav__brand">
           <BrandMark />
@@ -342,11 +342,8 @@ export function OdooBackendLayout() {
                     <button type="button" role="menuitem" className="o-be-dropdown__item" onClick={() => { setMenuOpen(false); navigate('/pos/backend/trainer-requests'); }}>
                       Requests
                     </button>
-                    <button type="button" role="menuitem" className="o-be-dropdown__item" onClick={() => { setMenuOpen(false); navigate('/pos/backend/my-slots'); }}>
-                      My slots
-                    </button>
-                    <button type="button" role="menuitem" className="o-be-dropdown__item" onClick={() => { setMenuOpen(false); navigate('/pos/backend/inventory'); }}>
-                      Inventory
+                    <button type="button" role="menuitem" className="o-be-dropdown__item" onClick={() => { setMenuOpen(false); navigate('/pos/backend/manage-activities'); }}>
+                      Manage activities
                     </button>
                     <button type="button" role="menuitem" className="o-be-dropdown__item" onClick={() => { setMenuOpen(false); navigate('/pos/backend/maintenance'); }}>
                       Maintenance

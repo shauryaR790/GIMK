@@ -1313,7 +1313,7 @@ export function MaintenancePage() {
         empty={records.length ? 'No tasks match these filters' : 'No maintenance tasks yet — add one from this page'}
       >
         {(page) => (
-      <table className="o-be-table gk-table">
+      <table className="o-be-table gk-table gk-trainer-maintenance">
         <thead><tr><th>Done</th><th>Task</th><th>Facility</th><th>Priority</th><th>Assigned to</th><th>Raised by</th><th>Status</th><th>Cost</th></tr></thead>
         <tbody>
           {take(rows, page).map((row) => (
@@ -1674,7 +1674,7 @@ function JoinRequestsList({
         empty={requests.length ? 'No requests match these filters' : route === 'TRAINER' ? 'No trainer requests yet — they arrive when someone registers with a trainer' : 'No requests yet — they arrive when someone registers or books a session'}
       >
         {(page) => (
-      <table className="o-be-table gk-table">
+      <table className={`o-be-table gk-table${route === 'TRAINER' ? ' gk-trainer-requests' : ''}`}>
         <thead>
           <tr>
             {route === 'TRAINER' ? (
@@ -1963,7 +1963,7 @@ export function TrainerActivitiesPage() {
         empty={`No members added to ${sport} yet — search above to add one`}
       >
         {(page) => (
-          <table className="o-be-table gk-table">
+          <table className="o-be-table gk-table gk-trainer-roster">
             <thead><tr><th>Member</th><th>Member No</th><th>Current activity</th><th>Status</th><th /></tr></thead>
             <tbody>
               {take(roster, page).map((member) => {
@@ -1996,7 +1996,7 @@ export function TrainerActivitiesPage() {
 
       <h3 className="gk-section">Recent attendance history</h3>
       <div className="o-be-table-wrap">
-        <table className="o-be-table gk-table">
+        <table className="o-be-table gk-table gk-trainer-history">
           <thead><tr><th>Member</th><th>Activity</th><th>In</th><th>Out</th><th>Recorded by</th></tr></thead>
           <tbody>
             {(historyLoad.data?.checkIns ?? []).filter((row) => arenaSlug(row.facility_name).includes(arenaSlug(sport))).slice(0, 30).map((row) => (

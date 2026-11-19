@@ -10280,3 +10280,359 @@ html.o-foh-dark *::-webkit-scrollbar {
   display: none !important;
   background: transparent !important;
 }
+
+/* Trainer desk — compact mobile layout without hiding operational data. */
+@media (max-width: 720px) {
+  .odoo-pos--trainer .o-be-nav {
+    position: sticky;
+    min-height: 96px;
+    height: auto;
+    padding: 6px 8px 0;
+    flex-wrap: wrap;
+    align-content: start;
+    gap: 4px;
+  }
+
+  .odoo-pos--trainer .o-be-nav__brand {
+    flex: 1 1 auto;
+    min-height: 38px;
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .odoo-pos--trainer .o-be-nav__right {
+    min-height: 38px;
+    padding-left: 0;
+  }
+
+  .odoo-pos--trainer .o-be-nav__links--desk {
+    order: 3;
+    flex: 0 0 calc(100% + 16px);
+    width: calc(100% + 16px);
+    height: 44px;
+    margin: 0 -8px;
+    padding: 0 4px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+  }
+
+  .odoo-pos--trainer .o-be-nav__links--desk .o-be-nav__link {
+    min-height: 44px;
+    padding: 0 13px;
+    scroll-snap-align: start;
+    font-size: 13px;
+  }
+
+  .odoo-pos--trainer .o-be-control {
+    position: static;
+    min-height: 0;
+    padding: 8px 10px;
+    align-items: stretch;
+    flex-wrap: wrap;
+  }
+
+  .odoo-pos--trainer .o-be-control__left {
+    min-height: 36px;
+  }
+
+  .odoo-pos--trainer .o-be-control > .o-be-tools {
+    flex: 1 0 100%;
+    width: 100%;
+    margin: 0;
+    gap: 6px;
+  }
+
+  .odoo-pos--trainer .o-be-tools .o-be-search {
+    flex: 1 1 auto;
+    width: auto;
+    max-width: none;
+    min-width: 0;
+    height: 40px;
+  }
+
+  .odoo-pos--trainer .o-be-pager {
+    white-space: nowrap;
+    font-size: 11px;
+  }
+
+  .odoo-pos--trainer .o-be-page-btns,
+  .odoo-pos--trainer .o-be-view-switch {
+    flex-shrink: 0;
+  }
+
+  .odoo-pos--trainer .o-be-view-switch {
+    display: none;
+  }
+
+  .odoo-pos--trainer .o-be-body {
+    min-height: calc(100dvh - 150px);
+    padding: 10px;
+    overflow-x: hidden;
+  }
+
+  .odoo-pos--trainer .gk-arenas {
+    gap: 12px;
+  }
+
+  .odoo-pos--trainer .gk-arena {
+    min-width: 0;
+  }
+
+  .odoo-pos--trainer .gk-arena__field {
+    width: 100%;
+    min-height: 150px;
+  }
+
+  .odoo-pos--trainer .gk-arena__people {
+    grid-template-columns: repeat(auto-fill, 10px);
+  }
+
+  .odoo-pos--trainer .gk-activity-control,
+  .odoo-pos--trainer .gk-activity-add {
+    margin: 0 0 12px;
+  }
+
+  .odoo-pos--trainer .gk-activity-control {
+    padding: 12px;
+  }
+
+  .odoo-pos--trainer .gk-activity-control__top {
+    gap: 10px;
+  }
+
+  .odoo-pos--trainer .gk-activity-search,
+  .odoo-pos--trainer .gk-activity-search input,
+  .odoo-pos--trainer .gk-activity-control .gk-dd,
+  .odoo-pos--trainer .gk-activity-control .gk-dd__btn {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .odoo-pos--trainer .gk-activity-count {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .odoo-pos--trainer .gk-activity-dots {
+    grid-template-columns: repeat(10, minmax(12px, 1fr));
+  }
+
+  .odoo-pos--trainer .gk-activity-add__row {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .odoo-pos--trainer .gk-activity-add__row .gk-btn {
+    width: 100%;
+    min-height: 42px;
+  }
+
+  .odoo-pos--trainer .gk-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .odoo-pos--trainer .gk-toolbar > *,
+  .odoo-pos--trainer .gk-toolbar .gk-dd,
+  .odoo-pos--trainer .gk-toolbar .gk-dd__btn {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .odoo-pos--trainer .o-be-table-wrap,
+  .odoo-pos--trainer .gk-table {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
+
+  .odoo-pos--trainer .o-be-table {
+    min-width: 620px;
+  }
+
+  .odoo-pos--trainer .o-be-table th,
+  .odoo-pos--trainer .o-be-table td {
+    padding: 10px 9px;
+    white-space: normal;
+    vertical-align: top;
+  }
+
+  .odoo-pos--trainer .o-be-table td.gk-actions {
+    min-width: 120px;
+  }
+
+  .odoo-pos--trainer .gk-trainer-requests,
+  .odoo-pos--trainer .gk-trainer-roster,
+  .odoo-pos--trainer .gk-trainer-history,
+  .odoo-pos--trainer .gk-trainer-maintenance {
+    display: block;
+    min-width: 0;
+    overflow: visible;
+    border: 0;
+    background: transparent !important;
+  }
+
+  .odoo-pos--trainer .gk-trainer-requests thead,
+  .odoo-pos--trainer .gk-trainer-roster thead,
+  .odoo-pos--trainer .gk-trainer-history thead,
+  .odoo-pos--trainer .gk-trainer-maintenance thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .odoo-pos--trainer .gk-trainer-requests tbody,
+  .odoo-pos--trainer .gk-trainer-roster tbody,
+  .odoo-pos--trainer .gk-trainer-history tbody,
+  .odoo-pos--trainer .gk-trainer-maintenance tbody {
+    display: grid;
+    gap: 10px;
+  }
+
+  .odoo-pos--trainer .gk-trainer-requests tr,
+  .odoo-pos--trainer .gk-trainer-roster tr,
+  .odoo-pos--trainer .gk-trainer-history tr,
+  .odoo-pos--trainer .gk-trainer-maintenance tr {
+    display: grid;
+    padding: 10px 12px;
+    border: 1px solid #c5cdd6;
+    background: #ffffff;
+  }
+
+  .odoo-pos--trainer .gk-trainer-requests td,
+  .odoo-pos--trainer .gk-trainer-roster td,
+  .odoo-pos--trainer .gk-trainer-history td,
+  .odoo-pos--trainer .gk-trainer-maintenance td {
+    display: grid;
+    grid-template-columns: minmax(92px, 34%) minmax(0, 1fr);
+    gap: 10px;
+    min-width: 0 !important;
+    padding: 7px 0;
+    border: 0 !important;
+    border-bottom: 1px solid #e4e9ed !important;
+    overflow-wrap: anywhere;
+  }
+
+  .odoo-pos--trainer .gk-trainer-requests td:last-child,
+  .odoo-pos--trainer .gk-trainer-roster td:last-child,
+  .odoo-pos--trainer .gk-trainer-history td:last-child,
+  .odoo-pos--trainer .gk-trainer-maintenance td:last-child {
+    border-bottom: 0 !important;
+  }
+
+  .odoo-pos--trainer .gk-trainer-requests td::before,
+  .odoo-pos--trainer .gk-trainer-roster td::before,
+  .odoo-pos--trainer .gk-trainer-history td::before,
+  .odoo-pos--trainer .gk-trainer-maintenance td::before {
+    color: #425462;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .odoo-pos--trainer .gk-trainer-requests td:nth-child(1)::before { content: "Member"; }
+  .odoo-pos--trainer .gk-trainer-requests td:nth-child(2)::before { content: "Phone"; }
+  .odoo-pos--trainer .gk-trainer-requests td:nth-child(3)::before { content: "Sport"; }
+  .odoo-pos--trainer .gk-trainer-requests td:nth-child(4)::before { content: "Time"; }
+  .odoo-pos--trainer .gk-trainer-requests td:nth-child(5)::before { content: "Status"; }
+  .odoo-pos--trainer .gk-trainer-requests td:nth-child(6)::before { content: "Actions"; }
+
+  .odoo-pos--trainer .gk-trainer-roster td:nth-child(1)::before { content: "Member"; }
+  .odoo-pos--trainer .gk-trainer-roster td:nth-child(2)::before { content: "Member No"; }
+  .odoo-pos--trainer .gk-trainer-roster td:nth-child(3)::before { content: "Activity"; }
+  .odoo-pos--trainer .gk-trainer-roster td:nth-child(4)::before { content: "Status"; }
+  .odoo-pos--trainer .gk-trainer-roster td:nth-child(5)::before { content: "Action"; }
+
+  .odoo-pos--trainer .gk-trainer-history td:nth-child(1)::before { content: "Member"; }
+  .odoo-pos--trainer .gk-trainer-history td:nth-child(2)::before { content: "Activity"; }
+  .odoo-pos--trainer .gk-trainer-history td:nth-child(3)::before { content: "In"; }
+  .odoo-pos--trainer .gk-trainer-history td:nth-child(4)::before { content: "Out"; }
+  .odoo-pos--trainer .gk-trainer-history td:nth-child(5)::before { content: "Recorded by"; }
+
+  .odoo-pos--trainer .gk-trainer-maintenance td:nth-child(1)::before { content: "Done"; }
+  .odoo-pos--trainer .gk-trainer-maintenance td:nth-child(2)::before { content: "Task"; }
+  .odoo-pos--trainer .gk-trainer-maintenance td:nth-child(3)::before { content: "Facility"; }
+  .odoo-pos--trainer .gk-trainer-maintenance td:nth-child(4)::before { content: "Priority"; }
+  .odoo-pos--trainer .gk-trainer-maintenance td:nth-child(5)::before { content: "Assigned to"; }
+  .odoo-pos--trainer .gk-trainer-maintenance td:nth-child(6)::before { content: "Raised by"; }
+  .odoo-pos--trainer .gk-trainer-maintenance td:nth-child(7)::before { content: "Status"; }
+  .odoo-pos--trainer .gk-trainer-maintenance td:nth-child(8)::before { content: "Cost"; }
+
+  .odoo-pos--trainer .gk-trainer-requests td.gk-actions,
+  .odoo-pos--trainer .gk-trainer-roster td.gk-actions {
+    display: grid;
+    grid-template-columns: minmax(92px, 34%) minmax(0, 1fr);
+  }
+
+  .odoo-pos--trainer .gk-trainer-requests td.gk-actions > *,
+  .odoo-pos--trainer .gk-trainer-roster td.gk-actions > * {
+    grid-column: 2;
+    width: 100%;
+    margin: 0;
+  }
+
+  .odoo-pos--trainer .gk-trainer-requests .o-be-table__empty,
+  .odoo-pos--trainer .gk-trainer-roster .o-be-table__empty,
+  .odoo-pos--trainer .gk-trainer-history .o-be-table__empty,
+  .odoo-pos--trainer .gk-trainer-maintenance .o-be-table__empty {
+    display: block;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .odoo-pos--trainer .gk-trainer-requests .o-be-table__empty::before,
+  .odoo-pos--trainer .gk-trainer-roster .o-be-table__empty::before,
+  .odoo-pos--trainer .gk-trainer-history .o-be-table__empty::before,
+  .odoo-pos--trainer .gk-trainer-maintenance .o-be-table__empty::before {
+    content: none;
+  }
+
+  .odoo-pos--trainer td.gk-actions > button + button {
+    margin-left: 0;
+  }
+
+  .odoo-pos--trainer .gk-actions {
+    gap: 7px;
+  }
+
+  .odoo-pos--trainer .gk-actions .gk-btn {
+    min-height: 40px;
+    padding: 0 12px;
+  }
+
+  .odoo-pos--trainer .gk-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .odoo-pos--trainer .gk-inline {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .odoo-pos--trainer .gk-inline input,
+  .odoo-pos--trainer .gk-inline select,
+  .odoo-pos--trainer .gk-inline .gk-btn,
+  .odoo-pos--trainer .gk-inline button {
+    width: 100%;
+    min-height: 42px;
+  }
+
+  .odoo-pos--trainer .o-be-dropdown--right {
+    position: fixed;
+    top: 52px;
+    right: 8px;
+    left: 8px;
+    width: auto;
+    max-width: none;
+  }
+}
