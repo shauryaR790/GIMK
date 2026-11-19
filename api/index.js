@@ -5420,7 +5420,7 @@ async function processQueue(limit = 8) {
       }
       const attempts = row.attempts + 1;
       const permanent = result.permanent || attempts >= 5;
-      const wait = result.retryAfterMs ?? Math.min(60 * 60 * 1e3, 3e4 * 2 ** Math.max(0, attempts - 1));
+      const wait2 = result.retryAfterMs ?? Math.min(60 * 60 * 1e3, 3e4 * 2 ** Math.max(0, attempts - 1));
       if (permanent) {
         run(`UPDATE notification_queue SET status = 'FAILED', last_error = ? WHERE id = ?`, [result.error, row.id]);
         run(
@@ -5431,7 +5431,7 @@ async function processQueue(limit = 8) {
       } else {
         run(
           `UPDATE notification_queue SET status = 'QUEUED', next_attempt_at = ?, last_error = ? WHERE id = ?`,
-          [new Date(Date.now() + wait).toISOString(), result.error, row.id]
+          [new Date(Date.now() + wait2).toISOString(), result.error, row.id]
         );
       }
     }
@@ -113569,8 +113569,8 @@ var import_node_fs3 = require("node:fs");
 var import_blob = require("@vercel/blob");
 init_db();
 var KEY = "habsos.db";
+var LOCK_KEY = "habsos.db.lock";
 var seen = "";
-var blobWritable = null;
 function blobEnabled() {
   return Boolean(process.env.VERCEL || process.env.BLOB_READ_WRITE_TOKEN);
 }
@@ -113579,8 +113579,51 @@ function isBlobUnavailable(error) {
   const message = error instanceof Error ? error.message : String(error);
   return name === "BlobStoreSuspendedError" || /suspended/i.test(message) || /403 Forbidden/i.test(message) || /Failed to fetch blob/i.test(message);
 }
+function isLockBusy(error) {
+  const message = error instanceof Error ? error.message : String(error);
+  return error instanceof import_blob.BlobPreconditionFailedError || /already exists|precondition|conflict|409/i.test(message);
+}
+function wait(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+async function acquireDatabaseLock() {
+  if (!blobEnabled()) return async () => {
+  };
+  const deadline = Date.now() + 12e3;
+  while (Date.now() < deadline) {
+    try {
+      const lock2 = await (0, import_blob.put)(LOCK_KEY, JSON.stringify({ createdAt: (/* @__PURE__ */ new Date()).toISOString() }), {
+        access: "private",
+        addRandomSuffix: false,
+        allowOverwrite: false,
+        contentType: "application/json",
+        cacheControlMaxAge: 60
+      });
+      return async () => {
+        try {
+          await (0, import_blob.del)(LOCK_KEY, lock2.etag ? { ifMatch: lock2.etag } : void 0);
+        } catch (error) {
+          console.error("Could not release shared database lock.", error);
+        }
+      };
+    } catch (error) {
+      if (!isLockBusy(error)) throw error;
+      try {
+        const existing = await (0, import_blob.head)(LOCK_KEY);
+        if (Date.now() - existing.uploadedAt.getTime() > 3e4) {
+          await (0, import_blob.del)(LOCK_KEY, { ifMatch: existing.etag });
+          continue;
+        }
+      } catch (headError) {
+        if (!(headError instanceof import_blob.BlobNotFoundError) && !isLockBusy(headError)) throw headError;
+      }
+      await wait(180);
+    }
+  }
+  throw new Error("Database is busy. Please retry.");
+}
 async function pullDatabase(dest) {
-  if (!blobEnabled() || blobWritable === false) return "absent";
+  if (!blobEnabled()) return "absent";
   try {
     const meta = await (0, import_blob.head)(KEY);
     if (meta.etag && meta.etag === seen) return "current";
@@ -113593,21 +113636,16 @@ async function pullDatabase(dest) {
     const bytes = Buffer.from(await new Response(downloaded.stream).arrayBuffer());
     (0, import_node_fs3.writeFileSync)(`${dest}.incoming`, bytes);
     seen = downloaded.blob.etag || meta.etag;
-    blobWritable = true;
     return "written";
   } catch (error) {
     if (error instanceof import_blob.BlobNotFoundError) return "absent";
-    if (isBlobUnavailable(error)) {
-      blobWritable = false;
-      console.error("Shared database blob unavailable \u2014 using local SQLite only.", error);
-      return "absent";
-    }
-    console.error("Could not read the shared database.", error);
-    return "absent";
+    const message = isBlobUnavailable(error) ? "Shared database blob is unavailable." : "Could not read the shared database.";
+    console.error(message, error);
+    throw new Error(message, { cause: error });
   }
 }
 async function pushDatabase(src) {
-  if (!blobEnabled() || blobWritable === false) return;
+  if (!blobEnabled()) return;
   try {
     try {
       db.exec("PRAGMA wal_checkpoint(TRUNCATE)");
@@ -113617,18 +113655,15 @@ async function pushDatabase(src) {
       access: "private",
       addRandomSuffix: false,
       allowOverwrite: true,
+      ifMatch: seen || void 0,
       contentType: "application/octet-stream",
       cacheControlMaxAge: 60
     });
     if (saved.etag) seen = saved.etag;
-    blobWritable = true;
   } catch (error) {
-    if (isBlobUnavailable(error)) {
-      blobWritable = false;
-      console.error("Shared database blob unavailable \u2014 writes stay on this instance only.", error);
-      return;
-    }
-    console.error("Could not write the shared database.", error);
+    const message = error instanceof import_blob.BlobPreconditionFailedError ? "The database changed while saving. Please retry." : isBlobUnavailable(error) ? "Shared database persistence is unavailable." : "Could not persist the shared database.";
+    console.error(message, error);
+    throw new Error(message, { cause: error });
   }
 }
 
@@ -115374,14 +115409,12 @@ async function refresh() {
   const dest = process.env.DB_PATH || "/tmp/habsos.db";
   const status = await pullDatabase(dest);
   if (!booted) {
+    if (status === "absent" && blobEnabled()) {
+      throw new Error("The shared production database was not found.");
+    }
     if (status === "written") (0, import_node_fs5.renameSync)(`${dest}.incoming`, dest);
     await seed();
     booted = true;
-    try {
-      await pushDatabase(dest);
-    } catch (error) {
-      console.error("Initial database push failed \u2014 continuing with local SQLite.", error);
-    }
     return;
   }
   if (status === "written") adoptIncoming();
@@ -115392,11 +115425,45 @@ function isLive(req) {
 var maxDuration = 60;
 function handler(req, res) {
   return lock(async () => {
+    const method = req.method || "GET";
+    const mutating = method !== "GET" && method !== "HEAD";
+    let releaseDatabaseLock;
     try {
+      if (mutating) releaseDatabaseLock = await acquireDatabaseLock();
       await refresh();
       req.url = apiUrl(req);
       if (isLive(req)) {
         app(req, res);
+        return;
+      }
+      const finished = new Promise((resolve, reject) => {
+        res.once("finish", resolve);
+        res.once("error", reject);
+      });
+      if (mutating) {
+        const originalEnd = res.end.bind(res);
+        const endArgs = await new Promise((resolve, reject) => {
+          res.end = ((...args) => {
+            resolve(args);
+            return res;
+          });
+          try {
+            app(req, res);
+          } catch (error) {
+            reject(error);
+          }
+        });
+        try {
+          await pushDatabase(process.env.DB_PATH || "/tmp/habsos.db");
+          originalEnd(...endArgs);
+        } catch (error) {
+          console.error(error);
+          res.statusCode = 503;
+          res.removeHeader("Content-Length");
+          res.setHeader("Content-Type", "application/json");
+          originalEnd(JSON.stringify({ error: "The change could not be saved. Please retry.", code: "PERSISTENCE" }));
+        }
+        await finished;
         return;
       }
       await new Promise((resolve, reject) => {
@@ -115408,15 +115475,15 @@ function handler(req, res) {
           reject(error);
         }
       });
-      const method = req.method || "GET";
-      if (method !== "GET" && method !== "HEAD") await pushDatabase(process.env.DB_PATH || "/tmp/habsos.db");
     } catch (error) {
       console.error(error);
       if (!res.headersSent) {
-        res.statusCode = 500;
+        res.statusCode = 503;
         res.setHeader("Content-Type", "application/json");
-        res.end(JSON.stringify({ error: "Menu could not be loaded.", code: "SERVER" }));
+        res.end(JSON.stringify({ error: "The shared database is temporarily unavailable.", code: "DATABASE" }));
       }
+    } finally {
+      await releaseDatabaseLock?.();
     }
   });
 }
