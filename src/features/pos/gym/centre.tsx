@@ -752,8 +752,8 @@ export function BookingsPage() {
   const [confirmingId, setConfirmingId] = useState('');
   const facilities = useLoad<{ facilities: Facility[] }>('/api/gym/facilities');
   const path = `/api/gym/bookings?date=${view === 'day' ? date : ''}&facilityId=${facilityId}`;
-  const { data, error, reload: reloadBookings } = useLoad<{ bookings: Booking[] }>(path);
-  const { data: pendingData, error: pendingError, reload: reloadPending } = useLoad<{ requests: JoinRequest[] }>('/api/gym/join-requests?route=STAFF');
+  const { data, error } = useLoad<{ bookings: Booking[] }>(path);
+  const { data: pendingData, error: pendingError } = useLoad<{ requests: JoinRequest[] }>('/api/gym/join-requests?route=STAFF');
   const pendingSessions = useMemo(
     () => (pendingData?.requests ?? []).filter((row) => row.kind === 'SESSION' && (row.status === 'NEW' || row.status === 'CONTACTED')),
     [pendingData],
@@ -783,13 +783,9 @@ export function BookingsPage() {
       const result = await api<{ request: JoinRequest; booking?: Booking }>(`/api/gym/join-requests/${row.id}/approve`, { method: 'POST', body: '{}' });
       pushToast('Booking confirmed');
       if (result.booking?.startAt) {
-        const confirmedDate = new Date(result.booking.startAt).toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
-        setDate(confirmedDate);
-        setView('day');
-        setStage('all');
+        navigate(`/pos/backend/bookings/${result.booking.id}`);
+        return;
       }
-      await reloadPending();
-      await reloadBookings();
     } catch (err) {
       pushToast(err instanceof Error ? err.message : 'Could not confirm booking.', 'err');
     } finally {
