@@ -1,6 +1,6 @@
 import { renameSync } from 'node:fs';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { acquireDatabaseLock, blobEnabled, pullDatabase, pushDatabase } from './blobfile';
+import { pullDatabase, pushDatabase } from './blobfile';
 import { adoptIncoming } from './db';
 import { app } from './http';
 import { seed } from './seed';
@@ -42,12 +42,14 @@ async function refresh() {
   const dest = process.env.DB_PATH || '/tmp/habsos.db';
   const status = await pullDatabase(dest);
   if (!booted) {
-    if (status === 'absent' && blobEnabled()) {
-      throw new Error('The shared production database was not found.');
-    }
     if (status === 'written') renameSync(`${dest}.incoming`, dest);
     await seed();
     booted = true;
+    try {
+      await pushDatabase(dest);
+    } catch (error) {
+      console.error('Initial database push failed — continuing with local SQLite.', error);
+    }
     return;
   }
   if (status === 'written') adoptIncoming();
@@ -61,45 +63,11 @@ export const maxDuration = 60;
 
 export default function handler(req: IncomingMessage, res: ServerResponse) {
   return lock(async () => {
-    const method = req.method || 'GET';
-    const mutating = method !== 'GET' && method !== 'HEAD';
-    let releaseDatabaseLock: (() => Promise<void>) | undefined;
     try {
-      if (mutating) releaseDatabaseLock = await acquireDatabaseLock();
       await refresh();
       req.url = apiUrl(req);
       if (isLive(req)) {
         app(req, res);
-        return;
-      }
-      const finished = new Promise<void>((resolve, reject) => {
-        res.once('finish', resolve);
-        res.once('error', reject);
-      });
-      if (mutating) {
-        const originalEnd = res.end.bind(res);
-        const endArgs = await new Promise<unknown[]>((resolve, reject) => {
-          res.end = ((...args: unknown[]) => {
-            resolve(args);
-            return res;
-          }) as typeof res.end;
-          try {
-            app(req, res);
-          } catch (error) {
-            reject(error);
-          }
-        });
-        try {
-          await pushDatabase(process.env.DB_PATH || '/tmp/habsos.db');
-          (originalEnd as (...args: unknown[]) => ServerResponse)(...endArgs);
-        } catch (error) {
-          console.error(error);
-          res.statusCode = 503;
-          res.removeHeader('Content-Length');
-          res.setHeader('Content-Type', 'application/json');
-          originalEnd(JSON.stringify({ error: 'The change could not be saved. Please retry.', code: 'PERSISTENCE' }));
-        }
-        await finished;
         return;
       }
       await new Promise<void>((resolve, reject) => {
@@ -111,15 +79,15 @@ export default function handler(req: IncomingMessage, res: ServerResponse) {
           reject(error);
         }
       });
+      const method = req.method || 'GET';
+      if (method !== 'GET' && method !== 'HEAD') await pushDatabase(process.env.DB_PATH || '/tmp/habsos.db');
     } catch (error) {
       console.error(error);
       if (!res.headersSent) {
-        res.statusCode = 503;
+        res.statusCode = 500;
         res.setHeader('Content-Type', 'application/json');
-        res.end(JSON.stringify({ error: 'The shared database is temporarily unavailable.', code: 'DATABASE' }));
+        res.end(JSON.stringify({ error: 'Menu could not be loaded.', code: 'SERVER' }));
       }
-    } finally {
-      await releaseDatabaseLock?.();
     }
   });
 }
