@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  formatOdooINR,
   type PosConfig,
   type PosSession,
   type PosSessionStats,
@@ -19,105 +18,6 @@ type Dash = {
   stats: PosSessionStats;
   cards: Card[];
 };
-
-const CHART_W = 420;
-const CHART_H = 96;
-
-function activitySeries(series: number[]) {
-  if (!series.length) return [0, 0, 0];
-  const cumulative = series.every((value, index) => index === 0 || value + 0.01 >= series[index - 1]);
-  const raw = cumulative
-    ? series.map((value, index) => Math.max(0, value - (index ? series[index - 1] : 0)))
-    : series.map((value) => Math.max(0, value));
-  return [0, ...raw, 0];
-}
-
-function smoothSeries(values: number[]) {
-  const radius = 2;
-  return values.map((_, index) => {
-    let acc = 0;
-    let weight = 0;
-    for (let k = -radius; k <= radius; k += 1) {
-      const j = index + k;
-      if (j < 0 || j >= values.length) continue;
-      const w = Math.exp(-(k * k) / 2.2);
-      acc += values[j] * w;
-      weight += w;
-    }
-    return weight ? acc / weight : 0;
-  });
-}
-
-function chartGeometry(series: number[]) {
-  const values = smoothSeries(activitySeries(series));
-  const max = Math.max(...values, 0);
-  const base = CHART_H - 1;
-  const peak = 10;
-  const n = values.length;
-  const points = values.map((value, index) => {
-    const x = n <= 1 ? 0 : (index / (n - 1)) * CHART_W;
-    const y = max <= 0 ? base : base - (value / max) * (base - peak);
-    return { x, y };
-  });
-
-  let line = `M${points[0].x.toFixed(1)},${points[0].y.toFixed(1)}`;
-  for (let i = 0; i < points.length - 1; i += 1) {
-    const p0 = points[i - 1] ?? points[i];
-    const p1 = points[i];
-    const p2 = points[i + 1];
-    const p3 = points[i + 2] ?? p2;
-    const c1x = p1.x + (p2.x - p0.x) / 6;
-    const c1y = p1.y + (p2.y - p0.y) / 6;
-    const c2x = p2.x - (p3.x - p1.x) / 6;
-    const c2y = p2.y - (p3.y - p1.y) / 6;
-    line += ` C${c1x.toFixed(1)},${c1y.toFixed(1)} ${c2x.toFixed(1)},${c2y.toFixed(1)} ${p2.x.toFixed(1)},${p2.y.toFixed(1)}`;
-  }
-  const area = `${line} L${CHART_W},${base} L0,${base} Z`;
-  return { line, area, points, base, hasSales: max > 0 };
-}
-
-function SessionSparkline({
-  active,
-  series,
-  soldTotal,
-}: {
-  active: boolean;
-  series: number[];
-  soldTotal: number;
-}) {
-  const shapeKey = series.join(',');
-  if (!active) {
-    return (
-      <div className="o-pos-card__chart o-pos-card__chart--empty" aria-hidden>
-        <svg viewBox={`0 0 ${CHART_W} ${CHART_H}`} preserveAspectRatio="none">
-          <line x1="0" y1={CHART_H - 1} x2={CHART_W} y2={CHART_H - 1} stroke="#ececec" strokeWidth="1.5" />
-        </svg>
-      </div>
-    );
-  }
-
-  const { line, area, points, base, hasSales } = chartGeometry(series);
-
-  return (
-    <div
-      className="o-pos-card__chart"
-      role="img"
-      aria-label={`Session sales chart, ${formatOdooINR(soldTotal)} sold`}
-      title={`${formatOdooINR(soldTotal)} sold this session`}
-    >
-      <svg key={shapeKey} viewBox={`0 0 ${CHART_W} ${CHART_H}`} preserveAspectRatio="none">
-        <line x1="0" y1={base} x2={CHART_W} y2={base} className="o-pos-card__baseline" />
-        {hasSales ? <path d={area} className="o-pos-card__area" /> : null}
-        <path d={line} className={`o-pos-card__line${hasSales ? '' : ' is-flat'}`} />
-        {hasSales
-          ? points.filter((_, index) => index % 4 === 0).map((point) => (
-            <circle key={`${point.x}-${point.y}`} cx={point.x} cy={point.y} r="2.2" className="o-pos-card__dot" />
-          ))
-          : null}
-      </svg>
-    </div>
-  );
-}
 
 export function DashboardPage() {
   useTitle('Sports Centre Overview');
@@ -201,7 +101,7 @@ export function DashboardPage() {
     id: card.config.id,
     title: card.config.name,
     subtitle: open ? 'Register open' : 'Register closed',
-    meta: formatOdooINR(card.stats.soldTotal),
+    meta: gym ? `${gym.currentOccupancy} here now` : 'Loading activity',
     href: '/pos/app/register',
     when: card.session?.openedAt,
   }];
@@ -213,12 +113,12 @@ export function DashboardPage() {
   if (view === 'list') {
     return (
       <table className="o-be-table gk-table">
-        <thead><tr><th>Register</th><th>Status</th><th>Today</th></tr></thead>
+        <thead><tr><th>Register</th><th>Status</th><th>Total members</th></tr></thead>
         <tbody>
           <tr className="is-link" onClick={() => goFoH(card.config.id)}>
             <td><strong>{card.config.name}</strong></td>
             <td>{open ? 'Open' : 'Closed'}</td>
-            <td>{formatOdooINR(card.stats.soldTotal)}</td>
+            <td>{gym?.totalMembers ?? '—'}</td>
           </tr>
         </tbody>
       </table>
@@ -279,32 +179,20 @@ export function DashboardPage() {
                   <strong>{dateLabel}</strong>
                 </div>
                 <div className="o-pos-card__stat">
-                  <span>Opening</span>
-                  <strong>{formatOdooINR(card.stats.openingCash)}</strong>
+                  <span>Total members</span>
+                  <strong>{gym?.totalMembers ?? '—'}</strong>
                 </div>
                 <div className="o-pos-card__stat">
-                  <span>Today&apos;s revenue</span>
-                  <strong>
-                    {formatOdooINR(card.stats.soldTotal)} ({card.stats.soldOrders} sale
-                    {card.stats.soldOrders === 1 ? '' : 's'})
-                  </strong>
+                  <span>Today&apos;s bookings</span>
+                  <strong>{gym?.todaysBookings ?? '—'}</strong>
                 </div>
                 <div className="o-pos-card__stat">
-                  <span>Open sales</span>
-                  <strong>
-                    {formatOdooINR(card.stats.ongoingTotal)} ({card.stats.ongoingOrders} open
-                    {card.stats.ongoingOrders === 1 ? '' : 's'})
-                  </strong>
+                  <span>Pending requests</span>
+                  <strong>{gym?.pendingSessionRequests ?? '—'}</strong>
                 </div>
               </div>
             ) : null}
           </div>
-
-          <SessionSparkline
-            active={open}
-            series={card.stats.salesSeries ?? []}
-            soldTotal={card.stats.soldTotal}
-          />
         </article>
 
         {open ? (
@@ -331,9 +219,8 @@ export function DashboardPage() {
             <span>Pending member requests</span>
             <strong>{gym.pendingSessionRequests ?? 0}</strong>
           </article>
-          <article><span>Booking revenue</span><strong>{formatOdooINR(gym.todaysRevenue)}</strong></article>
           <article><span>Current occupancy</span><strong>{gym.currentOccupancy}/{gym.capacity}</strong></article>
-          <article><span>Pending payments</span><strong>{formatOdooINR(gym.pendingPayments)}</strong></article>
+          <article><span>Available capacity</span><strong>{Math.max(0, gym.capacity - gym.currentOccupancy)}</strong></article>
         </section>
       ) : null}
 

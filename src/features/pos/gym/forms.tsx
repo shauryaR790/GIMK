@@ -364,36 +364,6 @@ export function VisitorRecordPage() {
                 : 'Not in'}
             </strong>
           </Field>
-          <Field label="Last tap"><strong>{member?.lastInAt ? (member.tappedToday ? `Today ${clock(member.lastInAt)}` : stamp(member.lastInAt)) : 'Never'}</strong></Field>
-          <Field label="Visits"><strong>{member?.visits ?? profile?.checkIns.length ?? 0}</strong></Field>
-          <Field label="Time on services"><strong>{profile ? `${profile.timeUsedMinutes} minutes` : '—'}</strong></Field>
-          <Field label="Outstanding"><strong>{profile ? formatINR(profile.outstanding) : '—'}</strong></Field>
-          <Field label="WhatsApp">
-            <Dropdown
-              variant="field"
-              label="WhatsApp"
-              value={waConsent}
-              options={[
-                { value: 'UNKNOWN', label: 'Unknown' },
-                { value: 'OPT_IN', label: 'Opted in' },
-                { value: 'OPT_OUT', label: 'Opted out' },
-              ]}
-              onChange={setWaConsent}
-            />
-          </Field>
-          <Field label="Marketing WhatsApp">
-            <Dropdown
-              variant="field"
-              label="Marketing WhatsApp"
-              value={waMarketing}
-              options={[
-                { value: 'UNKNOWN', label: 'Unknown' },
-                { value: 'OPT_IN', label: 'Opted in' },
-                { value: 'OPT_OUT', label: 'Opted out' },
-              ]}
-              onChange={setWaMarketing}
-            />
-          </Field>
         </>
       )}
     />
