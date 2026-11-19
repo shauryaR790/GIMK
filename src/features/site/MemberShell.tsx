@@ -111,7 +111,7 @@ export function MemberShell() {
       }
       if (!data.member?.member) {
         clearMemberPass();
-        navigate('/login', { replace: true });
+        setLoadError('Your session is unavailable right now. Please reopen the member site.');
         return;
       }
       setHome(data);
@@ -121,7 +121,7 @@ export function MemberShell() {
       // Transient 5xx/network failures must not log members out.
       if (err instanceof ApiError && err.status === 401) {
         clearMemberPass();
-        navigate('/login', { replace: true, state: { error: err.message } });
+        setLoadError('Your session expired. Please open the member site again.');
         return;
       }
       setLoadError(err instanceof Error ? err.message : 'Could not load your account. Try again.');
