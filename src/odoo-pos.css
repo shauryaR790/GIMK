@@ -10711,6 +10711,14 @@ html.o-foh-dark *::-webkit-scrollbar {
     padding: 0 12px;
   }
 
+  .odoo-pos--trainer .gk-trainer-roster td.gk-actions .gk-btn {
+    width: 84px;
+    height: 36px;
+    min-height: 36px;
+    padding: 0 6px;
+    font-size: 12px;
+  }
+
   .odoo-pos--trainer .gk-cards {
     grid-template-columns: 1fr;
   }
