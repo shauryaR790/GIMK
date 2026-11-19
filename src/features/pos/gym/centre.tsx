@@ -5,7 +5,7 @@ import { formatINR } from '../../../../shared/domain';
 import { ARENA_SPORTS, arenaSlug } from '../../../../shared/activities';
 import { priorityLabel } from '../../../../shared/maintenance';
 import { api } from '../../../lib/api';
-import { printActivityQr, printDoorQr } from '../../../lib/printQr';
+import { gymkhanaPublicOrigin, printActivityQr, printDoorQr } from '../../../lib/printQr';
 import { useTitle } from '../../../lib/useTitle';
 import { pushToast } from '../../../components/Toast';
 import { getDeskMode } from '../staffSession';
@@ -584,7 +584,7 @@ export function FacilitiesPage() {
     return () => window.clearInterval(timer);
   }, [reload, boardLoad.reload]);
   useEffect(() => {
-    const origin = window.location.origin;
+    const origin = gymkhanaPublicOrigin();
     for (const board of boardLoad.data?.boards ?? []) {
       void QRCode.toDataURL(`${origin}/in/${board.slug}`, { margin: 0, width: 108 }).then((url) => {
         setCodes((current) => (current[board.slug] === url ? current : { ...current, [board.slug]: url }));

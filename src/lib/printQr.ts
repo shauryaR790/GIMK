@@ -9,8 +9,12 @@ function escapeHtml(value: string) {
     .replace(/"/g, '&quot;');
 }
 
+export function gymkhanaPublicOrigin() {
+  return window.location.hostname.endsWith('.vercel.app') ? 'https://gimk.vercel.app' : window.location.origin;
+}
+
 export async function doorCheckInUrl() {
-  return `${window.location.origin}/in`;
+  return `${gymkhanaPublicOrigin()}/in`;
 }
 
 export async function doorQrDataUrl(size = 640) {
@@ -27,7 +31,7 @@ export async function printTableQr(table: TableInfo, cafeName = 'After Dunes') {
 }
 
 export async function printActivityQr(sport: string, slug: string) {
-  const url = `${window.location.origin}/in/${encodeURIComponent(slug)}`;
+  const url = `${gymkhanaPublicOrigin()}/in/${encodeURIComponent(slug)}`;
   const src = await QRCode.toDataURL(url, { width: 560, margin: 1 });
   printQrHtml(
     `<article><h1>Gymkhana</h1><p>${escapeHtml(sport)}</p><img src="${src}" alt="Door QR"><p>Scan with camera</p></article>`,
