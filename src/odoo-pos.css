@@ -6079,6 +6079,7 @@ td.gk-actions > button + button {
 .gk-section {
   margin: 18px 0 8px;
   font: 600 15px/1.2 var(--o-font);
+  color: #111;
 }
 
 .gk-cards {
@@ -9243,11 +9244,143 @@ body:has(.o-login),
 .gk-dot {
   width: 10px;
   height: 10px;
-  background: #c62828;
+  border: 1px solid #dc2626;
+  background: #fecaca;
 }
 
 .gk-dot.is-in {
-  background: #2e7d32;
+  border-color: #16a34a;
+  background: #bbf7d0;
+}
+
+.gk-activity-control {
+  margin: 0 16px 18px;
+  padding: 16px;
+  border: 1px solid #b9c3ca;
+  background: #fff;
+}
+
+.gk-activity-control__top {
+  display: grid;
+  grid-template-columns: minmax(190px, 260px) minmax(260px, 1fr) auto;
+  gap: 14px;
+  align-items: end;
+}
+
+.gk-activity-search {
+  display: grid;
+  gap: 6px;
+  color: #111;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.gk-activity-count {
+  display: grid;
+  min-width: 100px;
+  color: #111;
+  text-align: right;
+}
+
+.gk-activity-count strong {
+  font-size: 26px;
+  line-height: 1;
+}
+
+.gk-activity-count span {
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+.gk-activity-dots {
+  display: grid;
+  grid-template-columns: repeat(20, minmax(12px, 1fr));
+  gap: 5px;
+  margin-top: 16px;
+}
+
+.gk-activity-box {
+  height: 16px;
+  border: 1px solid #dc2626;
+  background: #fecaca;
+}
+
+.gk-activity-box.is-in {
+  border-color: #16a34a;
+  background: #bbf7d0;
+}
+
+.gk-attendance-state {
+  display: inline-flex;
+  min-width: 54px;
+  justify-content: center;
+  padding: 5px 10px;
+  border: 1px solid;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.gk-attendance-state.is-in {
+  border-color: #16a34a;
+  background: #dcfce7;
+  color: #14532d;
+}
+
+.gk-attendance-state.is-out {
+  border-color: #dc2626;
+  background: #fee2e2;
+  color: #7f1d1d;
+}
+
+.gk-activity-add {
+  margin: 0 16px 18px;
+  border: 1px solid #b9c3ca;
+  background: #fff;
+}
+
+.gk-activity-add h3 {
+  margin: 0;
+  padding: 12px 14px;
+  border-bottom: 1px solid #d7dee3;
+  color: #111;
+  font-size: 14px;
+}
+
+.gk-activity-add__row {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid #e3e8eb;
+}
+
+.gk-activity-add__row:last-child {
+  border-bottom: 0;
+}
+
+.gk-activity-add__row span {
+  display: grid;
+  gap: 3px;
+  color: #111;
+}
+
+.gk-activity-add__row small {
+  color: #34434d;
+}
+
+@media (max-width: 720px) {
+  .gk-activity-control__top {
+    grid-template-columns: 1fr;
+  }
+
+  .gk-activity-count {
+    text-align: left;
+  }
+
+  .gk-activity-dots {
+    grid-template-columns: repeat(10, minmax(12px, 1fr));
+  }
 }
 
 @media (max-width: 1280px) {

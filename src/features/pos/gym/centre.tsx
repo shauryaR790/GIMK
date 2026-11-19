@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent, ty
 import { Navigate, useNavigate, useOutletContext, useSearchParams } from 'react-router-dom';
 import QRCode from 'qrcode';
 import { formatINR } from '../../../../shared/domain';
-import { ARENA_SLOTS, arenaSlug } from '../../../../shared/activities';
+import { ARENA_SPORTS, arenaSlug } from '../../../../shared/activities';
 import { priorityLabel } from '../../../../shared/maintenance';
 import { api } from '../../../lib/api';
 import { printActivityQr, printDoorQr } from '../../../lib/printQr';
@@ -13,7 +13,6 @@ import { ChromePagerTools, type BackendChromeContext } from '../odoo/OdooBackend
 import { ChromeRecords, type BoardItem } from '../odoo/chrome';
 import { BOOKING_STAGES, BOOKING_STATUS, BookingStages, bookingStageClass, Dropdown, describeAction, whenText } from './record';
 import { JOIN_STATUS, joinPayment, type JoinRequest } from './forms';
-import { SlotGrid, type HeldSlot } from './slots';
 type Member = {
   id: string;
   name: string;
@@ -329,7 +328,8 @@ function sortMembersByCode(list: Member[]) {
 export function MembersPage() {
   const navigate = useNavigate();
   const [params] = useSearchParams();
-  const tab = params.get('tab') || 'all';
+  const tab = (params.get('tab') || 'all') as string;
+  const rawTab = params.get('tab');
   const [extraFilter, setExtraFilter] = useState('');
   const [memberType, setMemberType] = useState('');
   const [picked, setPicked] = useState<string[]>([]);
@@ -354,7 +354,7 @@ export function MembersPage() {
     const timer = window.setInterval(() => { void people.reload(); }, 8000);
     return () => window.clearInterval(timer);
   }, [tab, people.reload]);
-  if (tab === 'review') {
+  if (rawTab && rawTab !== 'all' && rawTab !== 'in') {
     return <Navigate to="/pos/backend/people" replace />;
   }
   if (tab === 'requests') {
@@ -632,17 +632,13 @@ export function FacilitiesPage() {
               <span className="gk-arena__gear" />
             </button>
             <div className="gk-arena__people" aria-label={`${board.inside} in, ${board.people.length} registered on ${board.sport}`}>
-              {Array.from({ length: ARENA_SLOTS }, (_, slot) => {
-                const person = people[slot];
-                if (!person) return <span key={`open-${board.sport}-${slot}`} className="gk-dot" title="Open" />;
-                return (
-                  <span
-                    key={person.id}
-                    className={`gk-dot${person.inside ? ' is-in' : ''}`}
-                    title={`${person.name}${person.inside ? ' · in' : ''}`}
-                  />
-                );
-              })}
+              {people.map((person) => (
+                <span
+                  key={person.id}
+                  className={`gk-dot${person.inside ? ' is-in' : ''}`}
+                  title={`${person.name}${person.inside ? ' · in' : ' · out'}`}
+                />
+              ))}
             </div>
           </article>
           );
@@ -780,12 +776,8 @@ export function BookingsPage() {
     if (confirmingId) return;
     setConfirmingId(row.id);
     try {
-      const result = await api<{ request: JoinRequest; booking?: Booking }>(`/api/gym/join-requests/${row.id}/approve`, { method: 'POST', body: '{}' });
+      await api<{ request: JoinRequest; booking?: Booking }>(`/api/gym/join-requests/${row.id}/approve`, { method: 'POST', body: '{}' });
       pushToast('Booking confirmed');
-      if (result.booking?.startAt) {
-        navigate(`/pos/backend/bookings/${result.booking.id}`);
-        return;
-      }
     } catch (err) {
       pushToast(err instanceof Error ? err.message : 'Could not confirm booking.', 'err');
     } finally {
@@ -1801,52 +1793,219 @@ export function MembershipRequestsPage() {
   return <JoinRequestsList route="STAFF" />;
 }
 
-export function MySlotsPage() {
-  const [busy, setBusy] = useState(false);
-  const [saveError, setSaveError] = useState('');
-  const { data, error: loadError, reload } = useLoad<{
-    trainer: { id: string; name: string; specialization: string; freeSlots: string[]; availability: string } | null;
-    heldSlots: HeldSlot[];
-  }>('/api/gym/me/trainer');
-  const [freeSlots, setFreeSlots] = useState<string[]>([]);
-  const trainer = data?.trainer;
-  useEffect(() => {
-    setFreeSlots(trainer?.freeSlots ?? []);
-  }, [trainer?.id, trainer?.freeSlots]);
+type AttendanceRow = {
+  id: string;
+  customer_id: string | null;
+  member_name: string;
+  facility_name: string;
+  checked_in_at: string;
+  checked_out_at: string | null;
+  checked_in_by: string;
+};
 
-  function submit() {
-    if (!trainer || busy) return;
-    setBusy(true);
-    setSaveError('');
-    void api('/api/gym/me/trainer', { method: 'PATCH', body: JSON.stringify({ freeSlots }) })
-      .then(() => {
-        pushToast('Slots saved');
-        return reload();
-      })
-      .catch((err: unknown) => setSaveError(err instanceof Error ? err.message : 'Could not save slots.'))
-      .finally(() => setBusy(false));
+export function TrainerActivitiesPage() {
+  const [sport, setSport] = useState<string | null>(null);
+  const [query, setQuery] = useState('');
+  const [busyId, setBusyId] = useState('');
+  const membersLoad = useLoad<{ members: Member[] }>('/api/gym/members?filter=all');
+  const boardsLoad = useLoad<{ boards: ArenaBoard[] }>('/api/gym/activities');
+  const historyLoad = useLoad<{ checkIns: AttendanceRow[] }>('/api/gym/checkins');
+  const members = sortMembersByCode(membersLoad.data?.members ?? []);
+  const boards = boardsLoad.data?.boards ?? [];
+  const board = boards.find((row) => row.sport === sport);
+  const rosterIds = new Set((board?.people ?? []).map((person) => person.id));
+  const needle = query.trim().toLowerCase();
+  const roster = members.filter((member) => rosterIds.has(member.id));
+  const candidates = members
+    .filter((member) => !rosterIds.has(member.id))
+    .filter((member) => !needle || `${member.name} ${member.memberCode} ${member.mobile}`.toLowerCase().includes(needle));
+  const error = membersLoad.error || boardsLoad.error || historyLoad.error;
+
+  async function setInside(member: Member, inside: boolean) {
+    if (busyId || !sport) return;
+    setBusyId(member.id);
+    try {
+      await api('/api/gym/activity-attendance', {
+        method: 'POST',
+        body: JSON.stringify({ customerId: member.id, sport, inside }),
+      });
+      pushToast(`${member.name} marked ${inside ? `in at ${sport}` : 'out'}`);
+      await Promise.all([membersLoad.reload(), boardsLoad.reload(), historyLoad.reload()]);
+    } catch (err) {
+      pushToast(err instanceof Error ? err.message : 'Could not update attendance.', 'err');
+    } finally {
+      setBusyId('');
+    }
+  }
+
+  async function addMember(member: Member) {
+    if (busyId || !sport) return;
+    setBusyId(member.id);
+    try {
+      await api('/api/gym/activity-members', {
+        method: 'POST',
+        body: JSON.stringify({ customerId: member.id, sport }),
+      });
+      pushToast(`${member.name} added to ${sport}`);
+      setQuery('');
+      await boardsLoad.reload();
+    } catch (err) {
+      pushToast(err instanceof Error ? err.message : 'Could not add that member.', 'err');
+    } finally {
+      setBusyId('');
+    }
+  }
+
+  if (!sport) {
+    return (
+      <Shell title="Manage activities" error={error}>
+        <Head title="Manage activities" />
+        <div className="gk-arenas">
+          {boards.map((entry) => {
+            const people = arenaPeople(entry.people);
+            return (
+              <article key={entry.sport} className="gk-arena">
+                <header className="gk-arena__head">
+                  <div>
+                    <h3>{entry.sport}</h3>
+                    <p>{entry.inside} in · {entry.people.length} registered</p>
+                  </div>
+                </header>
+                <button
+                  type="button"
+                  className={`gk-arena__field is-${arenaSlug(entry.sport)}`}
+                  aria-label={`Manage ${entry.sport}`}
+                  onClick={() => { setSport(entry.sport); setQuery(''); }}
+                >
+                  <span className="gk-arena__paint" />
+                  <span className="gk-arena__mark" />
+                  <span className="gk-arena__gear" />
+                </button>
+                <div className="gk-arena__people" aria-label={`${entry.inside} in, ${entry.people.length} registered on ${entry.sport}`}>
+                  {people.map((person) => (
+                    <span
+                      key={person.id}
+                      className={`gk-dot${person.inside ? ' is-in' : ''}`}
+                      title={`${person.name}${person.inside ? ' · in' : ' · out'}`}
+                    />
+                  ))}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </Shell>
+    );
   }
 
   return (
-    <Shell title="My slots" error={loadError || saveError}>
-      <Head title="My slots">
-        {trainer ? (
-          <button type="button" className="gk-btn" disabled={busy} onClick={submit}>
-            {busy ? 'Saving…' : 'Save slots'}
-          </button>
-        ) : null}
+    <Shell title={sport} error={error}>
+      <Head title={sport}>
+        <button type="button" className="gk-btn" onClick={() => { setSport(null); setQuery(''); }}>All activities</button>
       </Head>
-      {!trainer ? (
-        <p className="o-be-table__empty">No trainer profile is linked to this login. Ask the desk to match your email on a trainer record.</p>
-      ) : (
-        <div className="gk-myslots">
-          <p className="gk-myslots__who">
-            <strong>{trainer.name}</strong>
-            <span>{trainer.specialization || 'Trainer'}</span>
-          </p>
-          <SlotGrid value={freeSlots} onChange={setFreeSlots} held={data?.heldSlots ?? []} />
+      <section className="gk-activity-control" aria-label="Activity attendance">
+        <div className="gk-activity-control__top">
+          <Dropdown
+            label="Activity"
+            value={sport}
+            options={ARENA_SPORTS.map((name) => ({ value: name, label: name }))}
+            onChange={(value) => { setSport(value); setQuery(''); }}
+          />
+          <label className="gk-activity-search">
+            <span>Add member to {sport}</span>
+            <input
+              className="gk-input"
+              value={query}
+              placeholder="Name, member number or phone"
+              onChange={(event) => setQuery(event.target.value)}
+            />
+          </label>
+          <div className="gk-activity-count">
+            <strong>{board?.inside ?? 0}</strong>
+            <span>inside now</span>
+          </div>
         </div>
-      )}
+        <div className="gk-activity-dots" aria-label={`${board?.inside ?? 0} members inside ${sport}`}>
+          {(board?.people ?? []).map((person) => (
+            <span key={person.id} className={`gk-activity-box${person.inside ? ' is-in' : ''}`} title={`${person.name} · ${person.inside ? 'in' : 'out'}`} />
+          ))}
+        </div>
+      </section>
+
+      {query ? (
+        <section className="gk-activity-add" aria-label={`Add member to ${sport}`}>
+          <h3>Search results</h3>
+          {candidates.slice(0, 12).map((member) => (
+            <div key={member.id} className="gk-activity-add__row">
+              <span><strong>{member.name}</strong><small>{member.memberCode || 'No member number'} · {phoneLabel(member.mobile)}</small></span>
+              <button type="button" className="gk-btn gk-btn--sm gk-btn--primary" disabled={Boolean(busyId)} onClick={() => void addMember(member)}>
+                {busyId === member.id ? 'Adding…' : `Add to ${sport}`}
+              </button>
+            </div>
+          ))}
+          {!candidates.length ? <p className="o-be-table__empty">No unassigned members match that search</p> : null}
+        </section>
+      ) : null}
+
+      <ChromeRecords
+        items={roster.map((member) => ({
+          id: member.id,
+          title: member.name,
+          subtitle: `${member.memberCode || 'No member number'} · ${phoneLabel(member.mobile)}`,
+          meta: member.hereNow ? `In · ${member.hereSport || member.hereNow}` : 'Out',
+        }))}
+        empty={`No members added to ${sport} yet — search above to add one`}
+      >
+        {(page) => (
+          <table className="o-be-table gk-table">
+            <thead><tr><th>Member</th><th>Member No</th><th>Current activity</th><th>Status</th><th /></tr></thead>
+            <tbody>
+              {take(roster, page).map((member) => {
+                const inSelected = Boolean(member.hereNow && arenaSlug(member.hereSport || member.hereNow) === arenaSlug(sport));
+                return (
+                  <tr key={member.id}>
+                    <td><strong>{member.name}</strong><div className="gk-muted">{phoneLabel(member.mobile)}</div></td>
+                    <td>{member.memberCode || '—'}</td>
+                    <td>{member.hereSport || member.hereNow || '—'}</td>
+                    <td><span className={`gk-attendance-state ${member.hereNow ? 'is-in' : 'is-out'}`}>{member.hereNow ? 'In' : 'Out'}</span></td>
+                    <td className="gk-actions">
+                      {member.hereNow ? (
+                        <>
+                          {!inSelected ? <button type="button" className="gk-btn gk-btn--sm" disabled={Boolean(busyId)} onClick={() => void setInside(member, true)}>Move to {sport}</button> : null}
+                          <button type="button" className="gk-btn gk-btn--sm" disabled={Boolean(busyId)} onClick={() => void setInside(member, false)}>{busyId === member.id ? 'Saving…' : 'Mark out'}</button>
+                        </>
+                      ) : (
+                        <button type="button" className="gk-btn gk-btn--sm gk-btn--primary" disabled={Boolean(busyId)} onClick={() => void setInside(member, true)}>
+                          {busyId === member.id ? 'Saving…' : `Mark in · ${sport}`}
+                        </button>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        )}
+      </ChromeRecords>
+
+      <h3 className="gk-section">Recent attendance history</h3>
+      <div className="o-be-table-wrap">
+        <table className="o-be-table gk-table">
+          <thead><tr><th>Member</th><th>Activity</th><th>In</th><th>Out</th><th>Recorded by</th></tr></thead>
+          <tbody>
+            {(historyLoad.data?.checkIns ?? []).filter((row) => arenaSlug(row.facility_name).includes(arenaSlug(sport))).slice(0, 30).map((row) => (
+              <tr key={row.id}>
+                <td>{row.member_name}</td>
+                <td>{row.facility_name}</td>
+                <td>{when(row.checked_in_at)}</td>
+                <td>{row.checked_out_at ? when(row.checked_out_at) : 'Inside now'}</td>
+                <td>{row.checked_in_by || 'Desk'}</td>
+              </tr>
+            ))}
+            {!(historyLoad.data?.checkIns ?? []).some((row) => arenaSlug(row.facility_name).includes(arenaSlug(sport))) ? <tr><td colSpan={5} className="o-be-table__empty">No attendance history for {sport} yet</td></tr> : null}
+          </tbody>
+        </table>
+      </div>
     </Shell>
   );
 }

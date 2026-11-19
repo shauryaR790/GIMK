@@ -109737,6 +109737,7 @@ __export(gymkhana_exports, {
   ID_TYPES: () => ID_TYPES,
   STAFF_ROLES: () => STAFF_ROLES,
   activityBoard: () => activityBoard,
+  addMemberActivity: () => addMemberActivity,
   approveJoinRequest: () => approveJoinRequest,
   checkIn: () => checkIn,
   checkOut: () => checkOut,
@@ -109783,6 +109784,7 @@ __export(gymkhana_exports, {
   saveTrainer: () => saveTrainer,
   scanActivityGate: () => scanActivityGate,
   seedGymkhana: () => seedGymkhana,
+  setActivityAttendance: () => setActivityAttendance,
   setBookingStatus: () => setBookingStatus,
   setMembershipStatus: () => setMembershipStatus,
   slotsFor: () => slotsFor,
@@ -111002,6 +111004,52 @@ function checkOut(checkInId, actor) {
   run("UPDATE check_ins SET checked_out_at = ? WHERE id = ?", [nowIso2(), checkInId]);
   audit(actor, "CHECK_OUT", "check_in", checkInId, "Checked out");
   return { ok: true };
+}
+function setActivityAttendance(customerId, sportInput, inside, actor) {
+  const member = get(
+    "SELECT id, name FROM customers WHERE id = ? AND cafe_id = ?",
+    [customerId, CAFE_ID]
+  );
+  if (!member) throw new AppError(404, "MEMBER", "Member not found.");
+  const open = get(
+    "SELECT id, facility_name FROM check_ins WHERE cafe_id = ? AND customer_id = ? AND checked_out_at IS NULL ORDER BY checked_in_at DESC LIMIT 1",
+    [CAFE_ID, member.id]
+  );
+  if (!inside) {
+    if (!open) return { ok: true, already: true };
+    checkOut(open.id, actor);
+    return { ok: true, checkInId: open.id };
+  }
+  const sport = matchArena(sportInput) || sportFromSlug(sportInput);
+  if (!sport) throw new AppError(400, "SPORT", "Choose an activity.");
+  const facility = listFacilities().find((row) => matchArena(row.sport) === sport || matchArena(row.name) === sport);
+  const facilityName = facility?.name ?? sport;
+  if (open && matchArena(open.facility_name) === sport) {
+    return { ok: true, already: true, checkInId: open.id };
+  }
+  if (open) checkOut(open.id, actor);
+  const id = (0, import_node_crypto9.randomUUID)();
+  run(
+    `INSERT INTO check_ins (id, cafe_id, customer_id, member_name, booking_id, facility_name, kind, fee, payment_status, checked_in_at, checked_out_at, checked_in_by)
+     VALUES (?, ?, ?, ?, NULL, ?, 'MEMBER', 0, 'UNPAID', ?, NULL, ?)`,
+    [id, CAFE_ID, member.id, member.name, facilityName, nowIso2(), actor]
+  );
+  audit(actor, "ACTIVITY_IN", "check_in", id, `${member.name} \xB7 ${sport}`);
+  return { ok: true, checkInId: id, sport, facility: facilityName };
+}
+function addMemberActivity(customerId, sportInput, actor) {
+  const sport = matchArena(sportInput) || sportFromSlug(sportInput);
+  if (!sport) throw new AppError(400, "SPORT", "Choose an activity.");
+  const member = get(
+    "SELECT id, name, access_interest FROM customers WHERE id = ? AND cafe_id = ?",
+    [customerId, CAFE_ID]
+  );
+  if (!member) throw new AppError(404, "MEMBER", "Member not found.");
+  if (listedArenas(member.access_interest).includes(sport)) return { ok: true, already: true };
+  const access = [member.access_interest.trim(), sport].filter(Boolean).join(", ");
+  run("UPDATE customers SET access_interest = ? WHERE id = ?", [access, member.id]);
+  audit(actor, "ACTIVITY_MEMBER_ADDED", "customer", member.id, `${member.name} \xB7 ${sport}`);
+  return { ok: true, sport };
 }
 function overview() {
   const today = (/* @__PURE__ */ new Date()).toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
@@ -112963,7 +113011,7 @@ function registerGymRoutes(app2, deps) {
   app2.post("/api/gym/bookings/:id/refund", allow("CASHIER", "RECEPTIONIST"), wrap2((req, res) => {
     res.json(refundBooking(String(req.params.id), actor(req).name));
   }));
-  app2.get("/api/gym/checkins", allow("RECEPTIONIST", "CASHIER"), wrap2((_req, res) => {
+  app2.get("/api/gym/checkins", allow("RECEPTIONIST", "CASHIER", "COACH"), wrap2((_req, res) => {
     res.json({
       checkIns: all(
         "SELECT * FROM check_ins WHERE cafe_id = ? ORDER BY checked_in_at DESC LIMIT 80",
@@ -112971,11 +113019,17 @@ function registerGymRoutes(app2, deps) {
       )
     });
   }));
-  app2.post("/api/gym/checkins", allow("RECEPTIONIST", "CASHIER"), wrap2((req, res) => {
+  app2.post("/api/gym/checkins", allow("RECEPTIONIST", "CASHIER", "COACH"), wrap2((req, res) => {
     res.json(checkIn(req.body, actor(req).name));
   }));
-  app2.post("/api/gym/checkins/:id/out", allow("RECEPTIONIST", "CASHIER"), wrap2((req, res) => {
+  app2.post("/api/gym/checkins/:id/out", allow("RECEPTIONIST", "CASHIER", "COACH"), wrap2((req, res) => {
     res.json(checkOut(String(req.params.id), actor(req).name));
+  }));
+  app2.post("/api/gym/activity-attendance", allow("COACH", "RECEPTIONIST", "CASHIER"), wrap2((req, res) => {
+    res.json(setActivityAttendance(String(req.body?.customerId ?? ""), String(req.body?.sport ?? ""), Boolean(req.body?.inside), actor(req).name));
+  }));
+  app2.post("/api/gym/activity-members", allow("COACH", "RECEPTIONIST", "CASHIER"), wrap2((req, res) => {
+    res.json(addMemberActivity(String(req.body?.customerId ?? ""), String(req.body?.sport ?? ""), actor(req).name));
   }));
   app2.get("/api/gym/classes", allow("COACH", "RECEPTIONIST"), wrap2((_req, res) => {
     res.json({

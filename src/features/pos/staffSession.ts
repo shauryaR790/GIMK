@@ -14,23 +14,20 @@ export const EMPLOYEE_LINKS = [
   { to: '/pos/backend/bookings', label: 'Bookings' },
   { to: '/pos/backend/people', label: 'Active users' },
   { to: '/pos/backend/quickplans', label: 'Quick plans' },
-  { to: '/pos/backend/shift', label: 'Shift' },
   { to: '/pos/backend/facilities', label: 'Activities' },
   { to: '/pos/backend/maintenance', label: 'Maintenance' },
-  { to: '/pos/backend/inventory', label: 'Inventory' },
 ] as const;
 
 /** Trainer desk: coaching requests, own slots, inventory, maintenance only. */
 export const TRAINER_LINKS = [
   { to: '/pos/backend/trainer-requests', label: 'Requests', end: false },
-  { to: '/pos/backend/my-slots', label: 'My slots', end: false },
-  { to: '/pos/backend/inventory', label: 'Inventory', end: false },
+  { to: '/pos/backend/manage-activities', label: 'Manage activities', end: false },
   { to: '/pos/backend/maintenance', label: 'Maintenance', end: false },
 ] as const;
 
 const TRAINER_PATH_PREFIXES = [
   '/pos/backend/trainer-requests',
-  '/pos/backend/my-slots',
+  '/pos/backend/manage-activities',
   '/pos/backend/inventory',
   '/pos/backend/maintenance',
   '/pos/login',
@@ -39,10 +36,6 @@ const TRAINER_PATH_PREFIXES = [
 export const ACTIVE_USER_TABS = [
   { id: 'all', label: 'All', to: '/pos/backend/people' },
   { id: 'in', label: 'In now', to: '/pos/backend/people?tab=in' },
-  { id: 'members', label: 'Members', to: '/pos/backend/people?tab=members' },
-  { id: 'expiring', label: 'Expiring', to: '/pos/backend/people?tab=expiring' },
-  { id: 'requests', label: 'Desk requests', to: '/pos/backend/people?tab=requests' },
-  { id: 'plans', label: 'Plans', to: '/pos/backend/people?tab=plans' },
 ] as const;
 
 export function peopleTabId(pathname: string, tab: string | null) {
@@ -143,8 +136,8 @@ export function deskLinkActive(to: string, pathname: string, end = false) {
   if (to === '/pos/backend/trainer-requests') {
     return pathname.startsWith('/pos/backend/trainer-requests');
   }
-  if (to === '/pos/backend/my-slots') {
-    return pathname.startsWith('/pos/backend/my-slots');
+  if (to === '/pos/backend/manage-activities') {
+    return pathname.startsWith('/pos/backend/manage-activities');
   }
   return pathname.startsWith(to);
 }

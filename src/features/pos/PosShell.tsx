@@ -20,10 +20,9 @@ import {
   MaintenancePage,
   MembersPage,
   QuickPlansPage,
-  ShiftPage,
   NotificationsPage,
   SessionsPage,
-  MySlotsPage,
+  TrainerActivitiesPage,
   TrainerRequestsPage,
 } from './gym/centre';
 import {
@@ -34,7 +33,6 @@ import {
   MaintenanceRecordPage,
   ParticipantRecordPage,
   PlanRecordPage,
-  ShiftRecordPage,
   TrainerRecordPage,
   VisitorRecordPage,
 } from './gym/forms';
@@ -71,9 +69,7 @@ export default function PosShell() {
           <Route path="backend/visitors/new" element={<Navigate to="/pos/backend/people/new" replace />} />
           <Route path="backend/visitors/:id" element={<VisitorToPeople />} />
           <Route path="backend/visitors" element={<Navigate to="/pos/backend/people" replace />} />
-          <Route path="backend/shift/new" element={<ShiftRecordPage />} />
-          <Route path="backend/shift/:id" element={<ShiftRecordPage />} />
-          <Route path="backend/shift" element={<ShiftPage />} />
+          <Route path="backend/shift/*" element={<Navigate to="/pos" replace />} />
           <Route path="backend/memberships" element={<Navigate to="/pos/backend/people?tab=members" replace />} />
           <Route path="backend/plans/new" element={<PlanRecordPage />} />
           <Route path="backend/plans/:id" element={<PlanRecordPage />} />
@@ -84,7 +80,8 @@ export default function PosShell() {
           <Route path="backend/trainers" element={<Navigate to="/pos/backend/classes" replace />} />
           <Route path="backend/trainer-requests" element={<TrainerRequestsPage />} />
           <Route path="backend/trainer-requests/:id" element={<JoinRequestRecordPage route="TRAINER" />} />
-          <Route path="backend/my-slots" element={<MySlotsPage />} />
+          <Route path="backend/my-slots" element={<Navigate to="/pos/backend/manage-activities" replace />} />
+          <Route path="backend/manage-activities" element={<TrainerActivitiesPage />} />
           <Route path="backend/membership-requests" element={<Navigate to="/pos/backend/people?tab=requests" replace />} />
           <Route path="backend/membership-requests/:id" element={<JoinRequestRecordPage route="STAFF" />} />
           <Route path="backend/facilities/new" element={<FacilityRecordPage />} />

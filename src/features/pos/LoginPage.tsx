@@ -16,8 +16,7 @@ const DEMO_PIN = '2580';
 const DEMO_EMAIL = 'admin@habs.cafe';
 const DEMO_PASSWORD = 'habsos-admin';
 const TRAINER_EMAIL = 'neha.kapoor@gymkhana.local';
-
-type TrainerOption = { id: string; name: string; specialization: string; isActive?: boolean };
+const TRAINER_PASSWORD = '2580';
 
 export function LoginPage() {
   useTitle('Gymkhana');
@@ -30,8 +29,6 @@ export function LoginPage() {
   const [busy, setBusy] = useState(false);
   const [checking, setChecking] = useState(true);
   const [step, setStep] = useState<'desk' | 'trainer'>('desk');
-  const [trainers, setTrainers] = useState<TrainerOption[]>([]);
-  const [picked, setPicked] = useState('');
 
   useEffect(() => {
     let cancel = false;
@@ -42,14 +39,8 @@ export function LoginPage() {
         markStaffSession();
         const desk = deskModeFromRole(me.user.role);
         if (desk === 'trainer') {
-          const linked = await api<{ trainer: { id: string } | null }>('/api/gym/me/trainer');
-          if (linked.trainer?.id) {
-            setDeskMode('trainer');
-            navigate(DESK_HOMES.trainer, { replace: true });
-            return;
-          }
-          await openTrainerPicker();
-          setChecking(false);
+          setDeskMode('trainer');
+          navigate(DESK_HOMES.trainer, { replace: true });
           return;
         }
         setDeskMode(desk);
@@ -80,42 +71,29 @@ export function LoginPage() {
     return user;
   }
 
-  async function openTrainerPicker() {
-    markStaffSession();
-    setDeskMode('trainer');
-    const data = await api<{ trainers: TrainerOption[] }>('/api/gym/trainers');
-    const list = data.trainers.filter((row) => row.isActive !== false);
-    setTrainers(list);
-    setPicked(list[0]?.id ?? '');
+  function startTrainerDesk() {
+    setError(null);
+    setPassword('');
     setStep('trainer');
   }
 
-  async function startTrainerDesk() {
-    setBusy(true);
-    setError(null);
-    try {
-      await loginWith(TRAINER_EMAIL, DEMO_PASSWORD);
-      await openTrainerPicker();
-    } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'Trainer sign-in failed.');
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function confirmTrainer() {
-    if (!picked) {
-      setError('Choose who you are.');
+  async function submitTrainer(event: FormEvent) {
+    event.preventDefault();
+    if (!password) {
+      setError('Enter the trainer password.');
       return;
     }
     setBusy(true);
     setError(null);
     try {
-      await api('/api/gym/me/trainer/claim', { method: 'POST', body: JSON.stringify({ trainerId: picked }) });
+      if (password !== TRAINER_PASSWORD) throw new Error('Wrong trainer password.');
+      const user = await loginWith(TRAINER_EMAIL, DEMO_PASSWORD);
+      if (deskModeFromRole(user.role) !== 'trainer') throw new Error('This is not a trainer login.');
+      markStaffSession();
       setDeskMode('trainer');
       navigate(DESK_HOMES.trainer, { replace: true });
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'Could not open that trainer desk.');
+      setError(err instanceof ApiError ? err.message : err instanceof Error ? err.message : 'Trainer sign-in failed.');
     } finally {
       setBusy(false);
     }
@@ -150,7 +128,9 @@ export function LoginPage() {
     try {
       const user = await loginWith(email, password);
       if (deskModeFromRole(user.role) === 'trainer') {
-        await openTrainerPicker();
+        markStaffSession();
+        setDeskMode('trainer');
+        navigate(DESK_HOMES.trainer, { replace: true });
         return;
       }
       openDesk(user.role);
@@ -176,39 +156,26 @@ export function LoginPage() {
   if (step === 'trainer') {
     return (
       <main className="odoo-pos o-login">
-        <div className="o-login__card">
+        <form className="o-login__card" onSubmit={(event) => void submitTrainer(event)}>
           <div className="o-login__brand">
             <img src="/ui/gymkhana-mark.png" alt="" className="o-login__logo" width={48} height={48} />
             <div>
               <p className="o-login__eyebrow">Trainer desk</p>
-              <h1>Who are you?</h1>
+              <h1>Enter password</h1>
             </div>
           </div>
-          <p className="o-login__hint">Requests you approve are assigned to the trainer you pick.</p>
-          <fieldset className="o-login__who">
-            <legend>Trainer</legend>
-            <div className="o-login__who-row o-login__who-row--trainers">
-              {trainers.map((row) => (
-                <button
-                  key={row.id}
-                  type="button"
-                  className={`o-login__who-btn${picked === row.id ? ' is-on' : ''}`}
-                  onClick={() => setPicked(row.id)}
-                >
-                  <strong>{row.name}</strong>
-                  <span>{row.specialization || 'Trainer'}</span>
-                </button>
-              ))}
-            </div>
-          </fieldset>
+          <label className="o-login__field">
+            <span>Password</span>
+            <input type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} autoFocus />
+          </label>
           {error ? <p className="o-login__error" role="alert">{error}</p> : null}
-          <button type="button" className="o-btn o-btn--primary o-login__submit" disabled={busy || !picked} onClick={() => void confirmTrainer()}>
+          <button type="submit" className="o-btn o-btn--primary o-login__submit" disabled={busy || !password}>
             {busy ? 'Opening…' : 'Continue'}
           </button>
           <button type="button" className="o-login__toggle" disabled={busy} onClick={() => { setStep('desk'); setError(null); }}>
             Back to register login
           </button>
-        </div>
+        </form>
       </main>
     );
   }
@@ -238,7 +205,7 @@ export function LoginPage() {
         <button type="submit" className="o-btn o-btn--primary o-login__submit" disabled={busy} aria-busy={busy}>
           {busy ? 'Opening register…' : 'Enter register'}
         </button>
-        <button type="button" className="o-login__toggle" disabled={busy} onClick={() => void startTrainerDesk()}>
+        <button type="button" className="o-login__toggle" disabled={busy} onClick={startTrainerDesk}>
           Open trainer desk
         </button>
         <button type="button" className="o-login__toggle" onClick={() => setShowAdvanced((v) => !v)}>
