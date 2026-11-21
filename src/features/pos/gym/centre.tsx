@@ -453,6 +453,7 @@ export function MembersPage() {
         </ChromeRecords>
       ) : (
         <ChromeRecords
+          pageSize={300}
           items={members.map((member) => ({
             id: member.id,
             title: member.name,

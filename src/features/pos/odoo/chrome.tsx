@@ -14,7 +14,7 @@ export type BoardItem = {
   onOpen?: () => void;
 };
 
-export function useChromeBoard(items: BoardItem[]) {
+export function useChromeBoard(items: BoardItem[], pageSize = PAGE_SIZE) {
   const { search, view, setPagerLabel, setPager } = useOutletContext<BackendChromeContext>();
   const [page, setPage] = useState(0);
   const filtered = useMemo(() => {
@@ -23,10 +23,10 @@ export function useChromeBoard(items: BoardItem[]) {
     return items.filter((item) => `${item.title} ${item.subtitle ?? ''} ${item.meta ?? ''}`.toLowerCase().includes(needle));
   }, [items, search]);
   const total = filtered.length;
-  const pages = Math.max(1, Math.ceil(total / PAGE_SIZE) || 1);
+  const pages = Math.max(1, Math.ceil(total / pageSize) || 1);
   const safePage = Math.min(page, pages - 1);
-  const start = total ? safePage * PAGE_SIZE : 0;
-  const pageItems = filtered.slice(start, start + PAGE_SIZE);
+  const start = total ? safePage * pageSize : 0;
+  const pageItems = filtered.slice(start, start + pageSize);
   const from = total ? start + 1 : 0;
   const to = start + pageItems.length;
 
@@ -51,13 +51,15 @@ export function useChromeBoard(items: BoardItem[]) {
 export function ChromeRecords({
   items,
   empty,
+  pageSize,
   children,
 }: {
   items: BoardItem[];
   empty?: string;
+  pageSize?: number;
   children: (page: BoardItem[]) => ReactNode;
 }) {
-  const { view, pageItems } = useChromeBoard(items);
+  const { view, pageItems } = useChromeBoard(items, pageSize);
   if (view === 'kanban') return <KanbanBoard items={pageItems} empty={empty} />;
   if (view === 'activity') return <ActivityBoard items={pageItems} empty={empty} />;
   return <>{children(pageItems)}</>;
