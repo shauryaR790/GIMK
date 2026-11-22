@@ -1863,6 +1863,23 @@ export function TrainerActivitiesPage() {
     }
   }
 
+  async function removeMember(member: Member) {
+    if (busyId || !sport) return;
+    setBusyId(member.id);
+    try {
+      await api('/api/gym/activity-members', {
+        method: 'DELETE',
+        body: JSON.stringify({ customerId: member.id, sport }),
+      });
+      pushToast(`${member.name} removed from ${sport}`);
+      await Promise.all([membersLoad.reload(), boardsLoad.reload(), historyLoad.reload()]);
+    } catch (err) {
+      pushToast(err instanceof Error ? err.message : 'Could not remove that member.', 'err');
+    } finally {
+      setBusyId('');
+    }
+  }
+
   if (!sport) {
     return (
       <Shell title="Manage activities" error={error}>
@@ -1986,6 +2003,14 @@ export function TrainerActivitiesPage() {
                           {busyId === member.id ? 'Saving…' : 'Mark in'}
                         </button>
                       )}
+                      <button
+                        type="button"
+                        className="gk-btn gk-btn--sm gk-member-remove"
+                        disabled={Boolean(busyId)}
+                        onClick={() => void removeMember(member)}
+                      >
+                        Remove
+                      </button>
                     </td>
                   </tr>
                 );

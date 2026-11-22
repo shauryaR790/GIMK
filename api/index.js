@@ -109777,6 +109777,7 @@ __export(gymkhana_exports, {
   recordMemberPayment: () => recordMemberPayment,
   refundBooking: () => refundBooking,
   registerGymRoutes: () => registerGymRoutes,
+  removeMemberActivity: () => removeMemberActivity,
   saveFacility: () => saveFacility,
   saveMember: () => saveMember,
   saveMyTrainerSlots: () => saveMyTrainerSlots,
@@ -111049,6 +111050,24 @@ function addMemberActivity(customerId, sportInput, actor) {
   const access = [member.access_interest.trim(), sport].filter(Boolean).join(", ");
   run("UPDATE customers SET access_interest = ? WHERE id = ?", [access, member.id]);
   audit(actor, "ACTIVITY_MEMBER_ADDED", "customer", member.id, `${member.name} \xB7 ${sport}`);
+  return { ok: true, sport };
+}
+function removeMemberActivity(customerId, sportInput, actor) {
+  const sport = matchArena(sportInput) || sportFromSlug(sportInput);
+  if (!sport) throw new AppError(400, "SPORT", "Choose an activity.");
+  const member = get(
+    "SELECT id, name, access_interest FROM customers WHERE id = ? AND cafe_id = ?",
+    [customerId, CAFE_ID]
+  );
+  if (!member) throw new AppError(404, "MEMBER", "Member not found.");
+  const open = get(
+    "SELECT id, facility_name FROM check_ins WHERE cafe_id = ? AND customer_id = ? AND checked_out_at IS NULL ORDER BY checked_in_at DESC LIMIT 1",
+    [CAFE_ID, member.id]
+  );
+  if (open && matchArena(open.facility_name) === sport) checkOut(open.id, actor);
+  const access = String(member.access_interest || "").split(",").map((value) => value.trim()).filter((value) => value && matchArena(value) !== sport).join(", ");
+  run("UPDATE customers SET access_interest = ? WHERE id = ?", [access, member.id]);
+  audit(actor, "ACTIVITY_MEMBER_REMOVED", "customer", member.id, `${member.name} \xB7 ${sport}`);
   return { ok: true, sport };
 }
 function overview() {
@@ -113030,6 +113049,9 @@ function registerGymRoutes(app2, deps) {
   }));
   app2.post("/api/gym/activity-members", allow("COACH", "RECEPTIONIST", "CASHIER"), wrap2((req, res) => {
     res.json(addMemberActivity(String(req.body?.customerId ?? ""), String(req.body?.sport ?? ""), actor(req).name));
+  }));
+  app2.delete("/api/gym/activity-members", allow("COACH", "RECEPTIONIST", "CASHIER"), wrap2((req, res) => {
+    res.json(removeMemberActivity(String(req.body?.customerId ?? ""), String(req.body?.sport ?? ""), actor(req).name));
   }));
   app2.get("/api/gym/classes", allow("COACH", "RECEPTIONIST"), wrap2((_req, res) => {
     res.json({

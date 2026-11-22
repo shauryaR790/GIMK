@@ -1564,6 +1564,29 @@ export function addMemberActivity(customerId: string, sportInput: string, actor:
   return { ok: true, sport };
 }
 
+export function removeMemberActivity(customerId: string, sportInput: string, actor: string) {
+  const sport = matchArena(sportInput) || sportFromSlug(sportInput);
+  if (!sport) throw new AppError(400, 'SPORT', 'Choose an activity.');
+  const member = get<{ id: string; name: string; access_interest: string }>(
+    'SELECT id, name, access_interest FROM customers WHERE id = ? AND cafe_id = ?',
+    [customerId, CAFE_ID],
+  );
+  if (!member) throw new AppError(404, 'MEMBER', 'Member not found.');
+  const open = get<{ id: string; facility_name: string }>(
+    'SELECT id, facility_name FROM check_ins WHERE cafe_id = ? AND customer_id = ? AND checked_out_at IS NULL ORDER BY checked_in_at DESC LIMIT 1',
+    [CAFE_ID, member.id],
+  );
+  if (open && matchArena(open.facility_name) === sport) checkOut(open.id, actor);
+  const access = String(member.access_interest || '')
+    .split(',')
+    .map((value) => value.trim())
+    .filter((value) => value && matchArena(value) !== sport)
+    .join(', ');
+  run('UPDATE customers SET access_interest = ? WHERE id = ?', [access, member.id]);
+  audit(actor, 'ACTIVITY_MEMBER_REMOVED', 'customer', member.id, `${member.name} · ${sport}`);
+  return { ok: true, sport };
+}
+
 export function overview() {
   const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
   const members = get<{ n: number }>('SELECT COUNT(*) AS n FROM customers WHERE cafe_id = ?', [CAFE_ID])?.n ?? 0;
@@ -3833,6 +3856,9 @@ export function registerGymRoutes(
   }));
   app.post('/api/gym/activity-members', allow('COACH', 'RECEPTIONIST', 'CASHIER'), wrap((req, res) => {
     res.json(addMemberActivity(String(req.body?.customerId ?? ''), String(req.body?.sport ?? ''), actor(req).name));
+  }));
+  app.delete('/api/gym/activity-members', allow('COACH', 'RECEPTIONIST', 'CASHIER'), wrap((req, res) => {
+    res.json(removeMemberActivity(String(req.body?.customerId ?? ''), String(req.body?.sport ?? ''), actor(req).name));
   }));
 
   app.get('/api/gym/classes', allow('COACH', 'RECEPTIONIST'), wrap((_req, res) => {
