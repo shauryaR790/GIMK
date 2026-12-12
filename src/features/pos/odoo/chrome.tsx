@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useNavigate, useOutletContext } from 'react-router-dom';
+import { PosLoading } from '../PosLoading';
 import type { BackendChromeContext } from './OdooBackendLayout';
 
 export const PAGE_SIZE = 20;
@@ -51,15 +52,19 @@ export function useChromeBoard(items: BoardItem[], pageSize = PAGE_SIZE) {
 export function ChromeRecords({
   items,
   empty,
+  loaded = true,
   pageSize,
   children,
 }: {
   items: BoardItem[];
   empty?: string;
+  /** When false, show loading instead of an empty-state message. */
+  loaded?: boolean;
   pageSize?: number;
   children: (page: BoardItem[]) => ReactNode;
 }) {
   const { view, pageItems } = useChromeBoard(items, pageSize);
+  if (!loaded) return <PosLoading minHeight={240} />;
   if (view === 'kanban') return <KanbanBoard items={pageItems} empty={empty} />;
   if (view === 'activity') return <ActivityBoard items={pageItems} empty={empty} />;
   return <>{children(pageItems)}</>;

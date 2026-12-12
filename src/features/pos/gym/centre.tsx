@@ -101,9 +101,9 @@ type Booking = {
 function useLoad<T>(path: string) {
   const [data, setData] = useState<T | null>(null);
   const [error, setError] = useState('');
-  const [loading, setLoading] = useState(true);
+  const [ready, setReady] = useState(false);
   const reload = useCallback(async (options?: { background?: boolean }) => {
-    if (!options?.background) setLoading(true);
+    if (!options?.background) setReady(false);
     try {
       setData(await api<T>(path));
       setError('');
@@ -112,16 +112,16 @@ function useLoad<T>(path: string) {
       setError(message);
       if (!options?.background) pushToast(message, 'err');
     } finally {
-      if (!options?.background) setLoading(false);
+      if (!options?.background) setReady(true);
     }
   }, [path]);
   useEffect(() => {
     setData(null);
     setError('');
-    setLoading(true);
+    setReady(false);
     void reload();
-  }, [reload]);
-  return { data, error, reload, loading };
+  }, [path, reload]);
+  return { data, error, reload, ready, loading: !ready };
 }
 
 function Shell({ title, children, loading }: { title: string; children: ReactNode; error?: string; loading?: boolean }) {
@@ -417,6 +417,7 @@ export function MembersPage() {
       ) : null}
       {tab === 'plans' ? (
         <ChromeRecords
+          loaded={plansLoad.ready}
           items={plans.map((plan) => ({
             id: plan.id,
             title: plan.name,
@@ -470,6 +471,7 @@ export function MembersPage() {
       ) : (
         <ChromeRecords
           pageSize={300}
+          loaded={people.ready}
           items={members.map((member) => ({
             id: member.id,
             title: member.name,
@@ -561,7 +563,7 @@ export function MembersPage() {
                     )}
                   </tr>
                 ))}
-                {!members.length ? (
+                {people.ready && !members.length ? (
                   <tr>
                     <td colSpan={tab === 'in' ? 6 : 11} className="o-be-table__empty">
                       {tab === 'in'
