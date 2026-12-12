@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   type PosConfig,
@@ -9,6 +9,7 @@ import { api } from '../../../lib/api';
 import { useTitle } from '../../../lib/useTitle';
 import { usePos } from '../PosContext';
 import { OpeningCashModal } from './OpeningCashModal';
+import { PosLoading } from '../PosLoading';
 import { ActivityBoard, useChromeBoard } from './chrome';
 
 type Card = { config: PosConfig; session: PosSession | null; stats: PosSessionStats };
@@ -27,6 +28,8 @@ export function DashboardPage() {
   const [openingFor, setOpeningFor] = useState<string | null>(null);
   const [leaving, setLeaving] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [booting, setBooting] = useState(true);
+  const booted = useRef(false);
   const [gym, setGym] = useState<{
     totalMembers: number;
     activeMemberships: number;
@@ -40,12 +43,19 @@ export function DashboardPage() {
   const initial = (user?.name ?? 'S').trim().charAt(0).toUpperCase() || 'S';
 
   const load = useCallback(async () => {
-    const dash = await api<Dash>('/api/pos/dashboard');
-    setData(dash);
+    const silent = booted.current;
+    if (!silent) setBooting(true);
     try {
-      setGym(await api('/api/gym/overview'));
-    } catch {
-      setGym(null);
+      const dash = await api<Dash>('/api/pos/dashboard');
+      setData(dash);
+      try {
+        setGym(await api('/api/gym/overview'));
+      } catch {
+        setGym(null);
+      }
+    } finally {
+      booted.current = true;
+      if (!silent) setBooting(false);
     }
   }, []);
 
@@ -75,15 +85,8 @@ export function DashboardPage() {
   }
 
   if (error) return <p className="o-dash-error">{error}</p>;
-  if (!data) {
-    return (
-      <div className="o-loading" style={{ minHeight: 240 }}>
-        <div>
-          <div className="o-awning" />
-          <div className="o-loading-bar"><span /></div>
-        </div>
-      </div>
-    );
+  if (!data || booting) {
+    return <PosLoading minHeight={240} />;
   }
 
   const card = data.cards?.[0] ?? {

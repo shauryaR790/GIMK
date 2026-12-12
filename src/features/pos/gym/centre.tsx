@@ -8,6 +8,7 @@ import { api } from '../../../lib/api';
 import { gymkhanaPublicOrigin, printActivityQr, printDoorQr } from '../../../lib/printQr';
 import { useTitle } from '../../../lib/useTitle';
 import { pushToast } from '../../../components/Toast';
+import { PosLoading } from '../PosLoading';
 import { getDeskMode } from '../staffSession';
 import { ChromePagerTools, type BackendChromeContext } from '../odoo/OdooBackendLayout';
 import { ChromeRecords, type BoardItem } from '../odoo/chrome';
@@ -100,24 +101,38 @@ type Booking = {
 function useLoad<T>(path: string) {
   const [data, setData] = useState<T | null>(null);
   const [error, setError] = useState('');
-  const reload = useCallback(async () => {
+  const [loading, setLoading] = useState(true);
+  const reload = useCallback(async (options?: { background?: boolean }) => {
+    if (!options?.background) setLoading(true);
     try {
       setData(await api<T>(path));
       setError('');
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Could not load this page.';
       setError(message);
-      pushToast(message, 'err');
+      if (!options?.background) pushToast(message, 'err');
+    } finally {
+      if (!options?.background) setLoading(false);
     }
   }, [path]);
   useEffect(() => {
+    setData(null);
+    setError('');
+    setLoading(true);
     void reload();
   }, [reload]);
-  return { data, error, reload };
+  return { data, error, reload, loading };
 }
 
-function Shell({ title, children }: { title: string; children: ReactNode; error?: string }) {
+function Shell({ title, children, loading }: { title: string; children: ReactNode; error?: string; loading?: boolean }) {
   useTitle(title);
+  if (loading) {
+    return (
+      <section className="o-track">
+        <PosLoading />
+      </section>
+    );
+  }
   return (
     <section className="o-track">
       {children}
@@ -351,7 +366,7 @@ export function MembersPage() {
   const sports = Array.from(new Set((facs.data?.facilities ?? []).map((row) => row.sport).filter(Boolean))).sort();
   useEffect(() => {
     if (tab === 'requests' || tab === 'review' || tab === 'plans') return;
-    const timer = window.setInterval(() => { void people.reload(); }, 8000);
+    const timer = window.setInterval(() => { void people.reload({ background: true }); }, 8000);
     return () => window.clearInterval(timer);
   }, [tab, people.reload]);
   if (rawTab && rawTab !== 'all' && rawTab !== 'in') {
@@ -370,8 +385,9 @@ export function MembersPage() {
     );
   }
   const error = tab === 'plans' ? plansLoad.error : people.error;
+  const loading = tab === 'plans' ? plansLoad.loading : people.loading;
   return (
-    <Shell title="Active users" error={error}>
+    <Shell title="Active users" error={error} loading={loading}>
       <PeopleActions
         addLabel={tab === 'plans' ? 'Create plan' : 'Add member'}
         onAdd={() => navigate(tab === 'plans' ? '/pos/backend/plans/new' : '/pos/backend/people/new')}
@@ -572,15 +588,15 @@ function arenaPeople(people: ArenaPerson[]) {
 
 export function FacilitiesPage() {
   const navigate = useNavigate();
-  const { data, error, reload } = useLoad<{ facilities: Facility[] }>('/api/gym/facilities');
+  const { data, error, reload, loading } = useLoad<{ facilities: Facility[] }>('/api/gym/facilities');
   const boardLoad = useLoad<{ boards: ArenaBoard[] }>('/api/gym/activities');
   const [codes, setCodes] = useState<Record<string, string>>({});
   const facilities = data?.facilities ?? [];
   const boards = boardLoad.data?.boards ?? [];
   useEffect(() => {
     const timer = window.setInterval(() => {
-      void reload();
-      void boardLoad.reload();
+      void reload({ background: true });
+      void boardLoad.reload({ background: true });
     }, 8000);
     return () => window.clearInterval(timer);
   }, [reload, boardLoad.reload]);
@@ -593,7 +609,7 @@ export function FacilitiesPage() {
     }
   }, [boardLoad.data]);
   return (
-    <Shell title="Activities" error={error || boardLoad.error}>
+    <Shell title="Activities" error={error || boardLoad.error} loading={loading || boardLoad.loading}>
       <Head title="Activities">
         <button
           type="button"
@@ -703,14 +719,14 @@ export function FacilitiesPage() {
 
 export function QuickPlansPage() {
   const navigate = useNavigate();
-  const { data, error, reload } = useLoad<{ plans: Plan[] }>('/api/gym/plans');
+  const { data, error, reload, loading } = useLoad<{ plans: Plan[] }>('/api/gym/plans');
   const plans = (data?.plans ?? []).filter((plan) => plan.isActive);
   useEffect(() => {
-    const timer = window.setInterval(() => { void reload(); }, 15000);
+    const timer = window.setInterval(() => { void reload({ background: true }); }, 15000);
     return () => window.clearInterval(timer);
   }, [reload]);
   return (
-    <Shell title="Quick plans" error={error}>
+    <Shell title="Quick plans" error={error} loading={loading}>
       <Head title="Quick plans">
         <button type="button" className="gk-btn" onClick={() => navigate('/pos/backend/people?tab=plans')}>Manage plans</button>
         <button type="button" className="gk-btn gk-btn--primary" onClick={() => navigate('/pos/backend/plans/new')}>Create plan</button>
@@ -749,16 +765,16 @@ export function BookingsPage() {
   const [confirmingId, setConfirmingId] = useState('');
   const facilities = useLoad<{ facilities: Facility[] }>('/api/gym/facilities');
   const path = `/api/gym/bookings?date=${view === 'day' ? date : ''}&facilityId=${facilityId}`;
-  const { data, error, reload: reloadBookings } = useLoad<{ bookings: Booking[] }>(path);
-  const { data: pendingData, error: pendingError, reload: reloadPending } = useLoad<{ requests: JoinRequest[] }>('/api/gym/join-requests?route=STAFF');
+  const { data, error, reload: reloadBookings, loading: bookingsLoading } = useLoad<{ bookings: Booking[] }>(path);
+  const { data: pendingData, error: pendingError, reload: reloadPending, loading: pendingLoading } = useLoad<{ requests: JoinRequest[] }>('/api/gym/join-requests?route=STAFF');
   const pendingSessions = useMemo(
     () => (pendingData?.requests ?? []).filter((row) => row.kind === 'SESSION' && (row.status === 'NEW' || row.status === 'CONTACTED')),
     [pendingData],
   );
   useEffect(() => {
     const timer = window.setInterval(() => {
-      void reloadPending();
-      void reloadBookings();
+      void reloadPending({ background: true });
+      void reloadBookings({ background: true });
     }, 5000);
     return () => window.clearInterval(timer);
   }, [reloadBookings, reloadPending]);
@@ -800,7 +816,7 @@ export function BookingsPage() {
   }
 
   return (
-    <Shell title="Bookings" error={pageError}>
+    <Shell title="Bookings" error={pageError} loading={facilities.loading || bookingsLoading || pendingLoading}>
       <Head title="Bookings">
         <button type="button" className="gk-btn" onClick={() => setView(view === 'day' ? 'week' : 'day')}>{view === 'day' ? 'Week view' : 'Day view'}</button>
         <button type="button" className="gk-btn" onClick={() => navigate(`/pos/backend/bookings/new?date=${date}${facilityId ? `&facility=${facilityId}` : ''}`)}>Create booking</button>
@@ -936,12 +952,12 @@ export function BookingsPage() {
 
 export function MembershipsPage() {
   const navigate = useNavigate();
-  const { data, error, reload } = useLoad<{ plans: Plan[] }>('/api/gym/plans');
+  const { data, error, reload, loading } = useLoad<{ plans: Plan[] }>('/api/gym/plans');
   const holders = useLoad<{ members: Member[] }>('/api/gym/members?filter=ACTIVE');
   const members = holders.data?.members ?? [];
   const plans = data?.plans ?? [];
   return (
-    <Shell title="Memberships" error={error}>
+    <Shell title="Memberships" error={error} loading={loading || holders.loading}>
       <Head title="Memberships">
         <button type="button" className="gk-btn" onClick={() => navigate('/pos/backend/plans/new')}>Create plan</button>
       </Head>
@@ -1024,7 +1040,7 @@ type Registration = { id: string; class_id: string; class_name?: string; class_s
 
 export function ClassesPage() {
   const navigate = useNavigate();
-  const { data, error, reload } = useLoad<{ classes: ClassRow[]; trainers: TrainerRow[]; registrations: Registration[] }>('/api/gym/classes');
+  const { data, error, reload, loading } = useLoad<{ classes: ClassRow[]; trainers: TrainerRow[]; registrations: Registration[] }>('/api/gym/classes');
   const [form, setForm] = useState({ name: '', category: '', schedule: '', trainerId: '', capacity: 12, price: 400, description: '' });
   async function add(event: FormEvent) {
     event.preventDefault();
@@ -1040,7 +1056,7 @@ export function ClassesPage() {
   const registrations = data?.registrations ?? [];
   const taken = (classId: string) => registrations.filter((row) => row.class_id === classId && row.status === 'REGISTERED').length;
   return (
-    <Shell title="Classes" error={error}>
+    <Shell title="Classes" error={error} loading={loading}>
       <Head title="Classes and coaching" />
       <form className="gk-inline" onSubmit={(event) => void add(event)}>
         <input className="gk-input" placeholder="Class name" aria-label="Class name" value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} />
@@ -1141,7 +1157,7 @@ const ROLE_LABELS: Record<string, string> = {
 };
 
 export function EmployeesPage() {
-  const { data, error, reload } = useLoad<{
+  const { data, error, reload, loading } = useLoad<{
     employees: { id: string; name: string; email: string; role: string; phone: string; specialization: string; schedule_json: string }[];
     attendance: { id: string; user_id: string; status: string; noted_at: string; actor: string }[];
     audit: { id: string; actor: string; action: string; entity: string; message: string; created_at: string }[];
@@ -1153,7 +1169,7 @@ export function EmployeesPage() {
     void act(() => api(`/api/gym/employees/${id}/attendance`, { method: 'POST', body: JSON.stringify({ status }) }), status === 'IN' ? 'Clocked in' : 'Clocked out', reload);
   }
   return (
-    <Shell title="Employees" error={error}>
+    <Shell title="Employees" error={error} loading={loading}>
       <Head title="Employees" />
       <ChromeRecords
         items={employees.map((row) => ({
@@ -1254,7 +1270,7 @@ function byUrgency(a: TaskRow, b: TaskRow) {
 
 export function MaintenancePage() {
   const navigate = useNavigate();
-  const { data, error, reload } = useLoad<{ records: TaskRow[] }>('/api/gym/maintenance');
+  const { data, error, reload, loading } = useLoad<{ records: TaskRow[] }>('/api/gym/maintenance');
   const [q, setQ] = useState('');
   const [status, setStatus] = useState('all');
   const [facility, setFacility] = useState('all');
@@ -1278,7 +1294,7 @@ export function MaintenancePage() {
     })
     .sort(byUrgency);
   return (
-    <Shell title="Maintenance" error={error}>
+    <Shell title="Maintenance" error={error} loading={loading}>
       <Head title="Maintenance">
         <button type="button" className="gk-btn" onClick={() => navigate('/pos/backend/maintenance/new')}>Add task</button>
       </Head>
@@ -1368,7 +1384,7 @@ type ShiftRow = {
 export function ShiftPage() {
   const navigate = useNavigate();
   const desk = getDeskMode();
-  const { data, error, reload } = useLoad<{ shifts: ShiftRow[] }>('/api/gym/shifts');
+  const { data, error, reload, loading } = useLoad<{ shifts: ShiftRow[] }>('/api/gym/shifts');
   const [, setTick] = useState(0);
   useEffect(() => {
     const timer = window.setInterval(() => setTick((value) => value + 1), 30000);
@@ -1381,7 +1397,7 @@ export function ShiftPage() {
   const startTo = desk === 'trainer' ? '/pos/backend/shift/new?role=trainer' : '/pos/backend/shift/new';
   const title = desk === 'trainer' ? 'My shift' : 'Shift';
   return (
-    <Shell title={title} error={error}>
+    <Shell title={title} error={error} loading={loading}>
       <Head title={title}>
         <button type="button" className="gk-btn" onClick={() => navigate(startTo)}>Start my shift</button>
       </Head>
@@ -1469,7 +1485,7 @@ type SessionRow = {
 
 export function SessionsPage() {
   const navigate = useNavigate();
-  const { data, error } = useLoad<{ sessions: SessionRow[] }>('/api/gym/sessions');
+  const { data, error, loading } = useLoad<{ sessions: SessionRow[] }>('/api/gym/sessions');
   const [trainer, setTrainer] = useState('all');
   const [period, setPeriod] = useState('week');
   const sessions = data?.sessions ?? [];
@@ -1490,7 +1506,7 @@ export function SessionsPage() {
   const collected = rows.filter((row) => row.payment.startsWith('Paid')).reduce((sum, row) => sum + row.amount, 0);
   const due = rows.filter((row) => row.payment === 'Due').reduce((sum, row) => sum + row.amount, 0);
   return (
-    <Shell title="Sessions" error={error}>
+    <Shell title="Sessions" error={error} loading={loading}>
       <Head title="Sessions">
         <button type="button" className="gk-btn" onClick={() => navigate('/pos/backend/shift/new?role=trainer')}>Log sessions</button>
       </Head>
@@ -1566,7 +1582,7 @@ function JoinRequestsList({
   const [params] = useSearchParams();
   const title = route === 'TRAINER' ? 'Trainer requests' : 'Desk requests';
   const base = route === 'TRAINER' ? '/pos/backend/trainer-requests' : '/pos/backend/membership-requests';
-  const { data, error, reload } = useLoad<{ requests: JoinRequest[] }>(`/api/gym/join-requests?route=${route}`);
+  const { data, error, reload, loading } = useLoad<{ requests: JoinRequest[] }>(`/api/gym/join-requests?route=${route}`);
   const [q, setQ] = useState('');
   const [status, setStatus] = useState('open');
   const kindParam = params.get('kind');
@@ -1782,7 +1798,7 @@ function JoinRequestsList({
   );
   if (embedded) return body;
   return (
-    <Shell title={title} error={error}>
+    <Shell title={title} error={error} loading={loading}>
       <Head title={title} />
       {body}
     </Shell>
@@ -1827,6 +1843,7 @@ export function TrainerActivitiesPage() {
     .filter((member) => !rosterIds.has(member.id))
     .filter((member) => !needle || `${member.name} ${member.memberCode} ${member.mobile}`.toLowerCase().includes(needle));
   const error = membersLoad.error || boardsLoad.error || historyLoad.error;
+  const loading = membersLoad.loading || boardsLoad.loading || historyLoad.loading;
 
   async function setInside(member: Member, inside: boolean) {
     if (busyId || !sport) return;
@@ -1882,7 +1899,7 @@ export function TrainerActivitiesPage() {
 
   if (!sport) {
     return (
-      <Shell title="Manage activities" error={error}>
+      <Shell title="Manage activities" error={error} loading={loading}>
         <Head title="Manage activities" />
         <div className="gk-arenas">
           {boards.map((entry) => {
@@ -1923,7 +1940,7 @@ export function TrainerActivitiesPage() {
   }
 
   return (
-    <Shell title={sport} error={error}>
+    <Shell title={sport} error={error} loading={loading}>
       <Head title={sport}>
         <button type="button" className="gk-btn" onClick={() => { setSport(null); setQuery(''); }}>All activities</button>
       </Head>
@@ -2043,10 +2060,10 @@ export function TrainerActivitiesPage() {
 }
 
 export function NotificationsPage() {
-  const { data, error, reload } = useLoad<{ notifications: { id: string; title: string; body: string; created_at: string; read_at: string | null }[] }>('/api/gym/notifications');
+  const { data, error, reload, loading } = useLoad<{ notifications: { id: string; title: string; body: string; created_at: string; read_at: string | null }[] }>('/api/gym/notifications');
   const rows = data?.notifications ?? [];
   return (
-    <Shell title="Notifications" error={error}>
+    <Shell title="Notifications" error={error} loading={loading}>
       <Head title="Notifications" />
       <ChromeRecords
         items={rows.map((row) => ({

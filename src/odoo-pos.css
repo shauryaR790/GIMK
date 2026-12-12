@@ -4528,6 +4528,19 @@ html.o-foh-dark .o-prod__chatter-actions button.is-on {
   background: #f8f9fa;
 }
 
+.o-loading--page {
+  min-height: 280px;
+  width: 100%;
+  border-radius: 8px;
+}
+
+.o-loading__label {
+  margin: 0 0 10px;
+  text-align: center;
+  font-size: 0.875rem;
+  color: #6c757d;
+}
+
 .o-awning {
   width: 56px;
   height: 28px;

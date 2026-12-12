@@ -3,6 +3,7 @@ import { useOutletContext } from 'react-router-dom';
 import { formatOdooINR, type SalesReport, type SalesTicket } from '../../../../shared/domain';
 import { pushToast } from '../../../components/Toast';
 import { api } from '../../../lib/api';
+import { PosLoading } from '../PosLoading';
 import { downloadExcel } from '../../../lib/excel';
 import { useTitle } from '../../../lib/useTitle';
 import { usePos } from '../PosContext';
@@ -69,9 +70,11 @@ export function ReportingPage() {
     activeMemberships: number;
     visitors: number;
   } | null>(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let live = true;
+    setLoading(true);
     const current = rangeBounds(range);
     void Promise.all([
       api<SalesReport>(`/api/reports?from=${current.from}&to=${current.to}`),
@@ -84,6 +87,9 @@ export function ReportingPage() {
       })
       .catch((err: unknown) => {
         if (live) pushToast(err instanceof Error ? err.message : 'Could not load the report', 'err');
+      })
+      .finally(() => {
+        if (live) setLoading(false);
       });
     return () => {
       live = false;
@@ -192,6 +198,14 @@ export function ReportingPage() {
   const peak = Math.max(...bars.map((bar) => bar.amount), 1);
   const categoryTotal = slices.reduce((sum, slice) => sum + slice.amount, 0);
   const first = pos.user?.name?.split(' ')[0] || 'there';
+
+  if (loading) {
+    return (
+      <div className="o-track gk-dash">
+        <PosLoading minHeight={360} />
+      </div>
+    );
+  }
 
   return (
     <div className="o-track gk-dash">
