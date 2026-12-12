@@ -505,7 +505,6 @@ export function MembersPage() {
                       <th>Phone</th>
                       <th>Email</th>
                       <th>Address</th>
-                      <th>DOB</th>
                       <th>Member ID</th>
                       <th>Plan</th>
                       <th>Expires</th>
@@ -552,7 +551,6 @@ export function MembersPage() {
                         <td>{phoneLabel(member.mobile)}</td>
                         <td>{member.email || '—'}</td>
                         <td className="gk-wrap">{member.address || member.street || member.city || '—'}</td>
-                        <td>{member.dob || '—'}</td>
                         <td>{member.memberCode || '—'}</td>
                         <td>{member.planName || member.membershipStatus || '—'}</td>
                         <td>{member.expiresAt ? member.expiresAt.slice(0, 10) : '—'}</td>
@@ -565,7 +563,7 @@ export function MembersPage() {
                 ))}
                 {people.ready && !members.length ? (
                   <tr>
-                    <td colSpan={tab === 'in' ? 6 : 11} className="o-be-table__empty">
+                    <td colSpan={tab === 'in' ? 6 : 10} className="o-be-table__empty">
                       {tab === 'in'
                         ? 'No one is in yet — they appear here after they scan the door QR'
                         : 'No members yet — add one from this page'}
