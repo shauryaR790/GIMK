@@ -8,6 +8,7 @@ import { SlotGrid, type HeldSlot } from './slots';
 import { api } from '../../../lib/api';
 import { readIdImage } from '../../../lib/idImage';
 import { pushToast } from '../../../components/Toast';
+import { PosLoading } from '../PosLoading';
 import { getDeskMode } from '../staffSession';
 import { usePos } from '../PosContext';
 import {
@@ -165,6 +166,7 @@ export function VisitorRecordPage() {
   const navigate = useNavigate();
   const isNew = !id || id === 'new';
   const { busy, error, save } = useSaver();
+  const [profileReady, setProfileReady] = useState(isNew);
   const [refreshKey, setRefreshKey] = useState(0);
   const [name, setName] = useState('');
   const [mobile, setMobile] = useState('');
@@ -248,6 +250,7 @@ export function VisitorRecordPage() {
 
   useEffect(() => {
     if (isNew) {
+      setProfileReady(true);
       setProfile(null);
       setName('');
       setMobile('');
@@ -269,8 +272,12 @@ export function VisitorRecordPage() {
       setWaMarketing('UNKNOWN');
       return;
     }
-    void load().catch(() => undefined);
-  }, [isNew, load]);
+    setProfileReady(false);
+    setProfile(null);
+    void load()
+      .catch(() => undefined)
+      .finally(() => setProfileReady(true));
+  }, [isNew, load, id]);
 
   const member = profile?.member;
   const planChoices: Option[] = [
@@ -368,6 +375,10 @@ export function VisitorRecordPage() {
       )}
     />
   );
+
+  if (!isNew && !profileReady) {
+    return <PosLoading minHeight={360} />;
+  }
 
   return (
       <RecordForm
