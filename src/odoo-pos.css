@@ -7314,6 +7314,15 @@ html:has(.odoo-pos--backend) body:has(.odoo-pos--backend) {
   cursor: pointer;
 }
 
+.gk-row-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.gk-row-link:hover strong {
+  text-decoration: underline;
+}
+
 .gk-table tbody tr.is-done td {
   color: #868e96;
 }

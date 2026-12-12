@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent, type MouseEvent, type ReactNode } from 'react';
-import { Navigate, useNavigate, useOutletContext, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useOutletContext, useSearchParams, type NavigateFunction } from 'react-router-dom';
 import QRCode from 'qrcode';
 import { formatINR } from '../../../../shared/domain';
 import { ARENA_SPORTS, arenaSlug } from '../../../../shared/activities';
@@ -298,6 +298,16 @@ function stop(event: MouseEvent) {
   event.stopPropagation();
 }
 
+function memberProfilePath(id: string) {
+  return `/pos/backend/people/${id}`;
+}
+
+function openMemberRow(event: MouseEvent<HTMLTableRowElement>, navigate: NavigateFunction, id: string) {
+  const target = event.target as HTMLElement;
+  if (target.closest('a, button, input, textarea, select, label')) return;
+  navigate(memberProfilePath(id));
+}
+
 async function act(work: () => Promise<unknown>, done: string, reload: () => Promise<void>) {
   try {
     await work();
@@ -479,7 +489,8 @@ export function MembersPage() {
             meta: member.hereNow
               ? `${member.hereSport || member.accessInterest || 'In'} · ${member.hereNow}`
               : member.memberTypeLabel || member.planName || member.membershipStatus,
-            href: `/pos/backend/people/${member.id}`,
+            href: memberProfilePath(member.id),
+            onOpen: () => navigate(memberProfilePath(member.id)),
             when: member.lastInAt || undefined,
           }))}
           empty={tab === 'in' ? 'No one is in yet — they appear here after they scan the door QR' : 'No members yet — add one from this page'}
@@ -515,11 +526,25 @@ export function MembersPage() {
               </thead>
               <tbody>
                 {take(members, page).map((member) => (
-                  <tr key={member.id} className="is-link" onClick={() => navigate(`/pos/backend/people/${member.id}`)}>
+                  <tr
+                    key={member.id}
+                    className="is-link"
+                    tabIndex={0}
+                    role="link"
+                    onClick={(event) => openMemberRow(event, navigate, member.id)}
+                    onKeyDown={(event) => {
+                      if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        navigate(memberProfilePath(member.id));
+                      }
+                    }}
+                  >
                     {tab === 'in' ? (
                       <>
                         <td>
-                          <strong>{member.name}</strong>
+                          <Link className="gk-row-link" to={memberProfilePath(member.id)} onClick={stop}>
+                            <strong>{member.name}</strong>
+                          </Link>
                           <div className="gk-muted">{member.memberCode || 'Member'}</div>
                         </td>
                         <td>{member.hereSport || member.accessInterest || '—'}</td>
@@ -530,7 +555,7 @@ export function MembersPage() {
                           {phoneLabel(member.mobile) !== '—' ? (
                             <a className="gk-btn gk-btn--sm" href={`tel:+91${(member.mobile || '').replace(/\D/g, '').slice(-10)}`}>Call</a>
                           ) : null}
-                          <button type="button" className="gk-btn gk-btn--sm" onClick={() => navigate(`/pos/backend/people/${member.id}`)}>Profile</button>
+                          <Link className="gk-btn gk-btn--sm" to={memberProfilePath(member.id)} onClick={stop}>Profile</Link>
                         </td>
                       </>
                     ) : (
@@ -544,7 +569,9 @@ export function MembersPage() {
                           />
                         </td>
                         <td>
-                          <strong>{member.name}</strong>
+                          <Link className="gk-row-link" to={memberProfilePath(member.id)} onClick={stop}>
+                            <strong>{member.name}</strong>
+                          </Link>
                           <div className="gk-muted">{member.hereNow ? `${member.hereSport || member.accessInterest || 'In'} · ${member.hereNow}` : member.memberCode}{member.isMember ? ' · Member' : ''}</div>
                         </td>
                         <td>{member.memberTypeLabel || member.accessInterest || '—'}</td>
@@ -555,7 +582,7 @@ export function MembersPage() {
                         <td>{member.planName || member.membershipStatus || '—'}</td>
                         <td>{member.expiresAt ? member.expiresAt.slice(0, 10) : '—'}</td>
                         <td className="gk-actions" onClick={stop}>
-                          <button type="button" className="gk-btn gk-btn--sm" onClick={() => navigate(`/pos/backend/people/${member.id}`)}>Profile</button>
+                          <Link className="gk-btn gk-btn--sm" to={memberProfilePath(member.id)} onClick={stop}>Profile</Link>
                         </td>
                       </>
                     )}
