@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import type { CustomerSummary, MenuCategory, MenuItem, Order } from '../../../../shared/domain';
+import { LoadingState } from '../../../components/LoadingState';
 import { api } from '../../../lib/api';
 import { downloadExcel, type ExcelSheet } from '../../../lib/excel';
 import {
@@ -224,7 +225,7 @@ function controlTitle(pathname: string) {
 }
 
 export function OdooBackendLayout() {
-  const { user, signOut, items, orders, customers, categories } = usePos();
+  const { user, signOut, items, orders, customers, categories, ready } = usePos();
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const desk = getDeskMode();
@@ -293,6 +294,15 @@ export function OdooBackendLayout() {
     setSearch('');
     setViewState(defaultView(pathname));
   }, [pathname]);
+
+  if (!ready) {
+    return (
+      <div className="o-screen-state">
+        <LoadingState label="Opening Gymkhana…" />
+      </div>
+    );
+  }
+  if (!user) return null;
 
   return (
     <div className={`odoo-pos odoo-pos--backend${trainerDesk ? ' odoo-pos--trainer' : ''}`}>

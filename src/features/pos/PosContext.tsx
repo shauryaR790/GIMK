@@ -262,18 +262,20 @@ export function PosProvider({ children }: { children: ReactNode }) {
     let cancel = false;
     void (async () => {
       try {
-        const storedUser = await habdb.meta.get('user');
-        if (!cancel && storedUser?.value) {
-          setUser(storedUser.value as User);
-          markStaffSession();
-        }
         await reloadLocalRef.current();
         if (cancel) return;
-        setReady(true);
+
         if (!navigator.onLine) {
+          const storedUser = await habdb.meta.get('user');
+          if (!cancel && storedUser?.value) {
+            setUser(storedUser.value as User);
+            markStaffSession();
+          }
+          setReady(true);
           setConn('OFFLINE');
           return;
         }
+
         try {
           const me = await api<{ user: User }>('/api/auth/me');
           if (cancel) return;
@@ -282,15 +284,25 @@ export function PosProvider({ children }: { children: ReactNode }) {
           setDeskMode(deskModeFromRole(me.user.role));
           await habdb.meta.put({ key: 'user', value: me.user });
           await pullRef.current();
+          if (!cancel) setReady(true);
         } catch (error) {
           if (error instanceof ApiError && error.status === 401) {
             clearStaffSession();
             await habdb.meta.delete('user');
             setUser(null);
+            if (!cancel) setReady(true);
             navigate('/pos/login', { replace: true });
             return;
           }
-          setConn('OFFLINE');
+          const storedUser = await habdb.meta.get('user');
+          if (!cancel && storedUser?.value) {
+            setUser(storedUser.value as User);
+            markStaffSession();
+          }
+          if (!cancel) {
+            setReady(true);
+            setConn('OFFLINE');
+          }
         }
       } catch {
         if (!cancel) setReady(true);
