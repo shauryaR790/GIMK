@@ -210,7 +210,7 @@ export function ReportingPage() {
   return (
     <div className="o-track gk-dash">
       <header className="o-track__hello">
-        <h2>Hello, {first}</h2>
+        <h2>Hello {first}!</h2>
         <Dropdown
           label="Period"
           value={range}

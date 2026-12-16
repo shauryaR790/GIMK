@@ -1161,12 +1161,6 @@ html.o-foh-dark .o-be-body:has(.o-prod) {
   overflow: hidden;
 }
 
-.o-pos-card:hover {
-  box-shadow: none;
-  border-color: #c5c7cb;
-  transform: translateY(-1px);
-}
-
 .o-pos-new {
   min-height: 248px;
   width: 100%;
@@ -4468,11 +4462,6 @@ html.o-foh-dark .o-prod__chatter-actions button.is-on {
   color: inherit;
 }
 
-.o-kanban-card:hover {
-  border-color: #c5c9ce;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
-}
-
 .o-kanban-card__copy {
   min-width: 0;
 }
@@ -5906,14 +5895,6 @@ html:has(.odoo-pos--backend)::-webkit-scrollbar-corner,
   background: #0b3c5d;
 }
 
-.gk-dash .o-track__kpis article:hover,
-.gk-dash .o-track__stat:hover,
-.gk-dash .o-track__card:hover,
-.gk-dash .gk-board-card:hover:not(:disabled) {
-  border-color: #5a5a5a;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
-}
-
 .gk-dash .o-track__table th,
 .gk-dash .o-track__table td,
 .gk-dash .o-be-table thead th,
@@ -7222,11 +7203,6 @@ html:has(.odoo-pos--backend) body:has(.odoo-pos--backend) {
   cursor: default;
 }
 
-.gk-board-card:hover:not(:disabled) {
-  border-color: #c5c9ce;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
-}
-
 .gk-board-card strong {
   font: 500 14px/1.25 Inter, var(--o-font);
   color: #212529;
@@ -7641,23 +7617,6 @@ html:has(.odoo-pos--backend) body:has(.odoo-pos--backend) {
     transform 0.22s cubic-bezier(0.22, 0.82, 0.24, 1),
     box-shadow 0.22s ease,
     border-color 0.22s ease;
-}
-
-.o-track__kpis article:hover,
-.o-track__stat:hover,
-.gk-shift:hover,
-.o-kanban-card:hover {
-  transform: translateY(-3px);
-  border-color: #ced4da;
-  box-shadow: 0 10px 24px rgba(17, 17, 17, 0.08);
-}
-
-.o-track__stat.is-on:hover {
-  box-shadow: inset 0 0 0 2px #111111, 0 10px 24px rgba(17, 17, 17, 0.08);
-}
-
-.o-track__card:hover {
-  box-shadow: 0 8px 22px rgba(17, 17, 17, 0.06);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -8191,15 +8150,6 @@ html.o-foh-dark .gk-slots__bar strong {
   stroke: #3a3a3a;
 }
 
-.odoo-pos--backend .o-track__kpis article:hover,
-.odoo-pos--backend .o-track__stat:hover,
-.odoo-pos--backend .o-track__card:hover,
-.odoo-pos--backend .gk-board-card:hover:not(:disabled),
-.odoo-pos--backend .o-kanban-card:hover {
-  border-color: #4a4a4a;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
-}
-
 .odoo-pos--backend .o-be-orders,
 .odoo-pos--backend .o-be-sessions,
 .odoo-pos--backend .o-cust,
@@ -8634,10 +8584,6 @@ body:has(.o-login),
   cursor: pointer;
   color: #111111;
   font: inherit;
-}
-
-.gk-plan-card:hover {
-  border-color: #0b3c5d;
 }
 
 .gk-plan-card:focus-visible {
@@ -9822,19 +9768,6 @@ html:has(.odoo-pos--backend) #root,
   background: #e8eef3 !important;
 }
 
-.odoo-pos--backend .o-track__kpis article:hover,
-.odoo-pos--backend .o-track__stat:hover,
-.odoo-pos--backend .o-track__card:hover,
-.odoo-pos--backend .gk-board-card:hover:not(:disabled),
-.odoo-pos--backend .o-kanban-card:hover,
-.gk-dash .o-track__kpis article:hover,
-.gk-dash .o-track__stat:hover,
-.gk-dash .o-track__card:hover,
-.gk-dash .gk-board-card:hover:not(:disabled) {
-  border-color: #0b3c5d !important;
-  box-shadow: 0 2px 8px rgba(11, 60, 93, 0.12) !important;
-}
-
 .odoo-pos--backend .o-pos-new {
   background: #ffffff !important;
   color: #111111 !important;
@@ -9875,7 +9808,6 @@ html:has(.odoo-pos--backend) #root,
 .odoo-pos .o-btn--pos:not(.o-btn--primary):hover,
 .odoo-pos--backend .gk-btn:not(.gk-btn--primary):hover,
 .odoo-pos .o-pos-new:hover,
-.odoo-pos .o-pos-card:hover,
 .odoo-pos--backend .o-be-table tbody tr:hover,
 .odoo-pos--backend .o-be-table tbody tr.is-link:hover,
 .odoo-pos--backend .o-be-dropdown__item:hover,
