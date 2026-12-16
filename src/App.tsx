@@ -19,6 +19,13 @@ import { resetScrollLock } from './lib/scrollLock';
 const PosShell = lazy(() => import('./features/pos/PosShell'));
 const PRODUCTION_HOST = 'gimk.vercel.app';
 
+/** TEMP: hide member/public site on gimk.vercel.app — only /pos works. Set false before launch. */
+const HIDE_PUBLIC_SITE = true;
+
+function PublicHidden() {
+  return null;
+}
+
 function CanonicalHost() {
   useLayoutEffect(() => {
     const { hostname, pathname, search, hash } = window.location;
@@ -56,22 +63,28 @@ export function App() {
         <ScrollUnlock />
         <ToastHost />
         <Routes>
-          <Route element={<SoftRoute />}>
-            <Route path="/" element={<SiteHome />} />
-            <Route path="/register" element={<RegisterPage />} />
-            <Route path="/login" element={<SiteLoginPage />} />
-            <Route path="/in" element={<GatePage />} />
-            <Route path="/in/:sport" element={<GatePage />} />
-          </Route>
-          <Route path="/member" element={<MemberShell />}>
-            <Route index element={<MemberHome />} />
-            <Route path="bookings" element={<MemberBookings />} />
-            <Route path="bookings/mine" element={<MemberBookingLog />} />
-            <Route path="report" element={<MemberReport />} />
-          </Route>
           <Route path="/pos/login" element={<LoginPage />} />
           <Route path="/pos/*" element={<Suspense fallback={<div className="o-screen-state"><LoadingState label="Loading" /></div>}><PosShell /></Suspense>} />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          {HIDE_PUBLIC_SITE ? (
+            <Route path="*" element={<PublicHidden />} />
+          ) : (
+            <>
+              <Route element={<SoftRoute />}>
+                <Route path="/" element={<SiteHome />} />
+                <Route path="/register" element={<RegisterPage />} />
+                <Route path="/login" element={<SiteLoginPage />} />
+                <Route path="/in" element={<GatePage />} />
+                <Route path="/in/:sport" element={<GatePage />} />
+              </Route>
+              <Route path="/member" element={<MemberShell />}>
+                <Route index element={<MemberHome />} />
+                <Route path="bookings" element={<MemberBookings />} />
+                <Route path="bookings/mine" element={<MemberBookingLog />} />
+                <Route path="report" element={<MemberReport />} />
+              </Route>
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </>
+          )}
         </Routes>
       </BrowserRouter>
     </ErrorBoundary>
