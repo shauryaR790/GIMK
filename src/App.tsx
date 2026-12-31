@@ -19,8 +19,8 @@ import { resetScrollLock } from './lib/scrollLock';
 const PosShell = lazy(() => import('./features/pos/PosShell'));
 const PRODUCTION_HOST = 'gimk.vercel.app';
 
-/** TEMP: hide member/public site on gimk.vercel.app — only /pos works. Set false before launch. */
-const HIDE_PUBLIC_SITE = true;
+/** When true, only /pos routes work (no member site or door QR at /in). */
+const HIDE_PUBLIC_SITE = false;
 
 function PublicHidden() {
   return null;

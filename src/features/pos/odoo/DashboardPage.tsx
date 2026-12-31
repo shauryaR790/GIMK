@@ -212,18 +212,22 @@ export function DashboardPage() {
 
       {gym ? (
         <section className="o-track__kpis o-track__kpis--four" style={{ margin: 16 }}>
-          <article><span>Total members</span><strong>{gym.totalMembers}</strong></article>
-          <article><span>Active memberships</span><strong>{gym.activeMemberships}</strong></article>
+          <article><span>Total members</span><strong>{gym.totalMembers}</strong><em>Roster count</em></article>
           <article className="is-link" onClick={() => navigate('/pos/backend/bookings')} style={{ cursor: 'pointer' }}>
             <span>Today&apos;s bookings</span>
             <strong>{gym.todaysBookings}</strong>
+            <em>Scheduled today</em>
           </article>
           <article className="is-link" onClick={() => navigate('/pos/backend/bookings')} style={{ cursor: 'pointer' }}>
-            <span>Pending member requests</span>
+            <span>Pending requests</span>
             <strong>{gym.pendingSessionRequests ?? 0}</strong>
+            <em>Session join queue</em>
           </article>
-          <article><span>Current occupancy</span><strong>{gym.currentOccupancy}/{gym.capacity}</strong></article>
-          <article><span>Available capacity</span><strong>{Math.max(0, gym.capacity - gym.currentOccupancy)}</strong></article>
+          <article>
+            <span>Inside now</span>
+            <strong>{gym.currentOccupancy}/{gym.capacity}</strong>
+            <em>Club occupancy</em>
+          </article>
         </section>
       ) : null}
 

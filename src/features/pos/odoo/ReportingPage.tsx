@@ -226,27 +226,27 @@ export function ReportingPage() {
       <section className="o-track__kpis o-track__kpis--four">
         <article>
           <img className="gk-kpi-icon" src="/ui/kpi-members.png" alt="" />
-          <span>Members on file</span>
+          <span>Total members</span>
           <strong>{gym?.visitors ?? '—'}</strong>
-          <em>Preserved member records</em>
-        </article>
-        <article>
-          <img className="gk-kpi-icon" src="/ui/kpi-bills.png" alt="" />
-          <span>Active memberships</span>
-          <strong>{gym?.activeMemberships ?? '—'}</strong>
-          <em>Plans currently in force</em>
+          <em>On file in the roster</em>
         </article>
         <article>
           <img className="gk-kpi-icon" src="/ui/kpi-sales.png" alt="" />
           <span>Inside right now</span>
           <strong>{gym?.activeVisitors ?? '—'}</strong>
-          <em>Current club occupancy</em>
+          <em>Checked in, not yet out</em>
         </article>
         <article>
           <img className="gk-kpi-icon" src="/ui/kpi-ticket.png" alt="" />
           <span>Check-ins recorded</span>
           <strong>{gym?.attendance ?? '—'}</strong>
-          <em>Attendance history on file</em>
+          <em>All-time door visits</em>
+        </article>
+        <article>
+          <img className="gk-kpi-icon" src="/ui/kpi-bills.png" alt="" />
+          <span>Revenue</span>
+          <strong>{formatOdooINR(clubNet)}</strong>
+          <em>{rangeLabel(range)} · club sales</em>
         </article>
       </section>
 
@@ -282,15 +282,6 @@ export function ReportingPage() {
           </div>
         </section>
       </div>
-
-      {gym ? (
-        <section className="o-track__status">
-          <article className="o-track__stat o-track__stat--plain"><span>Active visitors</span><strong>{gym.activeVisitors}</strong><em>Inside right now</em></article>
-          <article className="o-track__stat o-track__stat--plain"><span>People on file</span><strong>{gym.visitors}</strong><em>Visitors and members</em></article>
-          <article className="o-track__stat o-track__stat--plain"><span>Active memberships</span><strong>{gym.activeMemberships}</strong><em>Plans in force</em></article>
-          <article className="o-track__stat o-track__stat--plain"><span>Check-ins recorded</span><strong>{gym.attendance}</strong><em>All visits on file</em></article>
-        </section>
-      ) : null}
 
     </div>
   );
