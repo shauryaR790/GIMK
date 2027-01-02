@@ -15,6 +15,7 @@ export const EMPLOYEE_LINKS = [
   { to: '/pos/backend/people', label: 'Active users' },
   { to: '/pos/backend/quickplans', label: 'Quick plans' },
   { to: '/pos/backend/facilities', label: 'Activities' },
+  { to: '/pos/backend/manage-activities', label: 'Manage activities' },
   { to: '/pos/backend/maintenance', label: 'Maintenance' },
 ] as const;
 
@@ -110,6 +111,27 @@ export function hasStaffSession() {
   } catch {
     return false;
   }
+}
+
+export function isTrainerDesk(role?: string | null) {
+  return role === 'COACH' || getDeskMode() === 'trainer';
+}
+
+export function deskAccountName(role?: string | null, name?: string | null) {
+  if (isTrainerDesk(role)) return 'Trainer';
+  const value = (name || '').trim();
+  if (role === 'SUPER_ADMIN' || role === 'MANAGER' || role === 'staff') return 'Admin';
+  return value || 'Staff';
+}
+
+export function deskRaisedBy(actor?: string | null, trainerNames: string[] = []) {
+  const value = (actor || '').trim();
+  if (!value) return '—';
+  const lower = value.toLowerCase();
+  if (lower === 'admin' || lower === 'staff' || lower === 'gymkhana manager') return 'Admin';
+  if (lower === 'trainer') return 'Trainer';
+  if (trainerNames.some((name) => name.trim().toLowerCase() === lower)) return 'Trainer';
+  return value;
 }
 
 export function isPeopleListPath(pathname: string) {

@@ -5,6 +5,7 @@ import { api } from '../../../lib/api';
 import { readIdImage } from '../../../lib/idImage';
 import { useTitle } from '../../../lib/useTitle';
 import { usePos } from '../PosContext';
+import { deskAccountName, deskRaisedBy, isTrainerDesk } from '../staffSession';
 
 export type Option = { value: string; label: string };
 
@@ -275,7 +276,9 @@ function Chatter({ kind, recordId, refreshKey }: { kind: string; recordId?: stri
     await load();
   }
 
-  const initial = (pos.user?.name ?? 'S').trim().charAt(0).toUpperCase() || 'S';
+  const trainerDesk = isTrainerDesk(pos.user?.role);
+  const accountName = deskAccountName(pos.user?.role, pos.user?.name);
+  const initial = accountName.trim().charAt(0).toUpperCase() || 'S';
   return (
     <aside className="o-prod__chatter" aria-label="Activity">
       <div className="o-prod__chatter-actions">
@@ -309,10 +312,10 @@ function Chatter({ kind, recordId, refreshKey }: { kind: string; recordId?: stri
       ) : null}
       {entries.length ? entries.map((entry) => (
         <article key={entry.id} className="o-prod__note">
-          <span className="o-prod__avatar">{entry.actor.trim().charAt(0).toUpperCase() || 'S'}</span>
+          <span className="o-prod__avatar">{(trainerDesk ? deskRaisedBy(entry.actor) : entry.actor).trim().charAt(0).toUpperCase() || 'S'}</span>
           <div>
             <header>
-              <strong>{entry.actor}</strong>
+              <strong>{trainerDesk ? deskRaisedBy(entry.actor) : entry.actor}</strong>
               <time>{whenText(entry.created_at)}</time>
             </header>
             <p>{describeAction(entry.action, entry.message)}</p>
@@ -323,7 +326,7 @@ function Chatter({ kind, recordId, refreshKey }: { kind: string; recordId?: stri
           <span className="o-prod__avatar">{initial}</span>
           <div>
             <header>
-              <strong>{pos.user?.name ?? 'Staff'}</strong>
+              <strong>{accountName}</strong>
               <time>today</time>
             </header>
             <p>{recordId ? `${kind} created` : 'Creating a new record...'}</p>

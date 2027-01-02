@@ -9337,6 +9337,16 @@ body:has(.o-login),
   color: #34434d;
 }
 
+.gk-activity-add__row.is-on {
+  background: #f6f8f9;
+}
+
+.gk-activity-add__on {
+  color: #1f4d3a;
+  font-size: 12px;
+  font-weight: 800;
+}
+
 @media (max-width: 720px) {
   .gk-activity-control__top {
     grid-template-columns: 1fr;

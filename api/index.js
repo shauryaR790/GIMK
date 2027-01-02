@@ -112859,6 +112859,24 @@ function registerGymRoutes(app2, deps) {
     });
   };
   const actor = (req) => ({ id: req.user?.id ?? "", name: req.user?.name ?? "Staff", role: req.user?.role ?? "" });
+  const deskActorName = (req) => {
+    const role = req.user?.role ?? "";
+    if (role === "COACH") return "Trainer";
+    if (role === "staff" || role === "SUPER_ADMIN" || role === "MANAGER") return "Admin";
+    return actor(req).name;
+  };
+  const displayDeskActor = (raw) => {
+    const value = String(raw || "").trim();
+    if (!value) return value;
+    if (/^(admin|staff)$/i.test(value) || value === "Gymkhana Manager") return "Admin";
+    if (/^trainer$/i.test(value)) return "Trainer";
+    const user = get("SELECT role FROM users WHERE cafe_id = ? AND lower(name) = lower(?) LIMIT 1", [CAFE_ID, value]);
+    if (user?.role === "COACH") return "Trainer";
+    if (user && (user.role === "SUPER_ADMIN" || user.role === "MANAGER" || user.role === "staff")) return "Admin";
+    const trainer = get("SELECT id FROM trainers WHERE cafe_id = ? AND lower(name) = lower(?) LIMIT 1", [CAFE_ID, value]);
+    if (trainer) return "Trainer";
+    return value;
+  };
   app2.post("/api/gym/ops/reset", allowAdmin(), wrap2((_req, res) => {
     res.json(clearOperationalData());
   }));
@@ -112937,7 +112955,7 @@ function registerGymRoutes(app2, deps) {
     if (!facilityId || !title) throw new AppError(400, "MAINTENANCE", "Choose a facility and a task.");
     const facility = get("SELECT id FROM facilities WHERE id = ? AND cafe_id = ?", [facilityId, CAFE_ID]);
     if (!facility) throw new AppError(404, "FACILITY", "Facility not found.");
-    const who = actor(req).name;
+    const who = deskActorName(req);
     const details = taskDetails(req.body, { category: "Repair", priority: "NORMAL", assignedTo: "", cost: 0 });
     const id = (0, import_node_crypto9.randomUUID)();
     run(
@@ -112972,15 +112990,19 @@ function registerGymRoutes(app2, deps) {
     audit(actor(req).name, "EDIT_TASK", "maintenance", id, title);
     res.json({ id });
   }));
-  app2.get("/api/gym/maintenance", allow("FACILITY_MANAGER", "RECEPTIONIST", "COACH"), wrap2((_req, res) => {
-    res.json({
-      records: all(
-        `SELECT m.id, m.title, m.notes, m.status, m.starts_at, m.ends_at, m.actor, m.facility_id, m.category, m.priority, m.assigned_to, m.cost,
-                f.name AS facility, f.maintenance_status AS facility_status
-         FROM maintenance_records m JOIN facilities f ON f.id = m.facility_id WHERE m.cafe_id = ? ORDER BY m.starts_at DESC`,
-        [CAFE_ID]
-      )
-    });
+  app2.get("/api/gym/maintenance", allow("FACILITY_MANAGER", "RECEPTIONIST", "COACH"), wrap2((req, res) => {
+    const trainerView = (req.user?.role ?? "") === "COACH";
+    const records = all(
+      `SELECT m.id, m.title, m.notes, m.status, m.starts_at, m.ends_at, m.actor, m.facility_id, m.category, m.priority, m.assigned_to, m.cost,
+              f.name AS facility, f.maintenance_status AS facility_status
+       FROM maintenance_records m JOIN facilities f ON f.id = m.facility_id WHERE m.cafe_id = ? ORDER BY m.starts_at DESC`,
+      [CAFE_ID]
+    ).map((row) => ({
+      ...row,
+      actor: displayDeskActor(row.actor),
+      assigned_to: trainerView && displayDeskActor(row.assigned_to) === "Trainer" ? "Trainer" : row.assigned_to
+    }));
+    res.json({ records });
   }));
   app2.post("/api/gym/maintenance/:id/close", allow("FACILITY_MANAGER", "RECEPTIONIST", "COACH"), wrap2((req, res) => {
     const row = get("SELECT facility_id FROM maintenance_records WHERE id = ?", [String(req.params.id)]);
@@ -113035,7 +113057,7 @@ function registerGymRoutes(app2, deps) {
       checkIns: all(
         "SELECT * FROM check_ins WHERE cafe_id = ? ORDER BY checked_in_at DESC LIMIT 80",
         [CAFE_ID]
-      )
+      ).map((row) => ({ ...row, checked_in_by: displayDeskActor(row.checked_in_by) }))
     });
   }));
   app2.post("/api/gym/checkins", allow("RECEPTIONIST", "CASHIER", "COACH"), wrap2((req, res) => {
@@ -113045,7 +113067,7 @@ function registerGymRoutes(app2, deps) {
     res.json(checkOut(String(req.params.id), actor(req).name));
   }));
   app2.post("/api/gym/activity-attendance", allow("COACH", "RECEPTIONIST", "CASHIER"), wrap2((req, res) => {
-    res.json(setActivityAttendance(String(req.body?.customerId ?? ""), String(req.body?.sport ?? ""), Boolean(req.body?.inside), actor(req).name));
+    res.json(setActivityAttendance(String(req.body?.customerId ?? ""), String(req.body?.sport ?? ""), Boolean(req.body?.inside), deskActorName(req)));
   }));
   app2.post("/api/gym/activity-members", allow("COACH", "RECEPTIONIST", "CASHIER"), wrap2((req, res) => {
     res.json(addMemberActivity(String(req.body?.customerId ?? ""), String(req.body?.sport ?? ""), actor(req).name));
@@ -113277,11 +113299,12 @@ function registerGymRoutes(app2, deps) {
     res.json({ sessions: listTrainerSessions() });
   }));
   app2.get("/api/gym/audit/:entityId", allow("RECEPTIONIST", "CASHIER", "COACH", "FACILITY_MANAGER", "INVENTORY_MANAGER"), wrap2((req, res) => {
+    const trainerView = (req.user?.role ?? "") === "COACH";
     res.json({
       entries: all(
         "SELECT id, actor, action, message, created_at FROM audit_logs WHERE cafe_id = ? AND entity_id = ? ORDER BY created_at DESC LIMIT 30",
         [CAFE_ID, String(req.params.entityId)]
-      )
+      ).map((row) => ({ ...row, actor: trainerView ? displayDeskActor(row.actor) : row.actor }))
     });
   }));
   app2.post("/api/gym/audit/:entityId", allow("RECEPTIONIST", "CASHIER", "COACH", "FACILITY_MANAGER", "INVENTORY_MANAGER"), wrap2((req, res) => {

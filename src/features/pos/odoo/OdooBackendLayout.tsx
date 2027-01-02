@@ -208,6 +208,7 @@ function controlTitle(pathname: string) {
   if (pathname.includes('/backend/trainers')) return 'Trainers';
   if (pathname.includes('/backend/shift')) return 'Shift';
   if (pathname.includes('/backend/employees')) return 'Employees';
+  if (pathname.includes('/backend/manage-activities')) return 'Manage activities';
   if (pathname.includes('/backend/facilities')) return 'Activities';
   if (pathname.includes('/backend/maintenance')) return 'Maintenance';
   if (pathname.includes('/backend/my-slots')) return 'My slots';
@@ -231,7 +232,8 @@ export function OdooBackendLayout() {
   const desk = getDeskMode();
   const trainerDesk = desk === 'trainer' || user?.role === 'COACH';
   const links = deskLinksFor(trainerDesk ? 'trainer' : desk);
-  const initial = (user?.name ?? 'S').trim().charAt(0).toUpperCase() || 'S';
+  const accountName = trainerDesk ? 'Trainer' : (user?.name ?? 'Account');
+  const initial = accountName.trim().charAt(0).toUpperCase() || 'S';
   const [menuOpen, setMenuOpen] = useState(false);
   const [titleOpen, setTitleOpen] = useState(false);
   const [search, setSearch] = useState('');
@@ -327,7 +329,7 @@ export function OdooBackendLayout() {
           <button
             type="button"
             className="o-avatar o-avatar--bw"
-            title={user?.name ?? 'Account'}
+            title={accountName}
             onClick={() => void signOut().then(() => navigate('/pos/login'))}
           >
             {initial}
@@ -363,6 +365,9 @@ export function OdooBackendLayout() {
                   <>
                     <button type="button" role="menuitem" className="o-be-dropdown__item" onClick={() => { setMenuOpen(false); navigate('/pos/backend/people'); }}>
                       Active users
+                    </button>
+                    <button type="button" role="menuitem" className="o-be-dropdown__item" onClick={() => { setMenuOpen(false); navigate('/pos/backend/manage-activities'); }}>
+                      Manage activities
                     </button>
                     <button type="button" role="menuitem" className="o-be-dropdown__item" onClick={() => { setMenuOpen(false); navigate('/pos/backend/notifications'); }}>
                       Notifications

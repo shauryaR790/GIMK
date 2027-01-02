@@ -350,6 +350,54 @@ function sortMembersByCode(list: Member[]) {
   return [...list].sort((a, b) => memberSeq(a.memberCode) - memberSeq(b.memberCode) || a.name.localeCompare(b.name));
 }
 
+function foldSearch(value: string) {
+  return value
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+function memberSearchParts(member: Member) {
+  const foldedName = foldSearch(member.name);
+  const tokens = foldedName.split(' ').filter(Boolean);
+  const compactName = foldedName.replace(/\s+/g, '');
+  const code = foldSearch(member.memberCode || '').replace(/\s+/g, '');
+  const codeDigits = String(member.memberCode || '').replace(/\D/g, '').replace(/^0+/, '');
+  const phone = String(member.mobile || '').replace(/\D/g, '');
+  return { foldedName, tokens, compactName, code, codeDigits, phone };
+}
+
+function memberMatchesQuery(member: Member, raw: string) {
+  const query = foldSearch(raw);
+  if (!query) return true;
+  const parts = memberSearchParts(member);
+  const compactQuery = query.replace(/\s+/g, '');
+  const queryDigits = raw.replace(/\D/g, '').replace(/^0+/, '');
+  if (parts.foldedName.includes(query) || parts.compactName.includes(compactQuery)) return true;
+  if (parts.code.includes(compactQuery) || (queryDigits.length >= 2 && (parts.codeDigits.includes(queryDigits) || parts.phone.includes(queryDigits)))) return true;
+  return query.split(' ').filter(Boolean).every((token) => (
+    parts.tokens.some((part) => part === token || part.startsWith(token) || part.includes(token))
+    || parts.compactName.includes(token)
+    || parts.code.includes(token)
+    || parts.phone.includes(token)
+  ));
+}
+
+function memberSearchRank(member: Member, raw: string) {
+  const query = foldSearch(raw);
+  const compactQuery = query.replace(/\s+/g, '');
+  const parts = memberSearchParts(member);
+  const last = query.split(' ').filter(Boolean).at(-1) || query;
+  if (parts.compactName === compactQuery || parts.foldedName === query) return 0;
+  if (parts.foldedName.startsWith(query) || parts.compactName.startsWith(compactQuery)) return 1;
+  if (parts.tokens.some((token) => token === last || token.startsWith(last))) return 2;
+  if (parts.foldedName.includes(query) || parts.compactName.includes(compactQuery)) return 3;
+  if (parts.code === compactQuery || parts.code.includes(compactQuery) || parts.codeDigits === compactQuery) return 4;
+  return 5;
+}
+
 export function MembersPage() {
   const navigate = useNavigate();
   const [params] = useSearchParams();
@@ -1864,11 +1912,14 @@ export function TrainerActivitiesPage() {
   const boards = boardsLoad.data?.boards ?? [];
   const board = boards.find((row) => row.sport === sport);
   const rosterIds = new Set((board?.people ?? []).map((person) => person.id));
-  const needle = query.trim().toLowerCase();
-  const roster = members.filter((member) => rosterIds.has(member.id));
-  const candidates = members
-    .filter((member) => !rosterIds.has(member.id))
-    .filter((member) => !needle || `${member.name} ${member.memberCode} ${member.mobile}`.toLowerCase().includes(needle));
+  const needle = query.trim();
+  const rosterAll = members.filter((member) => rosterIds.has(member.id));
+  const roster = needle ? rosterAll.filter((member) => memberMatchesQuery(member, needle)) : rosterAll;
+  const matches = needle
+    ? members
+      .filter((member) => memberMatchesQuery(member, needle))
+      .sort((a, b) => memberSearchRank(a, needle) - memberSearchRank(b, needle) || a.name.localeCompare(b.name))
+    : [];
   const error = membersLoad.error || boardsLoad.error || historyLoad.error;
   const loading = membersLoad.loading || boardsLoad.loading || historyLoad.loading;
 
@@ -1980,11 +2031,12 @@ export function TrainerActivitiesPage() {
             onChange={(value) => { setSport(value); setQuery(''); }}
           />
           <label className="gk-activity-search">
-            <span>Add member to {sport}</span>
+            <span>Find a member for {sport}</span>
             <input
               className="gk-input"
               value={query}
-              placeholder="Name, member number or phone"
+              placeholder="Name, initials, member number or phone"
+              aria-label={`Search members for ${sport}`}
               onChange={(event) => setQuery(event.target.value)}
             />
           </label>
@@ -2001,17 +2053,24 @@ export function TrainerActivitiesPage() {
       </section>
 
       {query ? (
-        <section className="gk-activity-add" aria-label={`Add member to ${sport}`}>
+        <section className="gk-activity-add" aria-label={`Search members for ${sport}`}>
           <h3>Search results</h3>
-          {candidates.slice(0, 12).map((member) => (
-            <div key={member.id} className="gk-activity-add__row">
-              <span><strong>{member.name}</strong><small>{member.memberCode || 'No member number'} · {phoneLabel(member.mobile)}</small></span>
-              <button type="button" className="gk-btn gk-btn--sm gk-btn--primary" disabled={Boolean(busyId)} onClick={() => void addMember(member)}>
-                {busyId === member.id ? 'Adding…' : `Add to ${sport}`}
-              </button>
-            </div>
-          ))}
-          {!candidates.length ? <p className="o-be-table__empty">No unassigned members match that search</p> : null}
+          {matches.slice(0, 12).map((member) => {
+            const already = rosterIds.has(member.id);
+            return (
+              <div key={member.id} className={`gk-activity-add__row${already ? ' is-on' : ''}`}>
+                <span><strong>{member.name}</strong><small>{member.memberCode || 'No member number'} · {phoneLabel(member.mobile)}</small></span>
+                {already ? (
+                  <span className="gk-activity-add__on">Already on {sport}</span>
+                ) : (
+                  <button type="button" className="gk-btn gk-btn--sm gk-btn--primary" disabled={Boolean(busyId)} onClick={() => void addMember(member)}>
+                    {busyId === member.id ? 'Adding…' : `Add to ${sport}`}
+                  </button>
+                )}
+              </div>
+            );
+          })}
+          {!matches.length ? <p className="o-be-table__empty">No members match that search</p> : null}
         </section>
       ) : null}
 
@@ -2022,7 +2081,7 @@ export function TrainerActivitiesPage() {
           subtitle: `${member.memberCode || 'No member number'} · ${phoneLabel(member.mobile)}`,
           meta: member.hereNow ? `In · ${member.hereSport || member.hereNow}` : 'Out',
         }))}
-        empty={`No members added to ${sport} yet — search above to add one`}
+        empty={rosterAll.length ? `No members on ${sport} match that search` : `No members added to ${sport} yet — search above to add one`}
       >
         {(page) => (
           <table className="o-be-table gk-table gk-trainer-roster">

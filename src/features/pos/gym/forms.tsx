@@ -9,7 +9,7 @@ import { api } from '../../../lib/api';
 import { readIdImage } from '../../../lib/idImage';
 import { pushToast } from '../../../components/Toast';
 import { PosLoading } from '../PosLoading';
-import { getDeskMode } from '../staffSession';
+import { deskAccountName, getDeskMode } from '../staffSession';
 import { usePos } from '../PosContext';
 import {
   BOOKING_STATUS,
@@ -1204,7 +1204,7 @@ export function MaintenanceRecordPage() {
               )}
               right={(
                 <>
-                  <Field label="Raised by"><strong>{task?.actor || pos.user?.name || 'Staff'}</strong></Field>
+                  <Field label="Raised by"><strong>{task?.actor || deskAccountName(pos.user?.role, pos.user?.name)}</strong></Field>
                   <Field label="Started"><strong>{task ? stamp(task.starts_at) : 'When you save'}</strong></Field>
                   <Field label="Status"><strong>{task ? (task.status === 'OPEN' ? 'Open' : `Done ${stamp(task.ends_at)}`) : 'Open'}</strong></Field>
                   <Field label="Cost" suffix="parts and labour"><Money value={cost} label="Cost" onChange={setCost} /></Field>
